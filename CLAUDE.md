@@ -20,10 +20,17 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
 2. `docs/PLAN.md` — cadrage, décisions proposées, phases, questions ouvertes,
    inventaire de l'ancien outil (annexe A), fiche des données Insee 2025
    (annexe B). **Lire en premier.**
-3. `docs/FONCTIONS.md` — périmètre fonctionnel v1 et définition de l'indice
+3. `docs/SPEC.md` — **spécification v1** (livrable phase 2, validée J2) :
+   fichiers JSON et budgets, pipeline, stack et routes du site, règles
+   d'affichage. Elle prime sur `FONCTIONS.md` (amendements listés en §8).
+   Annexes : `docs/DECOUPAGE.md` (mesures du découpage et des planchers,
+   sortie de `pipeline/explo/decoupage_json.py`), `docs/PHASE2.md` (journal
+   et décisions de la phase 2), `docs/maquette/courbes.html` (maquette
+   jetable, données inventées, ne pas réutiliser).
+4. `docs/FONCTIONS.md` — périmètre fonctionnel v1 et définition de l'indice
    (livrable phase 1). `docs/INDICE.md` — banc d'essai chiffré des
    définitions de l'indice, sortie de `pipeline/explo/indice_candidats.py`.
-4. `docs/old/Prénoms/` — l'ancien outil (notebook `prenoms_explorer.ipynb` +
+5. `docs/old/Prénoms/` — l'ancien outil (notebook `prenoms_explorer.ipynb` +
    `scripts/`). Sert de **spécification fonctionnelle**, pas de code à
    réutiliser : il ciblait l'édition 2022 du fichier, dont le format a changé.
 
@@ -32,15 +39,18 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
 - **Phase 0 (cadrage) close le 04/09/2026**, `docs/PLAN.md` validé par Max.
 - **Phase 1 close le 04/09/2026**, `docs/FONCTIONS.md` validé par Max
   (jalon J1) : périmètre v1, indice, série état civil.
-- **Phase courante : Phase 2 — concevoir** (`docs/PLAN.md` §5) : modèle de
-  données et découpage des JSON, squelette SvelteKit, maquette, comportement
-  sous le seuil. Livrable : `docs/SPEC.md` courte, validée par Max avant tout
-  code applicatif.
-- Aucun code applicatif encore. `pipeline/explo/` contient seulement le
-  script exploratoire de l'indice (pandas, lit les CSV Insee passés en
-  argument). `pipeline/` (Python) et `site/` (SvelteKit + D3) se remplissent
-  en phases 3-4, **après** validation de `docs/SPEC.md`. Pipeline d'abord,
-  UI ensuite.
+- **Phase 2 close le 04/09/2026**, `docs/SPEC.md` validée par Max (jalon
+  J2) : JSON, budgets, stack, règles d'affichage.
+- **Phase courante : Phase 3 — récolter, le pipeline** (`docs/PLAN.md` §5,
+  `docs/SPEC.md` §2-3) : `pipeline/` Python (uv, pandas, pyarrow, pytest),
+  Parquet Insee et T35 épinglés, `make data` → `site/static/data/2025/`,
+  tests des règles dures, `docs/SOURCES.md`. Critère de sortie (J3) : JSON
+  produits, tests verts, budgets et compte de fichiers respectés.
+- Aucun code applicatif encore. `pipeline/explo/` contient les scripts
+  exploratoires des phases 1-2 (pandas, lisent les CSV Insee de
+  `pipeline/data/raw/`, gitignoré) ; ce ne sont pas le pipeline. `site/`
+  (SvelteKit + D3) se remplit en phase 4, après J3. Pipeline d'abord, UI
+  ensuite.
 - Commandes de build/test : à documenter ici dès qu'elles existeront.
 
 ## Décisions figées (détail et justifications dans docs/PLAN.md §3)
@@ -67,6 +77,16 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
   1901, ≈ 100 % après 1946).
 - Déploiement **Cloudflare Pages** (limite : 20 000 fichiers par déploiement,
   donc les JSON sont shardés, jamais un fichier par prénom).
+- **Phase 2 (04/09/2026, détail `docs/SPEC.md`)** : séries par hash crc32
+  (256 seaux national, 32 par département), encodage dense 126 cases avec
+  `null` pour « absent », indice embarqué ; fichiers « année » par (zone,
+  année), tendances jointes dans le navigateur avec plancher aux deux années
+  (20 puis 50 en France, 10 puis 20 en département) ; index par première
+  lettre construit depuis le fichier national ; mesure affichée
+  « Popularité » avec une phrase en clair ; « absent » remplace « < 3 » ;
+  casse capitalisée ; 8 prénoms max ; listes 20/50/200 (10/20/100 en
+  département) ; identifiants métier en français, techniques en anglais ;
+  JSON non versionnés, police auto-hébergée, aucune requête tierce.
 
 ## Faits sur les données à ne pas oublier (détail PLAN annexe B)
 
@@ -80,6 +100,9 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
 - Codes département en **chaînes** (`01`, `2A`, `2B`, `971`…), jamais en
   entiers. Géographie actuelle appliquée rétroactivement, Mayotte dès 2012.
 - Une absence dans le fichier signifie « moins de 3 », pas zéro.
+- Le prénom `NA` existe : `keep_default_na=False` dans tout `read_csv`.
+- La liste Insee (`prenoms-2025-liste`) contient 172 k prénoms dont 135 k
+  couples sans aucune série annuelle : inutilisable comme index.
 
 ## Règles dures (PLAN §4)
 
@@ -104,5 +127,5 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
 ## Langue
 
 Tout en français (docs, UI, commentaires, commits), diacritiques compris.
-Identifiants métier en français (`prenom`, `naissances`, `indice`), code
-technique en anglais — à confirmer en spec.
+Identifiants métier en français (`prenom`, `sexe`, `annee`, `valeur`,
+`rang`, `indice`, `dpt`), code technique en anglais (tranché en spec).

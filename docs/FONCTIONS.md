@@ -5,6 +5,11 @@
 > amendement : l'indice d'un département se calcule avec le nombre de prénoms
 > du département, pas le national (§3). Le détail chiffré de l'indice est
 > dans `docs/INDICE.md`.
+> **Amendé par `docs/SPEC.md` §8 (phase 2, 04/09/2026)** : nom affiché
+> « Popularité », 8 prénoms max, tailles de liste 20/50/200 (10/20/100 en
+> département), plancher des tendances aux deux années, réglages visibles,
+> « absent » à la place de « < 3 », casse capitalisée, jointure des tendances
+> dans le navigateur. En cas de contradiction, la spec prime.
 
 ## 1. Périmètre v1
 

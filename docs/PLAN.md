@@ -122,7 +122,11 @@ décidant ce qui entre en v1 et ce qui attend.
   la zone (§7), série de l'état civil en information de couverture seulement,
   les quatre fonctions et les petits plus en v1.
 
-### Phase 2 — Concevoir : données, spec technique, maquette ⬅ prochaine étape
+### Phase 2 — Concevoir : données, spec technique, maquette ✅ (04/09/2026)
+Livrables : `docs/SPEC.md` (validée par Max, J2), `docs/DECOUPAGE.md`
+(mesures, sortie de `pipeline/explo/decoupage_json.py`), `docs/PHASE2.md`
+(journal et décisions), `docs/maquette/courbes.html` (maquette jetable).
+Plan initial :
 - **Modèle de données et découpage des JSON** : séries nationales par prénom
   (shardées par préfixe ou hash, quelques centaines de fichiers, pas 49 000),
   séries départementales (par département, chargées à la demande), tops et
@@ -140,7 +144,7 @@ décidant ce qui entre en v1 et ce qui attend.
 - **Livrable** : `docs/SPEC.md` courte, validée par Max avant tout code
   applicatif.
 
-### Phase 3 — Récolter : le pipeline
+### Phase 3 — Récolter : le pipeline ⬅ prochaine étape
 - `pipeline/` Python : téléchargement du Parquet Insee (épinglé par millésime
   + somme de contrôle), contrôles (annexe B rejouée en tests), transformation
   vers les JSON de la spec, rapport de poids.
@@ -171,7 +175,7 @@ comparaison d'un prénom avec ses variantes orthographiques (LÉA/LEA).
 
 - **J0** — Cadrage validé par Max (ce document amendé).
 - **J1** — `FONCTIONS.md` validé → périmètre v1 figé. ✅ 04/09/2026
-- **J2** — `SPEC.md` validée → modèle de données et stack figés.
+- **J2** — `SPEC.md` validée → modèle de données et stack figés. ✅ 04/09/2026
 - **J3** — Pipeline vert : JSON produits, tests et budgets OK.
 - **J4** — v0 en ligne sur Cloudflare Pages.
 - **J5** — Fonctions v1 complètes, recettées sur mobile.
@@ -202,12 +206,30 @@ Tranché le 04/09/2026 en phase 1 (détail `docs/FONCTIONS.md` §3, mesures
   naissances de 1901.
 - **Périmètre v1** : les quatre fonctions et les petits plus.
 
+Tranché le 04/09/2026 en phase 2 (détail `docs/SPEC.md`, chiffres
+`docs/DECOUPAGE.md`, décisions `docs/PHASE2.md` §5-6) :
+
+- **Sous le seuil** : `null` dans les JSON (jamais 0) ; à l'écran, une
+  ligne plancher « absent » sous l'axe avec un point creux par année
+  absente, relié en pointillé aux segments réels ; info-bulle « absent :
+  moins de 3 naissances ». Le mot « absent » remplace « < 3 », qui mélangeait
+  les unités sous un axe de popularité.
+- **Casse d'affichage** : capitalisé (« Léo », « Jean-Pierre », « D'Arcy »).
+- **Langue des identifiants** : métier en français, technique en anglais.
+- **Découpage des JSON** : séries nationales par hash 256, départementales
+  par (dpt, hash 32), fichiers « année » par (zone, année), index par
+  première lettre, agrégats par zone ; encodage dense 126 cases ; indice
+  embarqué ; 16 358 fichiers, budgets gz par fichier et par requête.
+- **Tendances** : jointure de deux fichiers « année » dans le navigateur ;
+  plancher aux deux années (20 puis 50 en France, 10 puis 20 en département).
+- **Interface** : mesure affichée « Popularité » avec une phrase en clair,
+  8 prénoms max, listes 20/50/200 (10/20/100 en département), réglages
+  visibles, onglets en bas, direction visuelle de la maquette.
+
 | Question | Options / recommandation | Se tranche en |
 |---|---|---|
-| **Comportement sous le seuil** | Piste de Max : point à 0, légende « < 3 » à la place du 0. Détails UI à régler (échelle log, style du point, trou vs 0 dans les données JSON) | **Phase 2** (conception/UI) |
 | **Domaine** | Cloudflare Pages acquis ; sous-domaine `technoperchoir.fr` vs domaine dédié | Phase 5 |
-| **Casse d'affichage des prénoms** | Majuscules Insee (`LÉO`) ou capitalisation (« Léo », avec les pièges des prénoms composés `JEAN-PIERRE`) | Phase 2 |
-| **Langue des identifiants** | Recommandation : identifiants métier en français (`prenom`, `naissances`, `indice`) comme dans l'ancien code et le fichier Insee ; code technique en anglais | Phase 2 |
+| **Déploiement automatique** | `wrangler pages deploy` depuis la machine de Max (JSON non versionnés) vs pipeline exécuté chez Cloudflare | Phase 5 |
 
 ---
 
