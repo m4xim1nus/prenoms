@@ -1,0 +1,26 @@
+# Python (pipeline/)
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node / SvelteKit (site/)
+node_modules/
+.svelte-kit/
+build/
+dist/
+
+# Données brutes (téléchargées par le pipeline, non versionnées)
+pipeline/data/raw/
+
+# Ancien outil : le CSV Insee 2022 (79 Mo) et les sorties
+docs/old/Prénoms/data/
+docs/old/Prénoms/**/__pycache__/
+
+# Divers
+.DS_Store
+*.log
+.env
+
+# Obsidian (config locale de l'éditeur, docs/)
+.obsidian/
