@@ -1,0 +1,170 @@
+"""Construction des JSON du site depuis le Parquet Insee (docs/SPEC.md §2).
+
+Chaque famille de fichiers est produite par une fonction pure qui renvoie
+`{chemin relatif: objet}` ; `build_all` enchaîne les familles et écrit les
+fichiers (JSON compact, UTF-8, clés = prénoms en forme Insee, absence = null).
+La sortie est déterministe : ordre trié partout, aucune date d'exécution.
+Les séries et fichiers « année » départementaux sont construits et écrits
+département par département pour ne pas tenir 4 M de points en mémoire.
+"""
+
+import json
+import shutil
+import sys
+import time
+from pathlib import Path
+
+import pandas as pd
+
+from .departements import DEPARTEMENTS
+from .hashing import SEAUX_DPT, SEAUX_NAT, nom_seau, seau
+from .indice import ajouter_indice
+from .load import T35_CHAMP, lire_parquet, lire_t35
+from .normalise import LETTRE_AUTRE, LETTRES, lettre_index
+from .sources import ANNEE_MIN, ATTRIBUTION, LICENCE, SOURCES, annees, chemin_source
+
+SEXES = ("1", "2")
+PLANCHER_ANNEES_NAT = 20          # les fichiers « année » nationaux ne gardent que valeur ≥ 20
+PLANCHER_INDICE = 20              # sous cet effectif, la popularité est « indicative » (affichage)
+PLANCHERS_TENDANCES = {"nat": [20, 50], "dpt": [10, 20]}
+LISTES = {"nat": [20, 50, 200], "dpt": [10, 20, 100]}
+
+
+# --------------------------------------------------------------------------
+# Familles de fichiers (fonctions pures)
+# --------------------------------------------------------------------------
+
+def construire_series(df: pd.DataFrame, n_seaux: int, annees_: list[int]) -> dict[str, dict]:
+    """{nom_seau: {prenom: {sexe: [[valeur, rang, indice] | None] × années}}} ; tous les seaux existent."""
+    a0, nb = annees_[0], len(annees_)
+    seaux = {p: seau(p, n_seaux) for p in df["prenom"].unique()}
+    d = df.assign(seau=df["prenom"].map(seaux)).sort_values(
+        ["seau", "prenom", "sexe", "annee"], kind="stable")
+    out: dict[str, dict] = {nom_seau(i, n_seaux): {} for i in range(n_seaux)}
+    prec = None
+    arr: list = []
+    for s, p, x, a, v, r, i in zip(d["seau"].values, d["prenom"].values, d["sexe"].values,
+                                   d["annee"].values, d["valeur"].values, d["rang"].values,
+                                   d["indice"].values):
+        cle = (s, p, x)
+        if cle != prec:
+            arr = [None] * nb
+            out[nom_seau(int(s), n_seaux)].setdefault(p, {})[x] = arr
+            prec = cle
+        arr[int(a) - a0] = [int(v), int(r), float(i)]
+    return out
+
+
+def construire_annees(df: pd.DataFrame, plancher: int = 0) -> dict[int, dict]:
+    """{annee: {sexe: [[prenom, valeur, rang, indice], …] trié par rang}} ; valeur ≥ plancher."""
+    d = df[df["valeur"] >= plancher].sort_values(["annee", "sexe", "rang"], kind="stable")
+    out: dict[int, dict] = {}
+    for a, x, p, v, r, i in zip(d["annee"].values, d["sexe"].values, d["prenom"].values,
+                                d["valeur"].values, d["rang"].values, d["indice"].values):
+        out.setdefault(int(a), {}).setdefault(x, []).append([p, int(v), int(r), float(i)])
+    return out
+
+
+def construire_index(nat: pd.DataFrame) -> dict[str, list]:
+    """{lettre: [[prenom, cumul garçons, cumul filles], …]} trié par cumul total décroissant, puis prénom."""
+    cum = nat.groupby(["prenom", "sexe"])["valeur"].sum().unstack(fill_value=0)
+    for x in SEXES:
+        if x not in cum.columns:
+            cum[x] = 0
+    cum["total"] = cum["1"] + cum["2"]
+    cum = cum.reset_index().sort_values(["total", "prenom"], ascending=[False, True], kind="stable")
+    out: dict[str, list] = {}
+    for p, g, f in zip(cum["prenom"].values, cum["1"].values, cum["2"].values):
+        out.setdefault(lettre_index(p), []).append([p, int(g), int(f)])
+    return out
+
+
+def construire_global(df: pd.DataFrame) -> dict[str, list]:
+    """{sexe: [[annee, T, N], …]} ; T = somme des valeurs, N = prénoms diffusés."""
+    g = df.groupby(["sexe", "annee"])["valeur"].agg(["sum", "size"]).reset_index()
+    return {x: [[int(a), int(t), int(n)] for a, t, n in
+                zip(gg["annee"], gg["sum"], gg["size"])]
+            for x, gg in g.groupby("sexe") if x in SEXES}
+
+
+def construire_etat_civil(t35: pd.DataFrame) -> dict[str, list]:
+    return {x: [[int(a), int(n)] for a, n in zip(g["annee"], g["naissances"])]
+            for x, g in t35.groupby("sexe")}
+
+
+def construire_meta(millesime: int) -> dict:
+    src = SOURCES[millesime]
+    return {
+        "millesime": millesime,
+        "annee_min": ANNEE_MIN,
+        "annee_max": millesime,
+        "attribution": ATTRIBUTION.format(millesime=millesime),
+        "licence": LICENCE,
+        "arrondi": "Effectifs arrondis au multiple de 5 (minimum 5) ; seuil de diffusion : 3 naissances.",
+        "sources": {k: {c: v[c] for c in ("fichier", "url", "page", "sha256", "date_recuperation")}
+                    for k, v in src.items()},
+        "etat_civil": {"champ": T35_CHAMP, "description": "T35, naissances vivantes, métropole"},
+        "departements": DEPARTEMENTS,
+        "seaux": {"nat": SEAUX_NAT, "dpt": SEAUX_DPT},
+        "planchers": {"indice": PLANCHER_INDICE, "tendances": PLANCHERS_TENDANCES,
+                      "annees_nat": PLANCHER_ANNEES_NAT},
+        "listes": LISTES,
+    }
+
+
+# --------------------------------------------------------------------------
+# Écriture
+# --------------------------------------------------------------------------
+
+def ecrire(out: Path, rel: str, obj) -> None:
+    chemin = out / rel
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    chemin.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def _log(msg: str, t0: float) -> None:
+    print(f"[{time.time() - t0:6.1f} s] {msg}", file=sys.stderr)
+
+
+def build_all(millesime: int, raw: Path, out: Path) -> None:
+    t0 = time.time()
+    if millesime not in SOURCES:
+        raise SystemExit(f"millésime {millesime} inconnu de sources.py")
+    ans = annees(millesime)
+    nat, dpt = lire_parquet(chemin_source(millesime, "parquet", raw))
+    t35 = lire_t35(chemin_source(millesime, "t35", raw))
+    _log(f"lu : {len(nat)} lignes nationales, {len(dpt)} départementales", t0)
+    nat = ajouter_indice(nat, ["sexe", "annee"])
+    dpt = ajouter_indice(dpt, ["sexe", "annee", "dpt"])
+    _log("indices calculés", t0)
+
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    ecrire(out, "meta.json", construire_meta(millesime))
+    for s, obj in construire_series(nat, SEAUX_NAT, ans).items():
+        ecrire(out, f"series/nat/{s}.json", obj)
+    _log("séries nationales", t0)
+    for a, obj in construire_annees(nat, PLANCHER_ANNEES_NAT).items():
+        ecrire(out, f"annees/nat/{a}.json", obj)
+    for lettre, obj in construire_index(nat).items():
+        ecrire(out, f"index/{lettre}.json", obj)
+    g = construire_global(nat)
+    g["etat_civil"] = construire_etat_civil(t35)
+    ecrire(out, "global/nat.json", g)
+    _log("années, index et global nationaux", t0)
+
+    codes = sorted(dpt["dpt"].unique())
+    inconnus = set(codes) - set(DEPARTEMENTS)
+    if inconnus:
+        raise SystemExit(f"codes département inconnus de departements.py : {sorted(inconnus)}")
+    for code, d in dpt.groupby("dpt", sort=True):
+        for s, obj in construire_series(d, SEAUX_DPT, ans).items():
+            ecrire(out, f"series/dpt/{code}/{s}.json", obj)
+        for a, obj in construire_annees(d).items():
+            ecrire(out, f"annees/dpt/{code}/{a}.json", obj)
+        ecrire(out, f"global/dpt/{code}.json", construire_global(d))
+    _log(f"{len(codes)} départements", t0)
+    nb = sum(1 for _ in out.rglob("*.json"))
+    _log(f"terminé : {nb} fichiers dans {out}", t0)

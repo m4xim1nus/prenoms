@@ -1,0 +1,226 @@
+"""Tests sur la sortie réelle du pipeline (règle dure PLAN §4.4, SPEC §3). Sautés si `make data` n'a pas tourné."""
+
+import hashlib
+import json
+from pathlib import Path
+
+import pytest
+
+from prenoms_pipeline import check
+from prenoms_pipeline.hashing import SEAUX_DPT, SEAUX_NAT, nom_seau, seau
+from prenoms_pipeline.normalise import lettre_index
+
+pytestmark = pytest.mark.donnees
+
+ANNEES = list(range(1900, 2026))
+NB_ANNEES = 126
+RATIO_DPT_NAT = (0.70, 1.00)   # mesuré 0,73-0,98 (docs/SOURCES.md)
+
+
+def serie(lire, prenom, sexe, dpt=None):
+    if dpt is None:
+        obj = lire(f"series/nat/{nom_seau(seau(prenom, SEAUX_NAT), SEAUX_NAT)}.json")
+    else:
+        obj = lire(f"series/dpt/{dpt}/{nom_seau(seau(prenom, SEAUX_DPT), SEAUX_DPT)}.json")
+    return obj[prenom][sexe]
+
+
+# ---- points de contrôle de l'indice (SPEC §2) ------------------------------
+
+@pytest.mark.parametrize("prenom, sexe, annee, dpt, attendu", [
+    ("GABRIEL", "1", 2025, None, 102.98),
+    ("GABRIEL", "1", 2025, "75", 17.82),   # 17,8 dans la spec (arrondi à une décimale)
+    ("LOUISE", "2", 2025, None, 80.09),
+    ("MARIE", "2", 1950, None, 105.68),
+])
+def test_points_de_controle(lire, prenom, sexe, annee, dpt, attendu):
+    assert serie(lire, prenom, sexe, dpt)[annee - 1900][2] == attendu
+
+
+# ---- budgets et compte de fichiers ------------------------------------------
+
+def test_budgets(sortie):
+    ok, lignes = check.verifier(sortie)
+    assert ok, "\n" + check.rapport(lignes)
+
+
+def test_compte_de_fichiers(sortie):
+    fichiers = [p for p in sortie.rglob("*") if p.is_file()]
+    assert all(p.suffix == ".json" for p in fichiers)
+    assert len(fichiers) <= check.MAX_FICHIERS
+    assert len(list((sortie / "series/nat").glob("*.json"))) == SEAUX_NAT
+    assert len(list((sortie / "series/dpt").glob("*/*.json"))) == 101 * SEAUX_DPT
+    assert len(list((sortie / "annees/nat").glob("*.json"))) == NB_ANNEES
+    assert len(list((sortie / "global/dpt").glob("*.json"))) == 101
+    assert sorted(p.stem for p in (sortie / "index").glob("*.json")) == list("abcdefghijklmnopqrstuvwxyz")
+
+
+# ---- séries -----------------------------------------------------------------
+
+def _series_nat(sortie):
+    for chemin in sorted((sortie / "series/nat").glob("*.json")):
+        yield chemin.stem, json.loads(chemin.read_text(encoding="utf-8"))
+
+
+def test_series_nat_forme(sortie):
+    couples = 0
+    for s, obj in _series_nat(sortie):
+        for prenom, sexes in obj.items():
+            assert nom_seau(seau(prenom, SEAUX_NAT), SEAUX_NAT) == s, prenom
+            assert sexes and set(sexes) <= {"1", "2"}
+            for arr in sexes.values():
+                couples += 1
+                assert len(arr) == NB_ANNEES
+                assert any(pt is not None for pt in arr)
+                for pt in arr:
+                    if pt is not None:
+                        v, r, i = pt
+                        assert v >= 5 and v % 5 == 0 and r >= 1 and i > 0
+    assert couples > 50_000
+
+
+def test_series_dpt_echantillon(sortie):
+    for dpt in ("75", "2A", "976", "01"):
+        for chemin in (sortie / "series/dpt" / dpt).glob("*.json"):
+            obj = json.loads(chemin.read_text(encoding="utf-8"))
+            for prenom, sexes in obj.items():
+                assert nom_seau(seau(prenom, SEAUX_DPT), SEAUX_DPT) == chemin.stem
+                for arr in sexes.values():
+                    assert len(arr) == NB_ANNEES
+                    assert all(pt is None or (pt[0] >= 5 and pt[0] % 5 == 0) for pt in arr)
+                    if dpt == "976":
+                        assert arr[:2012 - 1900] == [None] * (2012 - 1900), prenom
+
+
+def test_texte_json_sans_zero_ni_espace(sortie):
+    texte = (sortie / "series/nat/7b.json").read_text(encoding="utf-8")
+    assert "null" in texte and ": " not in texte and ", " not in texte
+    assert "[0," not in texte
+    assert "LOUISE" in texte and "\\u" not in texte   # UTF-8 brut, pas d'échappement
+
+
+def test_series_vs_parquet(lire, parquet):
+    nat, _ = parquet
+    for prenom, sexe in (("LOUISE", "2"), ("NA", "2"), ("JEAN-PIERRE", "1"), ("CAMILLE", "1")):
+        g = nat[(nat["prenom"] == prenom) & (nat["sexe"] == sexe)]
+        attendu = [None] * NB_ANNEES
+        for a, v, r, i in zip(g["annee"], g["valeur"], g["rang"], g["indice"]):
+            attendu[a - 1900] = [int(v), int(r), float(i)]
+        assert serie(lire, prenom, sexe) == attendu, prenom
+
+
+# ---- fichiers « année » ----------------------------------------------------
+
+def _annees(sortie, motif):
+    for chemin in sorted(sortie.glob(motif)):
+        yield chemin, json.loads(chemin.read_text(encoding="utf-8"))
+
+
+def test_annees_nat_tries_par_rang_et_plancher(sortie):
+    for chemin, obj in _annees(sortie, "annees/nat/*.json"):
+        assert set(obj) == {"1", "2"}, chemin
+        for lignes in obj.values():
+            rangs = [l[2] for l in lignes]
+            valeurs = [l[1] for l in lignes]
+            assert rangs == sorted(rangs) and rangs[0] == 1
+            assert all(a >= b for a, b in zip(valeurs, valeurs[1:])), chemin
+            assert min(valeurs) >= 20
+            assert len({l[0] for l in lignes}) == len(lignes)
+
+
+def test_annees_dpt_echantillon(sortie):
+    for chemin, obj in _annees(sortie, "annees/dpt/75/*.json"):
+        for lignes in obj.values():
+            rangs = [l[2] for l in lignes]
+            assert rangs == list(range(1, len(rangs) + 1)), chemin   # tous les prénoms : 1..n
+    mayotte = sorted(int(p.stem) for p in (sortie / "annees/dpt/976").glob("*.json"))
+    assert mayotte == list(range(2012, 2026))
+
+
+def test_top_2025_coherent_avec_le_parquet(lire, parquet):
+    nat, _ = parquet
+    obj = lire("annees/nat/2025.json")
+    for sexe in ("1", "2"):
+        g = nat[(nat["sexe"] == sexe) & (nat["annee"] == 2025)].sort_values("rang")
+        assert [l[0] for l in obj[sexe][:20]] == g["prenom"].head(20).tolist()
+    assert obj["1"][0][0] == "GABRIEL" and obj["1"][0][2] == 1
+
+
+# ---- index ------------------------------------------------------------------
+
+def test_index_sans_orphelin(sortie):
+    index = {}
+    for chemin in (sortie / "index").glob("*.json"):
+        for prenom, g, f in json.loads(chemin.read_text(encoding="utf-8")):
+            assert lettre_index(prenom) == chemin.stem
+            assert prenom not in index
+            index[prenom] = (g, f)
+    series = {}
+    for _, obj in _series_nat(sortie):
+        for prenom, sexes in obj.items():
+            series[prenom] = tuple(sum(pt[0] for pt in sexes.get(x, []) if pt) for x in ("1", "2"))
+    assert set(index) == set(series)            # aucun orphelin dans les deux sens
+    assert index == series                      # cumuls = sommes des séries
+    assert "NA" in index and index["LOUISE"][1] > index["LOUISE"][0]
+
+
+def test_index_trie_par_cumul(lire):
+    l = lire("index/m.json")
+    totaux = [g + f for _, g, f in l]
+    assert totaux == sorted(totaux, reverse=True)
+    assert l[0][0] == "MARIE"
+
+
+# ---- global et sommes nat / dpt ---------------------------------------------
+
+def test_global_nat(lire, parquet):
+    nat, _ = parquet
+    g = lire("global/nat.json")
+    assert set(g) == {"1", "2", "etat_civil"}
+    for sexe in ("1", "2"):
+        assert [l[0] for l in g[sexe]] == ANNEES
+        s = nat[nat["sexe"] == sexe].groupby("annee")["valeur"].agg(["sum", "size"])
+        assert [l[1] for l in g[sexe]] == s["sum"].tolist()
+        assert [l[2] for l in g[sexe]] == s["size"].tolist()
+    ec = g["etat_civil"]
+    assert [l[0] for l in ec["1"]] == list(range(1901, 2025))
+    assert ec["1"][0] == [1901, 468125]
+
+
+def test_sommes_dpt_vs_nat(sortie, lire):
+    """Le seuil de 3 s'applique par département : la somme dpt reste sous la nationale, dans une fourchette mesurée."""
+    nat = lire("global/nat.json")
+    somme = {}
+    for chemin in (sortie / "global/dpt").glob("*.json"):
+        for sexe, lignes in json.loads(chemin.read_text(encoding="utf-8")).items():
+            for a, t, _ in lignes:
+                somme[(sexe, a)] = somme.get((sexe, a), 0) + t
+    ratios = {}
+    for sexe in ("1", "2"):
+        for a, t, _ in nat[sexe]:
+            ratios[(sexe, a)] = somme[(sexe, a)] / t
+    assert RATIO_DPT_NAT[0] <= min(ratios.values()) and max(ratios.values()) <= RATIO_DPT_NAT[1], (
+        min(ratios.items(), key=lambda kv: kv[1]), max(ratios.items(), key=lambda kv: kv[1]))
+
+
+# ---- meta -------------------------------------------------------------------
+
+def test_meta(meta):
+    assert meta["millesime"] == 2025 and meta["annee_min"] == 1900 and meta["annee_max"] == 2025
+    assert len(meta["departements"]) == 101 and meta["departements"]["976"] == "Mayotte"
+    assert meta["sources"]["parquet"]["sha256"] and meta["sources"]["t35"]["sha256"]
+    assert meta["planchers"]["tendances"] == {"nat": [20, 50], "dpt": [10, 20]}
+    assert "Insee" in meta["attribution"] and "Licence Ouverte" in meta["licence"]
+
+
+# ---- déterminisme (lent : rejoue le build) ----------------------------------
+
+@pytest.mark.lent
+def test_build_deterministe(sortie, tmp_path):
+    from prenoms_pipeline.build import build_all
+    from tests.conftest import RAW
+    build_all(2025, RAW, tmp_path / "out")
+    def empreintes(racine: Path):
+        return {p.relative_to(racine).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in racine.rglob("*.json")}
+    assert empreintes(tmp_path / "out") == empreintes(sortie)

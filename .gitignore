@@ -13,6 +13,9 @@ dist/
 # Données brutes (téléchargées par le pipeline, non versionnées)
 pipeline/data/raw/
 
+# JSON produits par le pipeline (≈ 350 Mo, 16 k fichiers ; `cd pipeline && make data`)
+site/static/data/
+
 # Ancien outil : le CSV Insee 2022 (79 Mo) et les sorties
 docs/old/Prénoms/data/
 docs/old/Prénoms/**/__pycache__/

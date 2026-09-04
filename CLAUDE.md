@@ -27,6 +27,8 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
    sortie de `pipeline/explo/decoupage_json.py`), `docs/PHASE2.md` (journal
    et décisions de la phase 2), `docs/maquette/courbes.html` (maquette
    jetable, données inventées, ne pas réutiliser).
+   `docs/SOURCES.md` (provenance, sha256, écarts mesurés, livrable phase 3)
+   et `docs/PHASE3.md` (journal, décisions et rapport de poids de la phase 3).
 4. `docs/FONCTIONS.md` — périmètre fonctionnel v1 et définition de l'indice
    (livrable phase 1). `docs/INDICE.md` — banc d'essai chiffré des
    définitions de l'indice, sortie de `pipeline/explo/indice_candidats.py`.
@@ -41,17 +43,34 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
   (jalon J1) : périmètre v1, indice, série état civil.
 - **Phase 2 close le 04/09/2026**, `docs/SPEC.md` validée par Max (jalon
   J2) : JSON, budgets, stack, règles d'affichage.
-- **Phase courante : Phase 3 — récolter, le pipeline** (`docs/PLAN.md` §5,
-  `docs/SPEC.md` §2-3) : `pipeline/` Python (uv, pandas, pyarrow, pytest),
-  Parquet Insee et T35 épinglés, `make data` → `site/static/data/2025/`,
-  tests des règles dures, `docs/SOURCES.md`. Critère de sortie (J3) : JSON
-  produits, tests verts, budgets et compte de fichiers respectés.
-- Aucun code applicatif encore. `pipeline/explo/` contient les scripts
-  exploratoires des phases 1-2 (pandas, lisent les CSV Insee de
-  `pipeline/data/raw/`, gitignoré) ; ce ne sont pas le pipeline. `site/`
-  (SvelteKit + D3) se remplit en phase 4, après J3. Pipeline d'abord, UI
-  ensuite.
-- Commandes de build/test : à documenter ici dès qu'elles existeront.
+- **Phase 3 close le 04/09/2026 (jalon J3)** : `pipeline/` produit
+  `site/static/data/2025/` (16 357 fichiers, 56 Mo gz, 37 s), 52 tests
+  verts, budgets respectés. Journal et rapport de poids : `docs/PHASE3.md` ;
+  provenance et écarts mesurés : `docs/SOURCES.md`.
+- **Phase courante : Phase 4 — construire le site** (`docs/PLAN.md` §5,
+  `docs/SPEC.md` §4-5) : d'abord la v0 « une courbe qui marche » (champ
+  prénom, courbe nationale, build statique, preview), puis une fonction à la
+  fois. `site/` est encore vide.
+- `pipeline/explo/` contient les scripts exploratoires des phases 1-2 (lisent
+  les CSV) ; ce ne sont pas le pipeline.
+
+## Commandes
+
+```
+cd pipeline
+make data            # download (sha256 vérifié) → build → check ; ≈ 1 min
+make download        # sources vers pipeline/data/raw/ (gitignoré)
+make build           # Parquet → ../site/static/data/2025/ (gitignoré, ≈ 40 s)
+make check           # rapport de poids gz et de nombre de fichiers, échoue si budget dépassé
+make test            # pytest : unitaires + tests `donnees` sur la sortie (sautés si absente) ; -m "not lent" pour sauter le rejeu
+```
+
+Package `pipeline/prenoms_pipeline/` : `sources.py` (URL, sha256, dates
+épinglés par millésime), `load.py` (Parquet niveaux FRANCE/DEP, T35 champ
+FM), `indice.py`, `hashing.py` (crc32, seaux), `normalise.py`,
+`departements.py` (101 noms), `build.py` (une fonction pure par famille de
+fichiers, écriture département par département), `check.py` (budgets SPEC
+§2), `cli.py`. Python 3.12 via uv, pandas 3, pyarrow 25.
 
 ## Décisions figées (détail et justifications dans docs/PLAN.md §3)
 
