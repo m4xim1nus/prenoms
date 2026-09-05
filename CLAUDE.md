@@ -62,12 +62,16 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
   `docs/PHASE5.md`. Décisions de Max : dépôt **public `m4xim1nus/prenoms`**,
   site **`prenoms.technoperchoir.fr`** (Cloudflare Pages, projet `prenoms`),
   nom public « Prénoms », **`noindex`**, déploiement **à chaque push sur
-  `main`** par `.github/workflows/deploy.yml` (tests → `make data` → build →
-  `wrangler-action` ; secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
+  `main`** par l'**intégration Git de Cloudflare Pages**, qui exécute
+  `build.sh` à la racine (uv → pipeline → `npm run build`, sortie
+  `site/build`) ; aucun secret. `.github/workflows/tests.yml` ne fait que
+  les tests. (Révisé le 05/09/2026 : la version « Actions + wrangler » a
+  été abandonnée, le tableau de bord ne permettant plus de créer un projet
+  Pages vide.)
   Faits : LICENSE MIT, README, CHANGELOG 1.0.0, `_headers`, `robots.txt`,
   page 404, `docs/MISE_A_JOUR.md` (procédure annuelle), test de cohérence du
-  millésime. **En attente de Max** : projet Pages, domaine, jeton, secrets
-  (`docs/PHASE5.md` §3), puis premier déploiement et clôture J6.
+  millésime. **En attente de Max** : projet Pages connecté au dépôt et
+  domaine (`docs/PHASE5.md` §3), puis premier déploiement et clôture J6.
 - `pipeline/explo/` contient les scripts exploratoires des phases 1-2 (lisent
   les CSV) ; ce ne sont pas le pipeline.
 
@@ -90,8 +94,9 @@ npm run build        # → site/build/ (statique, JSON inclus), puis npm run pre
 npm run format       # prettier (format:check est exigé par la CI)
 ```
 
-CI/CD : `.github/workflows/deploy.yml` (tests sur push et PR ; sur `main`,
-pipeline + build + Cloudflare Pages). Suivre un run : `gh run watch`.
+CI : `.github/workflows/tests.yml` (tests sur push et PR ; `gh run watch`).
+CD : Cloudflare Pages exécute `bash build.sh` à chaque push (suivi dans le
+tableau de bord Cloudflare). `bash build.sh` rejoue la même chose en local.
 
 Package `pipeline/prenoms_pipeline/` : `sources.py` (URL, sha256, dates
 épinglés par millésime), `load.py` (Parquet niveaux FRANCE/DEP, T35 champ

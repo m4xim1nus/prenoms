@@ -182,3 +182,26 @@ Cloudflare (§3).
   de wrangler : « it's necessary to set a CLOUDFLARE_API_TOKEN ». Reste à
   faire par Max : §3 B-E. Ensuite `gh run rerun --failed` ou
   `gh workflow run deploy.yml`.
+
+### 05/09/2026 — révision : intégration Git de Cloudflare Pages
+
+Le tableau de bord Cloudflare ne permet plus de créer un projet Pages en
+direct upload **sans** déposer de fichiers, et le chemin « Create »
+mène par défaut à un Worker connecté au dépôt. Max a pris le chemin Pages
+« Import an existing Git repository ». Décision : **on l'adopte**, c'est le
+chemin prévu par Cloudflare, et il supprime jetons et secrets.
+
+- `build.sh` à la racine : installe uv si absent (`pip install --user`),
+  lit le millésime le plus récent de `sources.py`, enchaîne `download`,
+  `build`, `check`, puis `npm ci` et `npm run build` ; vérifie la présence
+  de `index.html`, `404.html`, `_headers`. Testé en local : 16 400 fichiers.
+  `.node-version` (22) à la racine, lu par Cloudflare et par `setup-node`.
+- `.github/workflows/deploy.yml` → `tests.yml`, job `tests` seul. Le job
+  `deploy` et les secrets `CLOUDFLARE_*` disparaissent ; le §3 ci-dessus
+  (B-E) est remplacé par : projet Pages connecté au dépôt, build command
+  `bash build.sh`, output `site/build`, domaine personnalisé.
+- Conséquence : chaque branche poussée obtient un aperçu
+  `*.prenoms-6vj.pages.dev` (noindex compris). Le pipeline tourne chez
+  Cloudflare à chaque push (3 à 5 min estimées ; 500 builds par mois en
+  offre Free).
+- Reste vrai : un correctif se publie par un simple push sur `main`.

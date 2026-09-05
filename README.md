@@ -31,15 +31,16 @@ npm run build        # → site/build/, puis npm run preview
 
 ## Déployer
 
-Chaque push sur `main` déclenche `.github/workflows/deploy.yml` : tests,
-pipeline, build, puis envoi de `site/build/` sur Cloudflare Pages (projet
-`prenoms`, domaine `prenoms.technoperchoir.fr`). Les JSON ne sont pas
-versionnés : ils sont reconstruits à chaque déploiement.
+Cloudflare Pages est connecté au dépôt GitHub : à chaque push sur `main`,
+il exécute `bash build.sh` (sources Insee vérifiées par sha256, pipeline,
+build du site) et publie `site/build/` sur `prenoms.technoperchoir.fr`
+(projet `prenoms`). Les JSON ne sont pas versionnés : ils sont reconstruits
+à chaque déploiement, en 3 à 5 min. Les autres branches obtiennent un
+aperçu sur `*.prenoms-6vj.pages.dev`. GitHub Actions ne fait que les tests
+(`.github/workflows/tests.yml`).
 
-Le workflow attend deux secrets de dépôt : `CLOUDFLARE_API_TOKEN` (jeton
-« Cloudflare Pages — Edit ») et `CLOUDFLARE_ACCOUNT_ID`.
-
-Secours manuel depuis un poste où `make data` et `npm run build` ont tourné :
+Secours manuel, depuis un poste où `bash build.sh` a tourné (connexion
+`npx wrangler@4 login` une fois) :
 
 ```
 cd site

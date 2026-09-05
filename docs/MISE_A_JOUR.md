@@ -94,11 +94,12 @@ git tag v1.1.0
 git push && git push --tags
 ```
 
-Le push sur `main` lance `.github/workflows/deploy.yml` : tests, pipeline,
-build, déploiement Cloudflare Pages. Suivre l'exécution avec `gh run watch`.
-Le cache des sources Insee est invalidé automatiquement (clé = empreinte de
-`sources.py`). Puis vérifier <https://prenoms.technoperchoir.fr> : bandeau,
-dernière année, une courbe, un top.
+Le push sur `main` lance les tests GitHub (`gh run watch`) et, chez
+Cloudflare Pages, `bash build.sh` (pipeline puis site, 3 à 5 min) ; suivre
+le build dans le tableau de bord Cloudflare, projet `prenoms`, onglet
+Deployments. Puis vérifier <https://prenoms.technoperchoir.fr> : bandeau,
+dernière année, une courbe, un top. Pour tester avant de publier, pousser
+une branche : Cloudflare en construit un aperçu sur `*.prenoms-6vj.pages.dev`.
 
 Les anciens JSON (`/data/2025/…`) disparaissent du site déployé : une URL
 partagée continue de fonctionner, puisque l'état est dans les paramètres

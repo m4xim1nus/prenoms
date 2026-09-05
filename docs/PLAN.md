@@ -238,7 +238,7 @@ Tranché le 04/09/2026 en phase 2 (détail `docs/SPEC.md`, chiffres
 | Question | Options / recommandation | Se tranche en |
 |---|---|---|
 | **Domaine** | Tranché le 05/09/2026 : **`prenoms.technoperchoir.fr`** (zone déjà chez Cloudflare), projet Pages `prenoms`, `noindex` | Phase 5 ✅ |
-| **Déploiement automatique** | Tranché le 05/09/2026 : **GitHub Actions** rejoue le pipeline et déploie par `wrangler` à chaque push sur `main` (dépôt public `m4xim1nus/prenoms`) ; détail `docs/PHASE5.md` | Phase 5 ✅ |
+| **Déploiement automatique** | Tranché le 05/09/2026 : **intégration Git de Cloudflare Pages**, qui exécute `build.sh` (pipeline + site) à chaque push sur `main` (dépôt public `m4xim1nus/prenoms`) ; GitHub Actions ne fait que les tests ; détail `docs/PHASE5.md` | Phase 5 ✅ |
 
 ---
 
