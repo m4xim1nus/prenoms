@@ -187,8 +187,8 @@ variantes orthographiques (LÉA/LEA) ; fenêtre de zoom dans l'URL partagée.
 - **J2** — `SPEC.md` validée → modèle de données et stack figés. ✅ 04/09/2026
 - **J3** — Pipeline vert : JSON produits, tests et budgets OK. ✅ 04/09/2026
 - **J4** — v0 en ligne sur Cloudflare Pages. ✅ 04/09/2026 en preview local (mise en ligne différée en phase 5, décision de Max)
-- **J5** — Fonctions v1 complètes, recettées sur mobile. Construites le 04/09/2026, recette de Max en attente.
-- **J6** — Publication : domaine, page méthode, procédure de mise à jour.
+- **J5** — Fonctions v1 complètes, recettées sur mobile. ✅ 05/09/2026 (recette de Max sur téléphone, « tout est validé »)
+- **J6** — Publication : domaine, page méthode, procédure de mise à jour. En cours (05/09/2026) : dépôt, workflow, README, `docs/MISE_A_JOUR.md` faits ; mise en ligne en attente des actions Cloudflare de Max (`docs/PHASE5.md` §3).
 
 ## 7. Questions ouvertes (ne pas trancher sans Max)
 
@@ -237,8 +237,8 @@ Tranché le 04/09/2026 en phase 2 (détail `docs/SPEC.md`, chiffres
 
 | Question | Options / recommandation | Se tranche en |
 |---|---|---|
-| **Domaine** | Cloudflare Pages acquis ; sous-domaine `technoperchoir.fr` vs domaine dédié | Phase 5 |
-| **Déploiement automatique** | `wrangler pages deploy` depuis la machine de Max (JSON non versionnés) vs pipeline exécuté chez Cloudflare | Phase 5 |
+| **Domaine** | Tranché le 05/09/2026 : **`prenoms.technoperchoir.fr`** (zone déjà chez Cloudflare), projet Pages `prenoms`, `noindex` | Phase 5 ✅ |
+| **Déploiement automatique** | Tranché le 05/09/2026 : **GitHub Actions** rejoue le pipeline et déploie par `wrangler` à chaque push sur `main` (dépôt public `m4xim1nus/prenoms`) ; détail `docs/PHASE5.md` | Phase 5 ✅ |
 
 ---
 

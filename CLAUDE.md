@@ -29,6 +29,9 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
    jetable, données inventées, ne pas réutiliser).
    `docs/SOURCES.md` (provenance, sha256, écarts mesurés, livrable phase 3)
    et `docs/PHASE3.md` (journal, décisions et rapport de poids de la phase 3).
+   `docs/PHASE4.md` (journal de la phase 4, recette), `docs/PHASE5.md`
+   (plan de publication, répartition Claude/Max), `docs/MISE_A_JOUR.md`
+   (procédure de changement de millésime).
 4. `docs/FONCTIONS.md` — périmètre fonctionnel v1 et définition de l'indice
    (livrable phase 1). `docs/INDICE.md` — banc d'essai chiffré des
    définitions de l'indice, sortie de `pipeline/explo/indice_candidats.py`.
@@ -54,9 +57,17 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
   champ, onglets visibles, mémoire des vues, zoom horizontal, courbes en
   trait continu seul ; « prénoms similaires » noté pour la v2), 55 tests, 16 395
   fichiers. Journal, décisions et écarts avec la spec : `docs/PHASE4.md`.
-  **Jalon J5 validé par Max le 05/09/2026** (« tout est validé »). Prochaine
-  étape : phase 5 (nom, domaine, déploiement Cloudflare Pages différé par
-  Max, README, procédure de mise à jour).
+  **Jalon J5 validé par Max le 05/09/2026** (« tout est validé »).
+- **Phase 5 (publier) engagée le 05/09/2026**, plan et journal
+  `docs/PHASE5.md`. Décisions de Max : dépôt **public `m4xim1nus/prenoms`**,
+  site **`prenoms.technoperchoir.fr`** (Cloudflare Pages, projet `prenoms`),
+  nom public « Prénoms », **`noindex`**, déploiement **à chaque push sur
+  `main`** par `.github/workflows/deploy.yml` (tests → `make data` → build →
+  `wrangler-action` ; secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
+  Faits : LICENSE MIT, README, CHANGELOG 1.0.0, `_headers`, `robots.txt`,
+  page 404, `docs/MISE_A_JOUR.md` (procédure annuelle), test de cohérence du
+  millésime. **En attente de Max** : projet Pages, domaine, jeton, secrets
+  (`docs/PHASE5.md` §3), puis premier déploiement et clôture J6.
 - `pipeline/explo/` contient les scripts exploratoires des phases 1-2 (lisent
   les CSV) ; ce ne sont pas le pipeline.
 
@@ -76,8 +87,11 @@ npm run dev          # serveur de dev (les JSON de static/data/ doivent exister)
 npm run check        # svelte-kit sync + svelte-check
 npm test             # vitest : fonctions pures de src/lib/*.test.ts
 npm run build        # → site/build/ (statique, JSON inclus), puis npm run preview
-npm run format       # prettier
+npm run format       # prettier (format:check est exigé par la CI)
 ```
+
+CI/CD : `.github/workflows/deploy.yml` (tests sur push et PR ; sur `main`,
+pipeline + build + Cloudflare Pages). Suivre un run : `gh run watch`.
 
 Package `pipeline/prenoms_pipeline/` : `sources.py` (URL, sha256, dates
 épinglés par millésime), `load.py` (Parquet niveaux FRANCE/DEP, T35 champ

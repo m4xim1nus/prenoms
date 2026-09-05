@@ -1,0 +1,99 @@
+# Tests à chaque push et PR ; pipeline + build + déploiement Cloudflare Pages
+# à chaque push sur main (docs/PHASE5.md §2). Les JSON ne sont pas versionnés :
+# ils sont reconstruits ici depuis les sources Insee épinglées (sha256).
+
+name: Tests et déploiement
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    name: Tests (pipeline et site)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Tests pipeline (unitaires ; les tests `donnees` sont sautés sans sortie)
+        working-directory: pipeline
+        run: uv run --quiet pytest -m "not lent" -q
+
+      - name: Tests site
+        working-directory: site
+        run: |
+          npm ci
+          npm run check
+          npm test
+          npm run format:check
+
+  deploy:
+    name: Pipeline, build et déploiement
+    needs: tests
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      # Les sources Insee (19 Mo) sont conservées d'une exécution à l'autre ;
+      # la clé change avec sources.py (nouveau millésime ou nouveau sha256).
+      - name: Cache des sources Insee
+        uses: actions/cache@v4
+        with:
+          path: pipeline/data/raw
+          key: insee-${{ hashFiles('pipeline/prenoms_pipeline/sources.py') }}
+
+      - name: Pipeline (download vérifié → build → budgets)
+        working-directory: pipeline
+        run: make data
+
+      - name: Tests pipeline sur la sortie réelle
+        working-directory: pipeline
+        run: uv run --quiet pytest -m "not lent" -q
+
+      - name: Build du site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+          echo "Fichiers dans build/ : $(find build -type f | wc -l)"
+          test -f build/_headers && test -f build/404.html
+
+      - name: Déploiement Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: site
+          command: pages deploy build --project-name=prenoms --branch=main --commit-hash=${{ github.sha }}

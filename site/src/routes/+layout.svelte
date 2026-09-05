@@ -16,6 +16,17 @@
   });
 </script>
 
+<svelte:head>
+  <meta
+    name="description"
+    content="125 ans de prénoms en France, d’après le fichier des prénoms de l’Insee : courbes, top d’une année, tendances, France entière ou par département."
+  />
+  <!-- Site pour la famille et les amis : pas d'indexation (décision de Max, phase 5). -->
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#13171c" media="(prefers-color-scheme: dark)" />
+</svelte:head>
+
 <div class="app">
   <header class="entete">
     <div class="marque">

@@ -186,7 +186,7 @@
   const titre = $derived(
     etat.prenoms.length
       ? `${etat.prenoms.map(capitaliser).join(', ')} — Prénoms`
-      : 'Prénoms — Courbes'
+      : 'Prénoms — 125 ans de prénoms en France, d’après l’Insee'
   );
 </script>
 
