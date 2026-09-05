@@ -175,3 +175,10 @@ Cloudflare (§3).
   `millesime.ts`. Procédure annuelle : `docs/MISE_A_JOUR.md`.
 - Build : 16 400 fichiers (16 395 + `404.html`, `_headers`, `robots.txt`
   et leurs entrées), 55 tests vitest, 52 pytest.
+- Dépôt créé : <https://github.com/m4xim1nus/prenoms> (public, homepage
+  `prenoms.technoperchoir.fr`). Premier run Actions (33962766234) : job
+  `tests` vert en 22 s ; job `deploy` vert jusqu'au dernier pas (cache
+  vide, `make data`, tests `donnees`, build : 2 min 36), puis échec attendu
+  de wrangler : « it's necessary to set a CLOUDFLARE_API_TOKEN ». Reste à
+  faire par Max : §3 B-E. Ensuite `gh run rerun --failed` ou
+  `gh workflow run deploy.yml`.
