@@ -1,0 +1,236 @@
+// Lecture et écriture de l'état dans l'URL (docs/SPEC.md §4.2). Fonctions pures
+// sur `URLSearchParams` ; l'accès à l'URL courante est dans `navigation.ts`.
+
+import { ANNEE_MAX, ANNEE_MIN } from './data/millesime';
+import type { Sexe, Zone } from './data/types';
+
+export const MAX_PRENOMS = 8;
+export type Mesure = 'popularite' | 'naissances';
+export type Echelle = 'log' | 'lin';
+export type Sens = 'hausses' | 'baisses';
+
+/** Paramètres recopiés dans les liens des onglets. */
+export const PARAMS_CONSERVES = ['s', 'd', 'n'] as const;
+
+/** Parmi ces paramètres, ceux que chaque vue porte vraiment. */
+const PARAMS_PAR_VUE: Record<string, readonly string[]> = {
+  '/': ['s', 'd'],
+  '/top': ['s', 'd', 'n'],
+  '/tendances': ['s', 'd', 'n'],
+  '/global': ['d']
+};
+
+/**
+ * Lien vers une autre vue. Part des derniers paramètres de cette vue
+ * (`souvenir` : les prénoms des courbes survivent aux allers-retours entre
+ * onglets, recette du 05/09/2026), puis y recopie `s`, `d` et `n` de la vue
+ * courante, pour ceux que la vue courante porte (`depuis`) : un `/global`
+ * sans sexe ne retire pas `s`, mais revenu à la France entière il retire `d`.
+ */
+export function lienVue(
+  courants: URLSearchParams,
+  chemin: string,
+  souvenir?: URLSearchParams | null,
+  depuis?: string
+): string {
+  const params = new URLSearchParams(souvenir ?? undefined);
+  const portes = (depuis && PARAMS_PAR_VUE[depuis]) || PARAMS_CONSERVES;
+  for (const cle of PARAMS_CONSERVES) {
+    if (!portes.includes(cle)) continue;
+    const v = courants.get(cle);
+    if (v !== null) params.set(cle, v);
+    else params.delete(cle);
+  }
+  return avecParams(chemin, params);
+}
+
+export function avecParams(chemin: string, params: URLSearchParams): string {
+  const q = params.toString();
+  return q ? `${chemin}?${q}` : chemin;
+}
+
+// --- prénoms : clés Insee en majuscules accentuées ↔ URL en minuscules accentuées
+
+export function prenomVersUrl(prenom: string): string {
+  return prenom.toLowerCase();
+}
+export function urlVersPrenom(texte: string): string {
+  return texte.toUpperCase();
+}
+
+function lirePrenoms(texte: string | null, max = MAX_PRENOMS): string[] {
+  if (!texte) return [];
+  const vus = new Set<string>();
+  const prenoms: string[] = [];
+  for (const morceau of texte.split(',')) {
+    const p = urlVersPrenom(morceau.trim());
+    if (p && !vus.has(p)) {
+      vus.add(p);
+      prenoms.push(p);
+    }
+  }
+  return prenoms.slice(0, max);
+}
+
+function ecrirePrenoms(prenoms: string[]): string {
+  return prenoms.map(prenomVersUrl).join(',');
+}
+
+// --- paramètres élémentaires
+
+function lireSexe(v: string | null): Sexe | null {
+  return v === '1' || v === '2' ? v : null;
+}
+
+function lireDpt(v: string | null): Zone {
+  return v && /^(\d{2,3}|2A|2B)$/.test(v) ? v : null;
+}
+
+function lireAnnee(v: string | null, defaut: number): number {
+  const n = Number(v);
+  return v !== null && Number.isInteger(n) && n >= ANNEE_MIN && n <= ANNEE_MAX ? n : defaut;
+}
+
+function lireN(v: string | null): number | null {
+  const n = Number(v);
+  return v !== null && Number.isInteger(n) && n > 0 ? n : null;
+}
+
+function lireChoix<T extends string>(v: string | null, choix: readonly T[], defaut: T): T {
+  return (choix as readonly string[]).includes(v ?? '') ? (v as T) : defaut;
+}
+
+function poser(params: URLSearchParams, cle: string, valeur: string | null | undefined): void {
+  if (valeur !== null && valeur !== undefined && valeur !== '') params.set(cle, valeur);
+}
+
+// --- vue Courbes (`/`)
+
+export interface EtatCourbes {
+  prenoms: string[];
+  sexe: Sexe | null;
+  dpt: Zone;
+  mesure: Mesure;
+  echelle: Echelle;
+  /** Prénoms dont la série de l'autre sexe est ajoutée (sous-ensemble de `prenoms`). */
+  autres: string[];
+}
+
+export function lireCourbes(sp: URLSearchParams): EtatCourbes {
+  const prenoms = lirePrenoms(sp.get('p'));
+  return {
+    prenoms,
+    sexe: lireSexe(sp.get('s')),
+    dpt: lireDpt(sp.get('d')),
+    mesure: lireChoix(sp.get('m'), ['popularite', 'naissances'], 'popularite'),
+    echelle: lireChoix(sp.get('e'), ['log', 'lin'], 'log'),
+    autres: lirePrenoms(sp.get('o')).filter((p) => prenoms.includes(p))
+  };
+}
+
+export function ecrireCourbes(e: EtatCourbes): URLSearchParams {
+  const params = new URLSearchParams();
+  poser(params, 'p', ecrirePrenoms(e.prenoms));
+  poser(params, 's', e.sexe);
+  poser(params, 'd', e.dpt);
+  if (e.mesure !== 'popularite') params.set('m', e.mesure);
+  if (e.echelle !== 'log') params.set('e', e.echelle);
+  poser(params, 'o', ecrirePrenoms(e.autres.filter((p) => e.prenoms.includes(p))));
+  return params;
+}
+
+// --- vue Top (`/top`)
+
+export interface EtatTop {
+  annee: number;
+  sexe: Sexe | null;
+  dpt: Zone;
+  /** Taille de liste demandée, `null` = défaut de la zone (`meta.listes`). */
+  n: number | null;
+}
+
+export function lireTop(sp: URLSearchParams): EtatTop {
+  return {
+    annee: lireAnnee(sp.get('a'), ANNEE_MAX),
+    sexe: lireSexe(sp.get('s')),
+    dpt: lireDpt(sp.get('d')),
+    n: lireN(sp.get('n'))
+  };
+}
+
+export function ecrireTop(e: EtatTop): URLSearchParams {
+  const params = new URLSearchParams();
+  if (e.annee !== ANNEE_MAX) params.set('a', String(e.annee));
+  poser(params, 's', e.sexe);
+  poser(params, 'd', e.dpt);
+  poser(params, 'n', e.n === null ? null : String(e.n));
+  return params;
+}
+
+// --- vue Tendances (`/tendances`)
+
+export const TENDANCES_A1 = 2015;
+
+export interface EtatTendances {
+  a1: number;
+  a2: number;
+  sexe: Sexe | null;
+  dpt: Zone;
+  n: number | null;
+  sens: Sens;
+}
+
+export function lireTendances(sp: URLSearchParams): EtatTendances {
+  let a1 = lireAnnee(sp.get('a1'), TENDANCES_A1);
+  let a2 = lireAnnee(sp.get('a2'), ANNEE_MAX);
+  if (a1 > a2) [a1, a2] = [a2, a1];
+  return {
+    a1,
+    a2,
+    sexe: lireSexe(sp.get('s')),
+    dpt: lireDpt(sp.get('d')),
+    n: lireN(sp.get('n')),
+    sens: lireChoix(sp.get('sens'), ['hausses', 'baisses'], 'hausses')
+  };
+}
+
+export function ecrireTendances(e: EtatTendances): URLSearchParams {
+  const params = new URLSearchParams();
+  if (e.a1 !== TENDANCES_A1) params.set('a1', String(e.a1));
+  if (e.a2 !== ANNEE_MAX) params.set('a2', String(e.a2));
+  poser(params, 's', e.sexe);
+  poser(params, 'd', e.dpt);
+  poser(params, 'n', e.n === null ? null : String(e.n));
+  if (e.sens !== 'hausses') params.set('sens', e.sens);
+  return params;
+}
+
+// --- vue globale (`/global`)
+
+export function lireGlobal(sp: URLSearchParams): { dpt: Zone } {
+  return { dpt: lireDpt(sp.get('d')) };
+}
+
+export function ecrireGlobal(e: { dpt: Zone }): URLSearchParams {
+  const params = new URLSearchParams();
+  poser(params, 'd', e.dpt);
+  return params;
+}
+
+/**
+ * Lien vers la vue Courbes avec un prénom ajouté (depuis un top ou une
+ * tendance) aux prénoms déjà tracés (`souvenir`, derniers paramètres de `/`) ;
+ * si la courbe est pleine, le plus ancien cède sa place.
+ */
+export function lienCourbe(
+  prenom: string,
+  sexe: Sexe | null,
+  dpt: Zone,
+  souvenir?: URLSearchParams | null
+): string {
+  const etat = lireCourbes(souvenir ?? new URLSearchParams());
+  let prenoms = etat.prenoms.filter((p) => p !== prenom);
+  if (prenoms.length >= MAX_PRENOMS) prenoms = prenoms.slice(prenoms.length - MAX_PRENOMS + 1);
+  prenoms.push(prenom);
+  return avecParams('/', ecrireCourbes({ ...etat, prenoms, sexe, dpt }));
+}

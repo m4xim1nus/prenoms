@@ -47,10 +47,16 @@ service avec comptes. Il **montre des séries Insee, joliment et vite**.
   `site/static/data/2025/` (16 357 fichiers, 56 Mo gz, 37 s), 52 tests
   verts, budgets respectés. Journal et rapport de poids : `docs/PHASE3.md` ;
   provenance et écarts mesurés : `docs/SOURCES.md`.
-- **Phase courante : Phase 4 — construire le site** (`docs/PLAN.md` §5,
-  `docs/SPEC.md` §4-5) : d'abord la v0 « une courbe qui marche » (champ
-  prénom, courbe nationale, build statique, preview), puis une fonction à la
-  fois. `site/` est encore vide.
+- **Phase 4 construite le 04/09/2026 (J4 en local)** : `site/` SvelteKit +
+  D3, cinq vues (courbes, top, tendances, globale, méthode), build statique
+  vérifié en preview. **Première recette de Max sur téléphone le
+  05/09/2026** : sept retours traités (exemples par sexe, Entrée dans le
+  champ, onglets visibles, mémoire des vues, zoom horizontal, courbes en
+  trait continu seul ; « prénoms similaires » noté pour la v2), 55 tests, 16 395
+  fichiers. Journal, décisions et écarts avec la spec : `docs/PHASE4.md`.
+  **Jalon J5 validé par Max le 05/09/2026** (« tout est validé »). Prochaine
+  étape : phase 5 (nom, domaine, déploiement Cloudflare Pages différé par
+  Max, README, procédure de mise à jour).
 - `pipeline/explo/` contient les scripts exploratoires des phases 1-2 (lisent
   les CSV) ; ce ne sont pas le pipeline.
 
@@ -63,6 +69,14 @@ make download        # sources vers pipeline/data/raw/ (gitignoré)
 make build           # Parquet → ../site/static/data/2025/ (gitignoré, ≈ 40 s)
 make check           # rapport de poids gz et de nombre de fichiers, échoue si budget dépassé
 make test            # pytest : unitaires + tests `donnees` sur la sortie (sautés si absente) ; -m "not lent" pour sauter le rejeu
+
+cd site
+npm install          # Node 22 ; versions épinglées dans package.json
+npm run dev          # serveur de dev (les JSON de static/data/ doivent exister)
+npm run check        # svelte-kit sync + svelte-check
+npm test             # vitest : fonctions pures de src/lib/*.test.ts
+npm run build        # → site/build/ (statique, JSON inclus), puis npm run preview
+npm run format       # prettier
 ```
 
 Package `pipeline/prenoms_pipeline/` : `sources.py` (URL, sha256, dates
@@ -71,6 +85,17 @@ FM), `indice.py`, `hashing.py` (crc32, seaux), `normalise.py`,
 `departements.py` (101 noms), `build.py` (une fonction pure par famille de
 fichiers, écriture département par département), `check.py` (budgets SPEC
 §2), `cli.py`. Python 3.12 via uv, pandas 3, pyarrow 25.
+
+Site `site/src/` : `lib/data/` (`millesime.ts` constantes du millésime,
+`types.ts`, `index.ts` chargement avec cache, `meta.svelte.ts`) ; fonctions
+pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces}.ts` ;
+`lib/navigation.ts` (garde `browser` : `url.searchParams` est interdit au
+prerender) ; `lib/memoire.svelte.ts` (derniers paramètres de chaque vue,
+`sessionStorage`, lus par les onglets) ; `lib/components/` (`Courbes`, `Legende`, `Phrase`, `InfoBulle`,
+`ChampPrenom`, `Segment`, `SelecteurZone`, `SelecteurAnnee`, `Selecteurs`,
+`EnTetePopularite`, `PanneauGlobal`, `Onglets`, `Bandeau`) ; `routes/`
+(`/`, `/top`, `/tendances`, `/global`, `/methode`, toutes prérendues, état
+dans l'URL). Svelte 5 runes partout, D3 déclaratif (pas de `d3-selection`).
 
 ## Décisions figées (détail et justifications dans docs/PLAN.md §3)
 
@@ -106,6 +131,16 @@ fichiers, écriture département par département), `check.py` (budgets SPEC
   casse capitalisée ; 8 prénoms max ; listes 20/50/200 (10/20/100 en
   département) ; identifiants métier en français, techniques en anglais ;
   JSON non versionnés, police auto-hébergée, aucune requête tierce.
+- **Recette du 05/09/2026 (détail `docs/PHASE4.md` §4-5)** : les onglets
+  ramènent chaque vue telle qu'on l'a quittée (mémoire de session, hors URL
+  partagée) ; zoom horizontal du graphe en état local, jamais dans l'URL ;
+  **courbe = un seul trait continu par série, aucun codage sous 20
+  naissances** (la mention « effectif faible » ne vit que dans l'info-bulle),
+  absences = barre pleine sur la ligne « absent », aucun pointillé sauf la
+  série de l'autre sexe ; propositions du champ classées par l'effectif du
+  sexe choisi ; Entrée ajoute la première. Recette automatisée avec le Chromium de
+  `~/.cache/ms-playwright` et `playwright-core` installé hors projet
+  (Playwright n'est pas une dépendance du site).
 
 ## Faits sur les données à ne pas oublier (détail PLAN annexe B)
 

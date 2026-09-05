@@ -1,0 +1,230 @@
+/* Jetons et base typographique — docs/SPEC.md §5.1, maquette du 04/09/2026.
+   Le chrome est neutre : la couleur n'appartient qu'aux prénoms (--s1 … --s8). */
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/bricolage-grotesque-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light;
+  --ground: #f2f4f6;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --ink-2: #57636f;
+  --ink-3: #8a949e;
+  --hair: #dde2e7;
+  --grid: #eceff2;
+  --chip: #e6eaee;
+  --mute: #b5bcc4;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --s5: #e87ba4;
+  --s6: #008300;
+  --s7: #4a3aa7;
+  --s8: #e34948;
+  --shadow: 0 10px 30px rgba(27, 36, 48, 0.1);
+  --rayon-carte: 14px;
+  --focus: var(--s1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --ground: #13171c;
+    --surface: #1b2128;
+    --ink: #eef1f4;
+    --ink-2: #aab3bc;
+    --ink-3: #7d8792;
+    --hair: #2c343d;
+    --grid: #232a32;
+    --chip: #262d35;
+    --mute: #4d5661;
+    --s1: #3987e5;
+    --s2: #d95926;
+    --s3: #199e70;
+    --s4: #c98500;
+    --s5: #d55181;
+    --s6: #008300;
+    --s7: #9085e9;
+    --s8: #e66767;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family:
+    'Bricolage Grotesque',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  font-variation-settings: 'opsz' 14;
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 26px;
+  font-variation-settings: 'opsz' 32;
+}
+h2 {
+  font-size: 20px;
+  font-variation-settings: 'opsz' 28;
+}
+h3 {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+small,
+.petit {
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.sourdine {
+  color: var(--ink-2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Sélecteur segmenté (sexe, mesure, échelle, sens…) : encre sur surface pour l'état choisi. */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+  background: var(--surface);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* Carte : surface, filet, rayon. */
+.carte {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--rayon-carte);
+}
+
+/* Champ de saisie et liste déroulante natifs. */
+.champ,
+select.champ {
+  width: 100%;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: 9px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+/* Tableaux natifs (top, tendances, séries). */
+table.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table.tableau th,
+table.tableau td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--grid);
+  text-align: right;
+  vertical-align: baseline;
+}
+table.tableau th {
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 12.5px;
+}
+table.tableau th:first-child,
+table.tableau td:first-child,
+table.tableau .texte {
+  text-align: left;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

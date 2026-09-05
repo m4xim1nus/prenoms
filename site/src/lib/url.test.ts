@@ -1,0 +1,118 @@
+import { describe, expect, it } from 'vitest';
+import {
+  ecrireCourbes,
+  ecrireTendances,
+  ecrireTop,
+  lienCourbe,
+  lienVue,
+  lireCourbes,
+  lireTendances,
+  lireTop
+} from './url';
+
+const sp = (q: string) => new URLSearchParams(q);
+
+describe('lienVue', () => {
+  it('conserve s, d, n et rien d’autre', () => {
+    expect(lienVue(sp('p=louise&s=2&d=75&n=50&m=naissances'), '/top')).toBe('/top?s=2&d=75&n=50');
+    expect(lienVue(sp(''), '/global')).toBe('/global');
+  });
+  it('repart du souvenir de la vue visée, sexe et zone courants par-dessus', () => {
+    const souvenir = sp('p=louise,léa&s=2&d=75&m=naissances');
+    expect(decodeURIComponent(lienVue(sp('s=1&d=13&n=50'), '/', souvenir, '/top'))).toBe(
+      '/?p=louise,léa&s=1&d=13&m=naissances&n=50'
+    );
+  });
+  it('ne retire que les paramètres que la vue courante porte', () => {
+    const souvenir = sp('p=louise&s=2&d=75');
+    // /global n'a pas de sexe : `s` du souvenir reste ; revenu à la France, `d` part.
+    expect(decodeURIComponent(lienVue(sp(''), '/', souvenir, '/global'))).toBe('/?p=louise&s=2');
+    // Une vue inconnue recopie tout, comme avant.
+    expect(decodeURIComponent(lienVue(sp('d=13'), '/', souvenir))).toBe('/?p=louise&d=13');
+  });
+});
+
+describe('courbes', () => {
+  it('lit les défauts', () => {
+    expect(lireCourbes(sp(''))).toEqual({
+      prenoms: [],
+      sexe: null,
+      dpt: null,
+      mesure: 'popularite',
+      echelle: 'log',
+      autres: []
+    });
+  });
+  it('remonte les prénoms en clés Insee, dédoublonne, plafonne à 8', () => {
+    const e = lireCourbes(sp('p=louise,léa,Louise,jean-pierre&s=2'));
+    expect(e.prenoms).toEqual(['LOUISE', 'LÉA', 'JEAN-PIERRE']);
+    const dix = lireCourbes(sp('p=a,b,c,d,e,f,g,h,i,j'));
+    expect(dix.prenoms).toHaveLength(8);
+  });
+  it('ignore les valeurs invalides', () => {
+    const e = lireCourbes(sp('s=3&d=xx&m=foo&e=bar'));
+    expect(e).toMatchObject({ sexe: null, dpt: null, mesure: 'popularite', echelle: 'log' });
+    expect(lireCourbes(sp('d=2A')).dpt).toBe('2A');
+    expect(lireCourbes(sp('d=971')).dpt).toBe('971');
+  });
+  it('ne garde en o que des prénoms de p', () => {
+    expect(lireCourbes(sp('p=camille&o=camille,louise')).autres).toEqual(['CAMILLE']);
+  });
+  it('écrit compact et relit à l’identique', () => {
+    const e = {
+      prenoms: ['LOUISE', 'LÉA'],
+      sexe: '2' as const,
+      dpt: '75',
+      mesure: 'naissances' as const,
+      echelle: 'lin' as const,
+      autres: ['LÉA']
+    };
+    const q = ecrireCourbes(e).toString();
+    expect(decodeURIComponent(q)).toBe('p=louise,léa&s=2&d=75&m=naissances&e=lin&o=léa');
+    expect(lireCourbes(new URLSearchParams(q))).toEqual(e);
+    expect(ecrireCourbes(lireCourbes(sp(''))).toString()).toBe('');
+  });
+});
+
+describe('top', () => {
+  it('défauts et bornes', () => {
+    expect(lireTop(sp(''))).toEqual({ annee: 2025, sexe: null, dpt: null, n: null });
+    expect(lireTop(sp('a=1850')).annee).toBe(2025);
+    expect(lireTop(sp('a=1950&n=50&s=1')).annee).toBe(1950);
+    expect(ecrireTop({ annee: 1950, sexe: '1', dpt: null, n: 50 }).toString()).toBe(
+      'a=1950&s=1&n=50'
+    );
+    expect(ecrireTop(lireTop(sp(''))).toString()).toBe('');
+  });
+});
+
+describe('tendances', () => {
+  it('défauts 2015 → 2025, remet les années dans l’ordre', () => {
+    expect(lireTendances(sp(''))).toMatchObject({ a1: 2015, a2: 2025, sens: 'hausses' });
+    expect(lireTendances(sp('a1=2020&a2=2000'))).toMatchObject({ a1: 2000, a2: 2020 });
+    expect(lireTendances(sp('sens=baisses')).sens).toBe('baisses');
+  });
+  it('écrit compact', () => {
+    const e = lireTendances(sp('a1=2000&s=2&sens=baisses'));
+    expect(ecrireTendances(e).toString()).toBe('a1=2000&s=2&sens=baisses');
+  });
+});
+
+describe('lienCourbe', () => {
+  it('ouvre la courbe d’un prénom en gardant sexe et zone', () => {
+    expect(decodeURIComponent(lienCourbe('LÉA', '2', '75'))).toBe('/?p=léa&s=2&d=75');
+  });
+  it('ajoute le prénom aux courbes mémorisées, sans doublon, réglages conservés', () => {
+    const souvenir = sp('p=louise,léa&s=2&e=lin&o=léa');
+    expect(decodeURIComponent(lienCourbe('EMMA', '2', null, souvenir))).toBe(
+      '/?p=louise,léa,emma&s=2&e=lin&o=léa'
+    );
+    expect(decodeURIComponent(lienCourbe('LÉA', '1', null, souvenir))).toBe(
+      '/?p=louise,léa&s=1&e=lin&o=léa'
+    );
+  });
+  it('fait de la place quand la courbe est pleine', () => {
+    const souvenir = sp('p=a,b,c,d,e,f,g,h');
+    expect(decodeURIComponent(lienCourbe('I', null, null, souvenir))).toBe('/?p=b,c,d,e,f,g,h,i');
+  });
+});

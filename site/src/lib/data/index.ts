@@ -1,0 +1,64 @@
+// Chargement des JSON (docs/SPEC.md §4.3) : une fonction par famille de
+// fichiers, `fetch` relatif à `/data/{millesime}/`, cache mémoire par URL,
+// requêtes parallèles. Un fichier manquant n'est pas une erreur : c'est un
+// prénom sans série dans la zone, ou une année sans fichier (Mayotte avant 2012).
+
+import { SEAUX_DPT, SEAUX_NAT, nomSeau, seau } from '../hash';
+import { lettreIndex } from '../normalise';
+import { BASE_DONNEES } from './millesime';
+import type { EntreeIndex, FichierAnnee, Global, Meta, Seau, SeriesPrenom, Zone } from './types';
+
+const cache = new Map<string, Promise<unknown>>();
+
+/** Charge un JSON une seule fois ; `undefined` si le fichier n'existe pas (404). */
+export function charger<T>(chemin: string): Promise<T | undefined> {
+  let p = cache.get(chemin);
+  if (!p) {
+    p = fetch(`${BASE_DONNEES}/${chemin}`).then((r) => {
+      if (r.status === 404) return undefined;
+      if (!r.ok) throw new Error(`Chargement impossible : ${chemin} (${r.status})`);
+      return r.json();
+    });
+    p.catch(() => cache.delete(chemin)); // une erreur réseau se retente
+    cache.set(chemin, p);
+  }
+  return p as Promise<T | undefined>;
+}
+
+function dossierZone(zone: Zone): string {
+  return zone === null ? 'nat' : `dpt/${zone}`;
+}
+
+export async function loadMeta(): Promise<Meta> {
+  const meta = await charger<Meta>('meta.json');
+  if (!meta) throw new Error('meta.json introuvable');
+  return meta;
+}
+
+/** Les séries (par sexe) d'un prénom dans une zone ; `{}` s'il n'y est jamais diffusé. */
+export async function loadPrenom(prenom: string, zone: Zone): Promise<SeriesPrenom> {
+  const n = zone === null ? SEAUX_NAT : SEAUX_DPT;
+  const fichier = await charger<Seau>(
+    `series/${dossierZone(zone)}/${nomSeau(seau(prenom, n), n)}.json`
+  );
+  return fichier?.[prenom] ?? {};
+}
+
+/** Plusieurs prénoms en parallèle, dans l'ordre demandé. */
+export function loadPrenoms(prenoms: string[], zone: Zone): Promise<SeriesPrenom[]> {
+  return Promise.all(prenoms.map((p) => loadPrenom(p, zone)));
+}
+
+/** Le fichier « année » d'une zone ; `undefined` si la zone n'a pas cette année. */
+export function loadAnnee(annee: number, zone: Zone): Promise<FichierAnnee | undefined> {
+  return charger<FichierAnnee>(`annees/${dossierZone(zone)}/${annee}.json`);
+}
+
+/** L'index d'autocomplétion des prénoms commençant par la lettre normalisée de `texte`. */
+export async function loadIndex(texte: string): Promise<EntreeIndex[]> {
+  return (await charger<EntreeIndex[]>(`index/${lettreIndex(texte)}.json`)) ?? [];
+}
+
+export function loadGlobal(zone: Zone): Promise<Global | undefined> {
+  return charger<Global>(zone === null ? 'global/nat.json' : `global/dpt/${zone}.json`);
+}

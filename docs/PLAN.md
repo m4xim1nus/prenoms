@@ -155,7 +155,10 @@ Plan initial :
 - **Critère de sortie** : `make data` (ou équivalent) produit tous les JSON,
   tests verts, budgets respectés.
 
-### Phase 4 — Construire ⬅ prochaine étape
+### Phase 4 — Construire ✅ (04/09/2026, recette J5 validée le 05/09/2026)
+Livrables : `site/` (SvelteKit + D3, cinq vues, 50 tests, build statique),
+`docs/PHASE4.md` (journal, décisions, écarts). Déploiement différé en
+phase 5 (Max). Plan initial :
 1. **v0 « une courbe qui marche »** : un champ prénom, une courbe nationale,
    toute la chaîne pipeline → JSON → SvelteKit → D3 → build statique →
    preview. Déployée sur Cloudflare Pages dès qu'elle tient.
@@ -171,8 +174,11 @@ procédure de mise à jour annuelle documentée (« l'Insee a publié l'édition
 
 ### Post-v1 (idées, non engageantes)
 Régions ; carte par département d'un prénom donné (le fichier s'y prête) ;
-« prénoms jumeaux » (courbes les plus proches) ; export PNG d'un graphe ;
-comparaison d'un prénom avec ses variantes orthographiques (LÉA/LEA).
+**« prénoms jumeaux »** (courbes les plus proches, ou autre similarité —
+**demandé par un testeur lors de la recette du 05/09/2026**, premier
+candidat pour une v2 ; à précalculer dans le pipeline, jamais dans le
+navigateur) ; export PNG d'un graphe ; comparaison d'un prénom avec ses
+variantes orthographiques (LÉA/LEA) ; fenêtre de zoom dans l'URL partagée.
 
 ## 6. Jalons
 
@@ -180,8 +186,8 @@ comparaison d'un prénom avec ses variantes orthographiques (LÉA/LEA).
 - **J1** — `FONCTIONS.md` validé → périmètre v1 figé. ✅ 04/09/2026
 - **J2** — `SPEC.md` validée → modèle de données et stack figés. ✅ 04/09/2026
 - **J3** — Pipeline vert : JSON produits, tests et budgets OK. ✅ 04/09/2026
-- **J4** — v0 en ligne sur Cloudflare Pages.
-- **J5** — Fonctions v1 complètes, recettées sur mobile.
+- **J4** — v0 en ligne sur Cloudflare Pages. ✅ 04/09/2026 en preview local (mise en ligne différée en phase 5, décision de Max)
+- **J5** — Fonctions v1 complètes, recettées sur mobile. Construites le 04/09/2026, recette de Max en attente.
 - **J6** — Publication : domaine, page méthode, procédure de mise à jour.
 
 ## 7. Questions ouvertes (ne pas trancher sans Max)
