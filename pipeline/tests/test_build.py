@@ -4,6 +4,7 @@ from prenoms_pipeline.build import (construire_annees, construire_global, constr
                                     construire_meta, construire_series)
 from prenoms_pipeline.hashing import nom_seau, seau
 from prenoms_pipeline.indice import ajouter_indice
+from prenoms_pipeline.jumeaux import construire_jumeaux
 
 ANNEES = [2024, 2025]
 
@@ -63,10 +64,22 @@ def test_global(mini_nat):
     assert g["2"] == [[2024, 70, 2], [2025, 80, 2]]
 
 
+def test_jumeaux_forme(mini_nat):
+    j = construire_jumeaux(_nat(mini_nat), 4, ANNEES)
+    assert sorted(j) == ["00", "01", "02", "03"]                        # tous les seaux existent, même vides
+    for p in ("GABRIEL", "MAX", "LÉA", "NA"):
+        assert p in j[nom_seau(seau(p, 4), 4)]
+    lea = j[nom_seau(seau("LÉA", 4), 4)]["LÉA"]
+    assert list(lea) == ["1", "2"]
+    assert set(lea["1"]) == {"courbe", "rythme"} and set(lea["1"]["courbe"]) == {"GABRIEL", "MAX"}
+    assert lea["2"] == {"courbe": ["NA"], "rythme": ["NA"]}             # filles : NA seul autre prénom
+
+
 def test_meta():
     m = construire_meta(2025)
     assert m["millesime"] == 2025 and m["annee_min"] == 1900 and m["annee_max"] == 2025
     assert len(m["departements"]) == 101 and m["departements"]["2A"] == "Corse-du-Sud"
     assert m["seaux"] == {"nat": 256, "dpt": 32}
+    assert m["jumeaux"] == {"voisins": 10, "listes": ["courbe", "rythme"], "effectif_absent": 2}
     assert m["sources"]["parquet"]["sha256"].startswith("f78a41de")
     assert "Insee" in m["attribution"] and "2025" in m["attribution"]

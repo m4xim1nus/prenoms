@@ -6,6 +6,8 @@ fichiers (JSON compact, UTF-8, clés = prénoms en forme Insee, absence = null).
 La sortie est déterministe : ordre trié partout, aucune date d'exécution.
 Les séries et fichiers « année » départementaux sont construits et écrits
 département par département pour ne pas tenir 4 M de points en mémoire.
+Les prénoms jumeaux (`jumeaux/nat/{seau}.json`, cycle Jumeaux) sont calculés
+par `jumeaux.py` sur le national seulement.
 """
 
 import json
@@ -19,6 +21,7 @@ import pandas as pd
 from .departements import DEPARTEMENTS
 from .hashing import SEAUX_DPT, SEAUX_NAT, nom_seau, seau
 from .indice import ajouter_indice
+from .jumeaux import EFFECTIF_ABSENT, LISTES as LISTES_JUMEAUX, NB_VOISINS, construire_jumeaux
 from .load import T35_CHAMP, lire_parquet, lire_t35
 from .normalise import LETTRE_AUTRE, LETTRES, lettre_index
 from .sources import ANNEE_MIN, ATTRIBUTION, LICENCE, SOURCES, annees, chemin_source
@@ -109,6 +112,8 @@ def construire_meta(millesime: int) -> dict:
         "planchers": {"indice": PLANCHER_INDICE, "tendances": PLANCHERS_TENDANCES,
                       "annees_nat": PLANCHER_ANNEES_NAT},
         "listes": LISTES,
+        "jumeaux": {"voisins": NB_VOISINS, "listes": list(LISTES_JUMEAUX),
+                    "effectif_absent": EFFECTIF_ABSENT},
     }
 
 
@@ -146,6 +151,9 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     for s, obj in construire_series(nat, SEAUX_NAT, ans).items():
         ecrire(out, f"series/nat/{s}.json", obj)
     _log("séries nationales", t0)
+    for s, obj in construire_jumeaux(nat, SEAUX_NAT, ans).items():
+        ecrire(out, f"jumeaux/nat/{s}.json", obj)
+    _log("prénoms jumeaux nationaux", t0)
     for a, obj in construire_annees(nat, PLANCHER_ANNEES_NAT).items():
         ecrire(out, f"annees/nat/{a}.json", obj)
     for lettre, obj in construire_index(nat).items():

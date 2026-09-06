@@ -5,6 +5,7 @@ description = "Pipeline Prénoms : du fichier des prénoms Insee (Parquet) aux J
 requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
+    "numpy>=2.0",
     "pandas>=3.0",
     "pyarrow>=25.0",
 ]

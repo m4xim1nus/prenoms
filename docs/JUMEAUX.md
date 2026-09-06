@@ -8,7 +8,8 @@
 > **Décisions de Max du 06/09/2026 : section 4.** Retenu : deux listes
 > par prénom, « même courbe » (distance brute A) et « même rythme »
 > (corrélation C), même sexe, tous les couples, France entière seule en
-> v1, 10 voisins ; l'entrée multiple sort du cycle.
+> v1, 10 voisins ; l'entrée multiple sort du cycle. Étape 2 (même jour) :
+> famille de fichiers séparée `jumeaux/nat/{seau}.json`, noms seuls.
 
 ## 1. Le problème : « même courbe » n'est pas une notion unique
 
@@ -84,8 +85,26 @@ que A ne fasse ou ne rende inutile.
 | 4 | Nombre de voisins | 10 affichés lisent bien ; 20 stockés rendent la fusion exacte (section F) | **10 stockés, 10 affichés** |
 | 5 | Plancher | A ne change pas avec le plancher pour les gros prénoms ; le plancher décide **qui a une liste** et le poids : tous (52 340, 6,3 Mo), max annuel ≥ 20 (8 995, 1,1 Mo, cohérent avec le plancher « indicatif » du site), cumul ≥ 200 (9 416, 1,1 Mo). Un rare sous le plancher n'aurait pas de liste plutôt qu'une liste de rares | **Tous les couples** (52 340 ; deux listes de 10 ≈ 12,6 Mo bruts, budget gz à mesurer à l'étape 2) |
 | 6 | Sens de l'entrée multiple | Fusion des listes stockées (exacte avec 20), ou simplement une liste par prénom choisi | **Hors cycle** : l'entrée multiple est gardée pour un autre cycle ou module (`BACKLOG.md` `[creuser]`) ; la vue Jumeaux prend un prénom |
+| 7 | Emplacement des listes (étape 2) | Mesuré en gz sur la sortie réelle : embarquées dans `series/nat`, le pire fichier passe de 24,2 à 44,7 ko (budget 35 ko dépassé, et chaque courbe affichée chargerait des voisins inutiles) ; en famille séparée, 256 fichiers de 18,2 ko max, 16 613 fichiers au total pour 18 000 tolérés | **Famille séparée `jumeaux/nat/{seau}.json`**, même hash que les séries, budget 25 ko ; amende le « dans les fichiers de séries » du cadrage |
+| 8 | Score stocké avec chaque voisin ? | +5,7 ko gz par fichier (25,0 ko max au lieu de 18,6), +1,4 Mo au total ; jamais affiché en v1, utile seulement à une fusion (entrée multiple, `[creuser]`) | **Noms seuls**, liste ordonnée ; si l'entrée multiple arrive, les JSON se régénèrent (non versionnés) |
 
-## 5. Reproduire
+## 5. Le pipeline (étape 2, 06/09/2026)
+
+`pipeline/prenoms_pipeline/jumeaux.py` reprend A et C tels quels : par sexe,
+matrice `M` = log10(indice) sur les 126 années, absent = effectif 2 ; toutes
+paires par blocs en float32 (`d² = |a|² + |b|² − 2ab`, produit des lignes
+centrées-normées pour la corrélation), 15 candidats par `argpartition`, puis
+**rescore exact en float64** et tri par (score, prénom) pour que la sortie
+ne dépende pas de la bibliothèque BLAS (le test de déterminisme rejoue le
+build). ≈ 30 s sur les 52 340 couples. Tests : jeu synthétique (jumeau
+identique à distance 0, facteur 3 à log10(3), miroir à corrélation −1),
+sortie réelle (aucun orphelin, même sexe, 10 par liste, têtes de liste de la
+section A, asymétrie : un voisin ne rend la pareille que dans 29 % des cas
+pour « courbe » et 26 % pour « rythme », les gros prénoms étant voisins de
+beaucoup de petits). Poids mesuré : 256 fichiers, 15,5 ko gz en médiane,
+18,2 ko max (budget 25), 3,9 Mo au total ; 30 s de calcul.
+
+## 6. Reproduire
 
 ```
 cd pipeline && uv run python explo/jumeaux_candidats.py data/raw/prenoms-2025.parquet --dpt 75 --dpt 09

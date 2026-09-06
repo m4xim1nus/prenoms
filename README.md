@@ -18,7 +18,7 @@ Prérequis : [uv](https://docs.astral.sh/uv/) (Python 3.12) et Node 22.
 ```
 cd pipeline
 make data            # télécharge les sources Insee (sha256 vérifié), construit
-                     # ../site/static/data/2025/ (16 000 fichiers), vérifie les budgets ; ≈ 1 min
+                     # ../site/static/data/2025/ (16 600 fichiers), vérifie les budgets ; ≈ 1 min
 make test            # pytest
 
 cd ../site

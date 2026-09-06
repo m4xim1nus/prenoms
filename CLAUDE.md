@@ -82,12 +82,15 @@ données réelles** et un livrable court validé par Max avant tout code
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
   chaque push sur `main`, GitHub Actions ne fait que les tests. 16 357 JSON
-  (56 Mo gz), 52 tests pytest, 55 tests vitest. Le détail des phases 0-5
+  (56 Mo gz) à la v1, 16 613 (60 Mo gz) depuis le cycle Jumeaux ; 66 tests
+  pytest, 55 tests vitest. Le détail des phases 0-5
   (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*.
 - **Cycle en cours : Jumeaux** (ouvert le 06/09/2026) — prénoms similaires
   (même sexe, même courbe, autres « même » à définir sur banc d'essai),
   précédé de deux retouches (zoom qui garde 2025 en année de fin, couleur
   de la barre d'onglets) et d'un menu hamburger pour la cinquième vue.
+  Étapes 0 à 2 faites le 06/09/2026 (retouches, banc d'essai, pipeline
+  `jumeaux/nat/{seau}.json`) ; reste la vue (étape 3) et la recette (4).
   Détail item par item dans `ROADMAP.md`.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV) et cycle Jumeaux (`jumeaux_candidats.py`, lit le Parquet) ; ce
@@ -119,9 +122,11 @@ tableau de bord Cloudflare). `bash build.sh` rejoue la même chose en local.
 Package `pipeline/prenoms_pipeline/` : `sources.py` (URL, sha256, dates
 épinglés par millésime), `load.py` (Parquet niveaux FRANCE/DEP, T35 champ
 FM), `indice.py`, `hashing.py` (crc32, seaux), `normalise.py`,
-`departements.py` (101 noms), `build.py` (une fonction pure par famille de
-fichiers, écriture département par département), `check.py` (budgets SPEC
-§2), `cli.py`. Python 3.12 via uv, pandas 3, pyarrow 25.
+`departements.py` (101 noms), `jumeaux.py` (voisins « même courbe » et
+« même rythme », toutes paires numpy, `docs/JUMEAUX.md` §5), `build.py` (une
+fonction pure par famille de fichiers, écriture département par
+département), `check.py` (budgets SPEC §2), `cli.py`. Python 3.12 via uv,
+numpy, pandas 3, pyarrow 25.
 
 Site `site/src/` : `lib/data/` (`millesime.ts` constantes du millésime,
 `types.ts`, `index.ts` chargement avec cache, `meta.svelte.ts`) ; fonctions

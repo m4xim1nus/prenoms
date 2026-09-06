@@ -49,13 +49,18 @@ Items `[→Jumeaux]` dans `BACKLOG.md`.
    l'**entrée multiple sort du cycle** (backlog `[creuser]`).
 2. **Pipeline** — deux listes de 10 voisins (distance brute, corrélation ;
    `docs/JUMEAUX.md` §1 pour les conventions : log10 de l'indice, absent =
-   effectif 2) par couple (prénom, sexe) national, rangées dans les
-   fichiers de séries existants (hash 256) plutôt que dans une nouvelle
-   famille de fichiers : le déploiement compte 16 400 fichiers pour une
-   limite Cloudflare de 20 000. Toutes paires sur 52 340 couples ≈ 24 s
-   (numpy) ; ≈ 12,6 Mo bruts, budget gz à poser et mesurer. Tests (aucun
-   voisin orphelin, même sexe, asymétrie documentée), `docs/SOURCES.md`
-   inchangé.
+   effectif 2) par couple (prénom, sexe) national. Cadrage initial : dans
+   les fichiers de séries existants (hash 256) plutôt qu'une nouvelle
+   famille, le déploiement comptant 16 400 fichiers pour 20 000. Tests
+   (aucun voisin orphelin, même sexe, asymétrie documentée),
+   `docs/SOURCES.md` inchangé.
+   *Fait le 06/09/2026* : `prenoms_pipeline/jumeaux.py`, famille
+   **séparée** `jumeaux/nat/{seau}.json` (Max, sur mesure : embarquées, les
+   séries passaient de 24 à 45 ko gz, budget 35 dépassé ; séparées, 256
+   fichiers de 19 ko max, budget 25 ko, 16 613 fichiers au total), **noms
+   seuls** (le score aurait coûté 30 % de poids sans usage en v1). ≈ 30 s
+   de calcul ; `meta.json` porte `jumeaux` ; `docs/SPEC.md` §2 et
+   `docs/JUMEAUX.md` §4-5 à jour.
 3. **Vue** — cinquième module, **un prénom en entrée**, deux listes avec
    phrase en clair (« Prénoms qui ont suivi la même courbe que Louise »,
    « … au même rythme que Louise »), chaque voisin ajoutable aux courbes en

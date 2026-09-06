@@ -45,14 +45,16 @@ minimum 5) ; `rang` est le rang Insee.
 | `meta.json` | millésime, date, sha256 des sources, années min/max, départements (code → nom), planchers, tailles de listes | 1 | ≈ 3 ko | 10 ko |
 | `series/nat/{seau}.json` | `{prenom: {sexe: [[valeur, rang, indice] \| null] × 126}}` ; `seau` = crc32(prenom) mod 256, deux chiffres hexadécimaux `00`…`ff` | 256 | 27 ko | 35 ko |
 | `series/dpt/{dpt}/{seau}.json` | même forme ; `seau` = crc32(prenom) mod 32, `00`…`1f` ; Mayotte a ses 126 cases, `null` avant 2012 | 3 232 | 30 ko | 40 ko |
+| `jumeaux/nat/{seau}.json` | `{prenom: {sexe: {"courbe": [prenom × 10], "rythme": [prenom × 10]}}}` ; même `seau` que `series/nat` ; voisins du même sexe, noms seuls dans l'ordre, définitions dans `docs/JUMEAUX.md` §1 et §4. **Ajouté au cycle Jumeaux (06/09/2026)** | 256 | 19 ko | 25 ko |
 | `annees/nat/{annee}.json` | `{sexe: [[prenom, valeur, rang, indice], …]}` trié par `rang`, **prénoms d'effectif ≥ 20 seulement** (plancher de début des tendances ; les tops ≤ 200 et les tendances n'y perdent rien) | 126 | 28 ko | 35 ko |
 | `annees/dpt/{dpt}/{annee}.json` | même forme, **tous les prénoms** du département (14 ko max, et un top 100 dans un petit département a besoin des effectifs 5) ; Mayotte : 2012-2025 seulement | 12 614 | 14 ko | 20 ko |
 | `index/{lettre}.json` | `[[prenom, cumul garçons, cumul filles], …]` trié par cumul total décroissant ; `lettre` = première lettre du prénom normalisé (`a`…`z`, sinon `_`) ; construit depuis le fichier national, **pas** depuis la liste Insee (135 k couples sans série) | ≤ 27 | 26 ko | 35 ko |
 | `global/nat.json` | `{"1": [[annee, T, N], …], "2": […], "etat_civil": {"1": [[annee, naissances], …], "2": […]}}` (T35, 1901-2024) | 1 | 2 ko | 5 ko |
 | `global/dpt/{dpt}.json` | `{"1": [[annee, T, N], …], "2": […]}` | 101 | 2 ko | 5 ko |
 
-Total : **16 358 fichiers** (limite Cloudflare Pages : 20 000, marge
-3 600 ; le site lui-même en ajoute quelques dizaines), ≈ 60 Mo gz. Le
+Total : **16 613 fichiers** (16 357 à la v1, plus 256 au cycle Jumeaux ;
+limite Cloudflare Pages : 20 000, marge 3 400 ; le site lui-même en ajoute
+quelques dizaines), ≈ 60 Mo gz. Le
 hachage est le `crc32` de zlib sur le prénom encodé en UTF-8 ; vecteurs de
 test partagés pipeline / site : `LOUISE` → 121853563 (seau nat `7b`, dpt
 `1b`), `LÉA` → 2297774724 (`84`, `04`), `JEAN-PIERRE` → 1757628787 (`73`,
@@ -61,7 +63,8 @@ test partagés pipeline / site : `LOUISE` → 121853563 (seau nat `7b`, dpt
 **Budget par requête utilisateur** (gz, à tester en phase 3) : courbe de
 3 prénoms ≤ 105 ko (3 seaux) ; ajout d'un prénom ≤ 35 ko ; top ≤ 35 ko ;
 tendances ≤ 70 ko (2 fichiers année) ; vue globale ≤ 5 ko ; première
-frappe dans le champ ≤ 35 ko. Le test de phase 3 casse si un fichier dépasse
+frappe dans le champ ≤ 35 ko ; jumeaux d'un prénom ≤ 25 ko (1 fichier,
+cycle Jumeaux). Le test de phase 3 casse si un fichier dépasse
 son budget ou si le nombre de fichiers dépasse 18 000.
 
 ### Définitions calculées par le pipeline
@@ -297,7 +300,8 @@ docs/  SPEC.md  SOURCES.md  …
 
 ## 7. Hors v1 et renvoyé
 
-Zoom temporel ; régions ; carte ; prénoms jumeaux ; export PNG ; variantes
+Zoom temporel ; régions ; carte ; prénoms jumeaux (livrés au cycle Jumeaux,
+`docs/JUMEAUX.md`) ; export PNG ; variantes
 orthographiques (l'index en montre l'ampleur : 4 750 formes normalisées
 couvrent 10 453 prénoms, « lea » propose LÉA, LEA, LÉÀ… classés par
 effectif, ce qui suffit en v1). Renvoyé en phase 5 : nom public, domaine,

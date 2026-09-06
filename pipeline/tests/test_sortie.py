@@ -50,6 +50,7 @@ def test_compte_de_fichiers(sortie):
     assert len(fichiers) <= check.MAX_FICHIERS
     assert len(list((sortie / "series/nat").glob("*.json"))) == SEAUX_NAT
     assert len(list((sortie / "series/dpt").glob("*/*.json"))) == 101 * SEAUX_DPT
+    assert len(list((sortie / "jumeaux/nat").glob("*.json"))) == SEAUX_NAT
     assert len(list((sortie / "annees/nat").glob("*.json"))) == NB_ANNEES
     assert len(list((sortie / "global/dpt").glob("*.json"))) == 101
     assert sorted(p.stem for p in (sortie / "index").glob("*.json")) == list("abcdefghijklmnopqrstuvwxyz")
@@ -107,6 +108,63 @@ def test_series_vs_parquet(lire, parquet):
         for a, v, r, i in zip(g["annee"], g["valeur"], g["rang"], g["indice"]):
             attendu[a - 1900] = [int(v), int(r), float(i)]
         assert serie(lire, prenom, sexe) == attendu, prenom
+
+
+# ---- prénoms jumeaux (docs/JUMEAUX.md) ---------------------------------------
+
+def _jumeaux(sortie):
+    for chemin in sorted((sortie / "jumeaux/nat").glob("*.json")):
+        yield chemin.stem, json.loads(chemin.read_text(encoding="utf-8"))
+
+
+def _couples_series(sortie):
+    return {(p, x) for _, obj in _series_nat(sortie) for p, sexes in obj.items() for x in sexes}
+
+
+def test_jumeaux_forme_et_sans_orphelin(sortie):
+    """Chaque couple (prénom, sexe) national a ses deux listes de 10 ; chaque voisin est un couple du même sexe."""
+    couples = _couples_series(sortie)
+    vus = set()
+    for s, obj in _jumeaux(sortie):
+        for prenom, sexes in obj.items():
+            assert nom_seau(seau(prenom, SEAUX_NAT), SEAUX_NAT) == s, prenom
+            for x, listes in sexes.items():
+                vus.add((prenom, x))
+                assert list(listes) == ["courbe", "rythme"]
+                for l in listes.values():
+                    assert len(l) == 10 and len(set(l)) == 10 and prenom not in l, (prenom, x)
+                    assert all((v, x) in couples for v in l), (prenom, x, l)
+    assert vus == couples
+
+
+@pytest.mark.parametrize("prenom, sexe, courbe, rythme", [
+    ("JEAN", "1", ["PIERRE", "FRANÇOIS"], ["ROBERT", "ROLLAND"]),
+    ("GABRIEL", "1", ["VICTOR", "ANTOINE"], ["AUGUSTIN", "LÉANDRE"]),
+    ("LOUISE", "2", ["ALICE", "JULIETTE"], ["GABRIELLE", "LÉONIE"]),
+    ("NATHALIE", "2", ["FLORENCE", "VALÉRIE"], ["VALÉRIE", "CHRISTÈLE"]),
+    ("CAMILLE", "2", ["MATHILDE", "CHARLOTTE"], ["ANAÏS", "JUSTINE"]),
+])
+def test_jumeaux_points_de_controle(lire, prenom, sexe, courbe, rythme):
+    """Têtes de liste de docs/JUMEAUX.md section A (candidats A et C)."""
+    j = lire(f"jumeaux/nat/{nom_seau(seau(prenom, SEAUX_NAT), SEAUX_NAT)}.json")[prenom][sexe]
+    assert j["courbe"][:2] == courbe and j["rythme"][:2] == rythme
+
+
+def test_jumeaux_asymetrie_documentee(sortie):
+    """Les listes ne sont pas symétriques : q voisin de p n'implique pas p voisin de q (un gros prénom
+    est le voisin de beaucoup de petits). Réciprocité mesurée le 06/09/2026 : 29 % (courbe), 26 % (rythme)."""
+    listes = {(p, x): l for _, obj in _jumeaux(sortie) for p, sexes in obj.items() for x, l in sexes.items()}
+    for nom in ("courbe", "rythme"):
+        total = reciproques = 0
+        for (p, x), l in listes.items():
+            for q in l[nom]:
+                total += 1
+                reciproques += p in listes[(q, x)][nom]
+        taux = reciproques / total
+        assert RECIPROCITE[nom][0] <= taux <= RECIPROCITE[nom][1], (nom, taux)
+
+
+RECIPROCITE = {"courbe": (0.20, 0.40), "rythme": (0.15, 0.35)}   # mesuré 0,291 et 0,255 (édition 2025)
 
 
 # ---- fichiers « année » ----------------------------------------------------
@@ -210,6 +268,7 @@ def test_meta(meta):
     assert len(meta["departements"]) == 101 and meta["departements"]["976"] == "Mayotte"
     assert meta["sources"]["parquet"]["sha256"] and meta["sources"]["t35"]["sha256"]
     assert meta["planchers"]["tendances"] == {"nat": [20, 50], "dpt": [10, 20]}
+    assert meta["jumeaux"] == {"voisins": 10, "listes": ["courbe", "rythme"], "effectif_absent": 2}
     assert "Insee" in meta["attribution"] and "Licence Ouverte" in meta["licence"]
 
 
