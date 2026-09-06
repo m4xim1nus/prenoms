@@ -1,5 +1,9 @@
 # Phase 2 — Concevoir : plan de travail et journal
 
+> **Archivé le 06/09/2026** : journal de phase figé à la clôture de la v1.
+> Le suivi vivant est dans `ROADMAP.md`, `BACKLOG.md` et `CHANGELOG.md` à la
+> racine.
+
 > Plan de la phase 2 (adopté par Max le 04/09/2026) **et journal
 > d'avancement**. Max fait `/clear` entre les étapes : ce fichier est la
 > mémoire de la phase. **Le lire en premier en début de session de phase 2,

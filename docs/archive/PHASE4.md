@@ -1,7 +1,11 @@
 # Phase 4 — Construire : plan de travail et journal
 
+> **Archivé le 06/09/2026** : journal de phase figé à la clôture de la v1.
+> Le suivi vivant est dans `ROADMAP.md`, `BACKLOG.md` et `CHANGELOG.md` à la
+> racine.
+
 > Plan de la phase 4 (adopté par Max le 04/09/2026) **et journal
-> d'avancement**. Même rôle que `docs/PHASE3.md` : mémoire de la phase entre
+> d'avancement**. Même rôle que `docs/archive/PHASE3.md` : mémoire de la phase entre
 > deux `/clear`.
 
 ## 1. Contexte

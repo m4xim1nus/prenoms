@@ -14,64 +14,78 @@ Audience : Max, famille et amis. Projet solo, sans deadline serrée, MIT.
 Ce que le site n'est pas : un générateur ou un dictionnaire de prénoms, un
 service avec comptes. Il **montre des séries Insee, joliment et vite**.
 
+## Workflow & docs
+
+Trois fichiers à la racine se partagent le suivi du projet, sans
+recouvrement (même format que CanoPaname) :
+
+| Fichier | Rôle | Quand l'éditer |
+|---|---|---|
+| `ROADMAP.md` | Plan opérationnel vivant : *Cycle en cours* (détaillé, item par item), *Prochains cycles* (noms, scope dégradé), *Cycles livrés* (3-5 lignes chacun), *Historique pré-1.0* (figé). | À chaque rotation de cycle, et quand le détail d'un prochain cycle se précise. |
+| `BACKLOG.md` | File d'attente non ordonnée des retours, idées et bugs. 1 ligne = 1 item, format `- [TAG] description (origine, date)`. | Append-only en cours de session. Tri en lot au début d'un cycle. |
+| `CHANGELOG.md` | Vérité release immuable (Keep a Changelog, SemVer, tags `v*`). | À chaque tag, et là **seulement**. |
+
+**Naming** : les cycles portent un codename court (*Jumeaux*), jamais un
+numéro SemVer ; la version se choisit au tag, d'après ce qui a réellement
+shippé. **Tags BACKLOG** : `[ ]` à trier, `[→Codename]` rangé dans un
+cycle, `[creuser]` mérite réflexion avant arbitrage, `[refusé]` tranché
+négatif (on garde la trace pour ne pas re-débattre). Origines : `user:moi`,
+`user:F&F`, `claude`, `gh#N`.
+
+**Rotation d'un cycle** (quand Max dit « ferme le cycle X ») :
+1. Compresser le bloc *Cycle en cours* de `ROADMAP.md` en 3-5 lignes et le
+   pousser en tête de *Cycles livrés* avec date et version.
+2. Vérifier que `CHANGELOG.md` a l'entrée `[X.Y.Z]` détaillée, poser le tag.
+3. Promouvoir le cycle suivant en *Cycle en cours* et le détailler depuis les
+   items `[→Codename]` du `BACKLOG.md` ; retirer du backlog les items livrés.
+
+Tout retour capté en session va d'abord dans `BACKLOG.md` (tag `[ ]`), pas
+dans `ROADMAP.md` : c'est la rotation qui promeut. Un cycle qui touche à
+une formule (indice, similarité) commence par un **banc d'essai chiffré sur
+données réelles** et un livrable court validé par Max avant tout code
+(modèle : `docs/INDICE.md` → `docs/FONCTIONS.md`).
+
 ## Documents de référence (ordre d'autorité)
 
 1. Les réponses de Max en session — toujours prioritaires.
-2. `docs/PLAN.md` — cadrage, décisions proposées, phases, questions ouvertes,
+2. `ROADMAP.md` (cycle en cours), `BACKLOG.md`, `CHANGELOG.md` — voir
+   ci-dessus.
+3. `docs/PLAN.md` — cadrage figé à la v1 : vision, décisions, règles dures,
    inventaire de l'ancien outil (annexe A), fiche des données Insee 2025
-   (annexe B). **Lire en premier.**
-3. `docs/SPEC.md` — **spécification v1** (livrable phase 2, validée J2) :
-   fichiers JSON et budgets, pipeline, stack et routes du site, règles
-   d'affichage. Elle prime sur `FONCTIONS.md` (amendements listés en §8).
-   Annexes : `docs/DECOUPAGE.md` (mesures du découpage et des planchers,
-   sortie de `pipeline/explo/decoupage_json.py`), `docs/PHASE2.md` (journal
-   et décisions de la phase 2), `docs/maquette/courbes.html` (maquette
-   jetable, données inventées, ne pas réutiliser).
-   `docs/SOURCES.md` (provenance, sha256, écarts mesurés, livrable phase 3)
-   et `docs/PHASE3.md` (journal, décisions et rapport de poids de la phase 3).
-   `docs/PHASE4.md` (journal de la phase 4, recette), `docs/PHASE5.md`
-   (plan de publication, répartition Claude/Max), `docs/MISE_A_JOUR.md`
-   (procédure de changement de millésime).
-4. `docs/FONCTIONS.md` — périmètre fonctionnel v1 et définition de l'indice
-   (livrable phase 1). `docs/INDICE.md` — banc d'essai chiffré des
-   définitions de l'indice, sortie de `pipeline/explo/indice_candidats.py`.
-5. `docs/old/Prénoms/` — l'ancien outil (notebook `prenoms_explorer.ipynb` +
-   `scripts/`). Sert de **spécification fonctionnelle**, pas de code à
+   (annexe B). Ses sections phases, jalons et questions ouvertes sont
+   closes ; l'historique vit dans `ROADMAP.md`.
+4. `docs/SPEC.md` — **spécification v1** (validée J2) : fichiers JSON et
+   budgets, pipeline, stack et routes du site, règles d'affichage. Elle
+   prime sur `FONCTIONS.md` (amendements listés en §8). Les écarts entre la
+   spec et ce qui a été construit sont listés dans `docs/archive/PHASE4.md`
+   §5. Annexes : `docs/DECOUPAGE.md` (mesures du découpage et des
+   planchers, sortie de `pipeline/explo/decoupage_json.py`),
+   `docs/maquette/courbes.html` (maquette jetable, données inventées, ne
+   pas réutiliser). `docs/SOURCES.md` (provenance, sha256, écarts
+   mesurés), `docs/MISE_A_JOUR.md` (procédure de changement de millésime).
+5. `docs/FONCTIONS.md` — périmètre fonctionnel v1 et définition de
+   l'indice. `docs/INDICE.md` — banc d'essai chiffré des définitions de
+   l'indice, sortie de `pipeline/explo/indice_candidats.py`.
+6. `docs/archive/PHASE2.md` à `PHASE5.md` — journaux des phases de la v1,
+   figés (décisions datées, recettes, rapports de poids). À consulter pour
+   le « pourquoi » d'une décision, pas pour l'état du projet.
+7. `docs/old/Prénoms/` — l'ancien outil (notebook `prenoms_explorer.ipynb`
+   + `scripts/`). Sert de **spécification fonctionnelle**, pas de code à
    réutiliser : il ciblait l'édition 2022 du fichier, dont le format a changé.
 
 ## État du projet
 
-- **Phase 0 (cadrage) close le 04/09/2026**, `docs/PLAN.md` validé par Max.
-- **Phase 1 close le 04/09/2026**, `docs/FONCTIONS.md` validé par Max
-  (jalon J1) : périmètre v1, indice, série état civil.
-- **Phase 2 close le 04/09/2026**, `docs/SPEC.md` validée par Max (jalon
-  J2) : JSON, budgets, stack, règles d'affichage.
-- **Phase 3 close le 04/09/2026 (jalon J3)** : `pipeline/` produit
-  `site/static/data/2025/` (16 357 fichiers, 56 Mo gz, 37 s), 52 tests
-  verts, budgets respectés. Journal et rapport de poids : `docs/PHASE3.md` ;
-  provenance et écarts mesurés : `docs/SOURCES.md`.
-- **Phase 4 construite le 04/09/2026 (J4 en local)** : `site/` SvelteKit +
-  D3, cinq vues (courbes, top, tendances, globale, méthode), build statique
-  vérifié en preview. **Première recette de Max sur téléphone le
-  05/09/2026** : sept retours traités (exemples par sexe, Entrée dans le
-  champ, onglets visibles, mémoire des vues, zoom horizontal, courbes en
-  trait continu seul ; « prénoms similaires » noté pour la v2), 55 tests, 16 395
-  fichiers. Journal, décisions et écarts avec la spec : `docs/PHASE4.md`.
-  **Jalon J5 validé par Max le 05/09/2026** (« tout est validé »).
-- **Phase 5 (publier) engagée le 05/09/2026**, plan et journal
-  `docs/PHASE5.md`. Décisions de Max : dépôt **public `m4xim1nus/prenoms`**,
-  site **`prenoms.technoperchoir.fr`** (Cloudflare Pages, projet `prenoms`),
-  nom public « Prénoms », **`noindex`**, déploiement **à chaque push sur
-  `main`** par l'**intégration Git de Cloudflare Pages**, qui exécute
-  `build.sh` à la racine (uv → pipeline → `npm run build`, sortie
-  `site/build`) ; aucun secret. `.github/workflows/tests.yml` ne fait que
-  les tests. (Révisé le 05/09/2026 : la version « Actions + wrangler » a
-  été abandonnée, le tableau de bord ne permettant plus de créer un projet
-  Pages vide.)
-  Faits : LICENSE MIT, README, CHANGELOG 1.0.0, `_headers`, `robots.txt`,
-  page 404, `docs/MISE_A_JOUR.md` (procédure annuelle), test de cohérence du
-  millésime. **En attente de Max** : projet Pages connecté au dépôt et
-  domaine (`docs/PHASE5.md` §3), puis premier déploiement et clôture J6.
+- **v1 (`1.0.0`) en ligne depuis le 05/09/2026** sur
+  <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
+  Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
+  chaque push sur `main`, GitHub Actions ne fait que les tests. 16 357 JSON
+  (56 Mo gz), 52 tests pytest, 55 tests vitest. Le détail des phases 0-5
+  (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*.
+- **Cycle en cours : Jumeaux** (ouvert le 06/09/2026) — prénoms similaires
+  (même sexe, même courbe, autres « même » à définir sur banc d'essai),
+  précédé de deux retouches (zoom qui garde 2025 en année de fin, couleur
+  de la barre d'onglets) et d'un menu hamburger pour la cinquième vue.
+  Détail item par item dans `ROADMAP.md`.
 - `pipeline/explo/` contient les scripts exploratoires des phases 1-2 (lisent
   les CSV) ; ce ne sont pas le pipeline.
 
@@ -150,7 +164,7 @@ dans l'URL). Svelte 5 runes partout, D3 déclaratif (pas de `d3-selection`).
   casse capitalisée ; 8 prénoms max ; listes 20/50/200 (10/20/100 en
   département) ; identifiants métier en français, techniques en anglais ;
   JSON non versionnés, police auto-hébergée, aucune requête tierce.
-- **Recette du 05/09/2026 (détail `docs/PHASE4.md` §4-5)** : les onglets
+- **Recette du 05/09/2026 (détail `docs/archive/PHASE4.md` §4-5)** : les onglets
   ramènent chaque vue telle qu'on l'a quittée (mémoire de session, hors URL
   partagée) ; zoom horizontal du graphe en état local, jamais dans l'URL ;
   **courbe = un seul trait continu par série, aucun codage sous 20
@@ -190,9 +204,11 @@ dans l'URL). Svelte 5 runes partout, D3 déclaratif (pas de `d3-selection`).
 
 ## Méthode de travail
 
-- **Ne pas trancher à la place de Max** les questions ouvertes de
-  `docs/PLAN.md` §7 ; les lui poser par petits lots.
-- Chaque phase a un livrable court validé par Max avant la suivante.
+- **Ne pas trancher à la place de Max** les questions ouvertes d'un cycle
+  (listées dans `ROADMAP.md`) ; les lui poser par petits lots, avec formule,
+  lecture et effets chiffrés sur données réelles.
+- Chaque cycle a un livrable court validé par Max avant le code ; Max
+  recette sur son téléphone avant le tag.
 - Toujours choisir la simplicité quand un arbitrage simplicité ↔ scale se
   présente.
 - `docs/old/Prénoms/data/` (79 Mo de CSV 2022) n'est pas versionné.

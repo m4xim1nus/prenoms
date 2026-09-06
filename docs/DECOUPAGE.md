@@ -4,7 +4,7 @@
 > par Claude Code sur les CSV de l'édition 2025 du fichier des prénoms Insee
 > (`pipeline/data/raw/`, non versionnés). Les tableaux de la seconde partie
 > sont la sortie brute de `pipeline/explo/decoupage_json.py` ; les décisions
-> de Max sont consignées dans `docs/PHASE2.md` et `docs/SPEC.md`.
+> de Max sont consignées dans `docs/archive/PHASE2.md` et `docs/SPEC.md`.
 
 ## Ce qu'il faut retenir
 

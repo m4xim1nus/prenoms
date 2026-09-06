@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build complet, exécuté par Cloudflare Pages à chaque push (docs/PHASE5.md §2) :
+# Build complet, exécuté par Cloudflare Pages à chaque push (docs/archive/PHASE5.md §2) :
 # sources Insee (sha256 vérifié) → JSON → site statique dans site/build/.
 # Reproductible en local : `bash build.sh` (≈ 2 min ; uv et Node 22 requis,
 # uv télécharge lui-même Python 3.12 s'il manque, d'après pipeline/.python-version).

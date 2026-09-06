@@ -57,8 +57,11 @@ L'Insee publie une édition par an. La procédure est dans
 - `pipeline/` : paquet Python `prenoms_pipeline` (sources épinglées,
   chargement Parquet, indice, découpage, budgets), `Makefile`, tests.
 - `site/` : SvelteKit (adapter-static) + D3, Svelte 5, Vitest.
+- `ROADMAP.md` (cycle en cours et cycles livrés), `BACKLOG.md` (retours et
+  idées), `CHANGELOG.md` (versions).
 - `docs/` : cadrage (`PLAN.md`), périmètre (`FONCTIONS.md`), spécification
-  (`SPEC.md`), sources et écarts mesurés (`SOURCES.md`), journaux de phase.
+  (`SPEC.md`), sources et écarts mesurés (`SOURCES.md`), procédure annuelle
+  (`MISE_A_JOUR.md`), journaux des phases de la v1 (`archive/`).
 
 ## Données et licences
 

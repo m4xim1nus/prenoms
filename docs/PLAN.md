@@ -1,5 +1,11 @@
 # Prénoms — Cadrage et plan de projet
 
+> **Cadrage figé le 06/09/2026, à la clôture de la v1.** Les sections 1-4 et
+> les annexes restent la référence (vision, décisions, règles dures,
+> données). Les §5-7 (phases, jalons, questions ouvertes) sont **closes** :
+> le suivi vivant est dans `ROADMAP.md`, `BACKLOG.md` et `CHANGELOG.md` à la
+> racine.
+
 > **Statut.** Proposition rédigée le 04/09/2026 par Claude Code à partir de
 > l'ancien outil perso (`docs/old/Prénoms/`, notebook + scripts pandas de
 > nov.-déc. 2024) et de l'état actuel du fichier des prénoms Insee (édition
@@ -124,7 +130,7 @@ décidant ce qui entre en v1 et ce qui attend.
 
 ### Phase 2 — Concevoir : données, spec technique, maquette ✅ (04/09/2026)
 Livrables : `docs/SPEC.md` (validée par Max, J2), `docs/DECOUPAGE.md`
-(mesures, sortie de `pipeline/explo/decoupage_json.py`), `docs/PHASE2.md`
+(mesures, sortie de `pipeline/explo/decoupage_json.py`), `docs/archive/PHASE2.md`
 (journal et décisions), `docs/maquette/courbes.html` (maquette jetable).
 Plan initial :
 - **Modèle de données et découpage des JSON** : séries nationales par prénom
@@ -146,7 +152,7 @@ Plan initial :
 
 ### Phase 3 — Récolter : le pipeline ✅ (04/09/2026)
 Livrables : `pipeline/` (uv, pandas, pyarrow, pytest ; `make data`),
-`docs/SOURCES.md`, `docs/PHASE3.md` (journal, décisions, rapport de poids).
+`docs/SOURCES.md`, `docs/archive/PHASE3.md` (journal, décisions, rapport de poids).
 Plan initial :
 - `pipeline/` Python : téléchargement du Parquet Insee (épinglé par millésime
   + somme de contrôle), contrôles (annexe B rejouée en tests), transformation
@@ -157,7 +163,7 @@ Plan initial :
 
 ### Phase 4 — Construire ✅ (04/09/2026, recette J5 validée le 05/09/2026)
 Livrables : `site/` (SvelteKit + D3, cinq vues, 50 tests, build statique),
-`docs/PHASE4.md` (journal, décisions, écarts). Déploiement différé en
+`docs/archive/PHASE4.md` (journal, décisions, écarts). Déploiement différé en
 phase 5 (Max). Plan initial :
 1. **v0 « une courbe qui marche »** : un champ prénom, une courbe nationale,
    toute la chaîne pipeline → JSON → SvelteKit → D3 → build statique →
@@ -166,13 +172,19 @@ phase 5 (Max). Plan initial :
    filtre département ; top ; tendances ; vue globale ; page méthode.
 3. Recette sur téléphone à chaque fonction (Max, family & friends).
 
-### Phase 5 — Publier
+### Phase 5 — Publier ✅ (05/09/2026, J6)
+Livrables : dépôt public `m4xim1nus/prenoms`, `build.sh` exécuté par
+l'intégration Git de Cloudflare Pages, LICENSE, README, `CHANGELOG.md`
+1.0.0, `docs/MISE_A_JOUR.md`, journal `docs/archive/PHASE5.md`. Plan initial :
 Nom et domaine, déploiement Cloudflare Pages branché sur le repo, page
 méthode et limites, mentions Insee/licence, README, changelog. Puis
 procédure de mise à jour annuelle documentée (« l'Insee a publié l'édition
 2026 : changer un paramètre, relancer, vérifier, déployer »).
 
-### Post-v1 (idées, non engageantes)
+### Post-v1
+Idées d'origine (04/09/2026), désormais suivies dans `BACKLOG.md` et
+`ROADMAP.md` (cycle *Jumeaux* ouvert le 06/09/2026 sur les « prénoms
+jumeaux ») :
 Régions ; carte par département d'un prénom donné (le fichier s'y prête) ;
 **« prénoms jumeaux »** (courbes les plus proches, ou autre similarité —
 **demandé par un testeur lors de la recette du 05/09/2026**, premier
@@ -188,7 +200,7 @@ variantes orthographiques (LÉA/LEA) ; fenêtre de zoom dans l'URL partagée.
 - **J3** — Pipeline vert : JSON produits, tests et budgets OK. ✅ 04/09/2026
 - **J4** — v0 en ligne sur Cloudflare Pages. ✅ 04/09/2026 en preview local (mise en ligne différée en phase 5, décision de Max)
 - **J5** — Fonctions v1 complètes, recettées sur mobile. ✅ 05/09/2026 (recette de Max sur téléphone, « tout est validé »)
-- **J6** — Publication : domaine, page méthode, procédure de mise à jour. En cours (05/09/2026) : dépôt, workflow, README, `docs/MISE_A_JOUR.md` faits ; mise en ligne en attente des actions Cloudflare de Max (`docs/PHASE5.md` §3).
+- **J6** — Publication : domaine, page méthode, procédure de mise à jour. ✅ 05/09/2026 (site en ligne sur `prenoms.technoperchoir.fr`, dépôt public, `docs/MISE_A_JOUR.md` ; journal `docs/archive/PHASE5.md`).
 
 ## 7. Questions ouvertes (ne pas trancher sans Max)
 
@@ -216,7 +228,7 @@ Tranché le 04/09/2026 en phase 1 (détail `docs/FONCTIONS.md` §3, mesures
 - **Périmètre v1** : les quatre fonctions et les petits plus.
 
 Tranché le 04/09/2026 en phase 2 (détail `docs/SPEC.md`, chiffres
-`docs/DECOUPAGE.md`, décisions `docs/PHASE2.md` §5-6) :
+`docs/DECOUPAGE.md`, décisions `docs/archive/PHASE2.md` §5-6) :
 
 - **Sous le seuil** : `null` dans les JSON (jamais 0) ; à l'écran, une
   ligne plancher « absent » sous l'axe avec un point creux par année
@@ -238,7 +250,7 @@ Tranché le 04/09/2026 en phase 2 (détail `docs/SPEC.md`, chiffres
 | Question | Options / recommandation | Se tranche en |
 |---|---|---|
 | **Domaine** | Tranché le 05/09/2026 : **`prenoms.technoperchoir.fr`** (zone déjà chez Cloudflare), projet Pages `prenoms`, `noindex` | Phase 5 ✅ |
-| **Déploiement automatique** | Tranché le 05/09/2026 : **intégration Git de Cloudflare Pages**, qui exécute `build.sh` (pipeline + site) à chaque push sur `main` (dépôt public `m4xim1nus/prenoms`) ; GitHub Actions ne fait que les tests ; détail `docs/PHASE5.md` | Phase 5 ✅ |
+| **Déploiement automatique** | Tranché le 05/09/2026 : **intégration Git de Cloudflare Pages**, qui exécute `build.sh` (pipeline + site) à chaque push sur `main` (dépôt public `m4xim1nus/prenoms`) ; GitHub Actions ne fait que les tests ; détail `docs/archive/PHASE5.md` | Phase 5 ✅ |
 
 ---
 

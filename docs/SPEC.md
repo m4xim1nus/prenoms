@@ -4,7 +4,7 @@
 > (`docs/PLAN.md` §5). **Validée par Max le 04/09/2026 (jalon J2).**
 > Elle fige le modèle de données, le squelette du site et les règles
 > d'affichage ; les chiffres viennent de `docs/DECOUPAGE.md`, les décisions
-> de `docs/PHASE2.md` §5-6, la maquette de `docs/maquette/courbes.html`.
+> de `docs/archive/PHASE2.md` §5-6, la maquette de `docs/maquette/courbes.html`.
 > Ordre d'autorité : réponses de Max > cette spec > `FONCTIONS.md` >
 > `PLAN.md`. Les points où elle amende `FONCTIONS.md` sont listés au §8.
 
