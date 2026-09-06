@@ -40,15 +40,26 @@ Items `[→Jumeaux]` dans `BACKLOG.md`.
    sens de l'entrée multiple (voisins du « centre » des prénoms choisis, ou
    voisins communs). Livrable : `docs/JUMEAUX.md` court, validé avant tout
    code.
-2. **Pipeline** — voisins précalculés par prénom et sexe, rangés dans les
+   *Fait le 06/09/2026* : `pipeline/explo/jumeaux_candidats.py` et
+   `docs/JUMEAUX.md` (sept candidats, six prénoms tests, Paris et Ariège,
+   coût du précalcul). Décisions de Max : **deux listes par prénom**,
+   « même courbe » (distance brute entre popularités en log) et « même
+   rythme » (corrélation) ; **même sexe** ; **tous les couples** ont une
+   liste ; **France seule** en v1 ; **10 voisins** stockés et affichés ;
+   l'**entrée multiple sort du cycle** (backlog `[creuser]`).
+2. **Pipeline** — deux listes de 10 voisins (distance brute, corrélation ;
+   `docs/JUMEAUX.md` §1 pour les conventions : log10 de l'indice, absent =
+   effectif 2) par couple (prénom, sexe) national, rangées dans les
    fichiers de séries existants (hash 256) plutôt que dans une nouvelle
    famille de fichiers : le déploiement compte 16 400 fichiers pour une
-   limite Cloudflare de 20 000. Budgets de poids mesurés, tests (aucun
-   voisin orphelin, symétrie ou non documentée), `docs/SOURCES.md`
+   limite Cloudflare de 20 000. Toutes paires sur 52 340 couples ≈ 24 s
+   (numpy) ; ≈ 12,6 Mo bruts, budget gz à poser et mesurer. Tests (aucun
+   voisin orphelin, même sexe, asymétrie documentée), `docs/SOURCES.md`
    inchangé.
-3. **Vue** — cinquième module, phrase en clair (« Prénoms qui ont suivi la
-   même courbe que Louise »), chaque voisin ajoutable aux courbes en un
-   toucher. Avec une cinquième vue, la barre d'onglets ne tient plus sur
+3. **Vue** — cinquième module, **un prénom en entrée**, deux listes avec
+   phrase en clair (« Prénoms qui ont suivi la même courbe que Louise »,
+   « … au même rythme que Louise »), chaque voisin ajoutable aux courbes en
+   un toucher ; en département, voisins nationaux (à préciser en maquette). Avec une cinquième vue, la barre d'onglets ne tient plus sur
    téléphone : **menu hamburger** (ou équivalent) à concevoir en maquette
    avant le code.
 4. **Recette téléphone, page méthode, `CHANGELOG.md`** — entrée `1.1.0`
@@ -57,7 +68,8 @@ Items `[→Jumeaux]` dans `BACKLOG.md`.
 **Hors scope assumé** : similarité calculée dans le navigateur ; « même
 sonorité » phonétique (pas de source fiable, la forme normalisée de l'index
 suffit) ; comparaison inter-zones (un indice départemental ne se compare
-pas au national).
+pas au national) ; entrée multiple (plusieurs prénoms → voisins communs) et
+voisins départementaux, renvoyés au backlog le 06/09/2026.
 
 ## Prochains cycles
 

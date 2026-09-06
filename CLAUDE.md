@@ -66,6 +66,9 @@ données réelles** et un livrable court validé par Max avant tout code
 5. `docs/FONCTIONS.md` — périmètre fonctionnel v1 et définition de
    l'indice. `docs/INDICE.md` — banc d'essai chiffré des définitions de
    l'indice, sortie de `pipeline/explo/indice_candidats.py`.
+   `docs/JUMEAUX.md` — banc d'essai chiffré des définitions de « prénoms
+   jumeaux » (cycle Jumeaux), sortie de
+   `pipeline/explo/jumeaux_candidats.py`, décisions de Max en §4.
 6. `docs/archive/PHASE2.md` à `PHASE5.md` — journaux des phases de la v1,
    figés (décisions datées, recettes, rapports de poids). À consulter pour
    le « pourquoi » d'une décision, pas pour l'état du projet.
@@ -86,8 +89,9 @@ données réelles** et un livrable court validé par Max avant tout code
   précédé de deux retouches (zoom qui garde 2025 en année de fin, couleur
   de la barre d'onglets) et d'un menu hamburger pour la cinquième vue.
   Détail item par item dans `ROADMAP.md`.
-- `pipeline/explo/` contient les scripts exploratoires des phases 1-2 (lisent
-  les CSV) ; ce ne sont pas le pipeline.
+- `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
+  les CSV) et cycle Jumeaux (`jumeaux_candidats.py`, lit le Parquet) ; ce
+  ne sont pas le pipeline.
 
 ## Commandes
 

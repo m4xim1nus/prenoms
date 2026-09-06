@@ -44,6 +44,13 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 ## À creuser
 
+- [creuser] Jumeaux de plusieurs prénoms (voisins communs) : la fusion des
+  listes stockées suffit si elles font 20 (`docs/JUMEAUX.md` §3, section F) ;
+  gardé pour un autre cycle ou module (user:moi, 2026-09-06)
+- [creuser] Jumeaux par département : Paris lisible, petits départements =
+  bruit, ≈ 9,5 Mo bruts par liste de 10 pour les couples de cumul ≥ 100
+  (`docs/JUMEAUX.md` §3, section G) ; France seule en v1 (user:moi,
+  2026-09-06)
 - [creuser] Régions comme zone intermédiaire entre France et département
   (`docs/PLAN.md` post-v1, 2026-09-04)
 - [creuser] Carte par département d'un prénom donné, le fichier s'y prête
