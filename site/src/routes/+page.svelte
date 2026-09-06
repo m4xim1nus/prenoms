@@ -249,7 +249,7 @@
         {/if}
         {#if etat.echelle === 'log'}Échelle logarithmique.{/if}
         Sur la ligne « absent » : moins de 3 naissances.
-        <span class="tactile">Pincez à deux doigts pour zoomer sur des années.</span>
+        <span class="tactile">Pincez à deux doigts pour zoomer sur les dernières années.</span>
         <span class="souris"
           >Sélectionnez des années à la souris, ou ctrl + molette, pour zoomer.</span
         >

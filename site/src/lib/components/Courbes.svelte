@@ -3,6 +3,9 @@
   // et chemins calculés par d3-scale / d3-shape. Axe des x 1900-2025 par
   // défaut, resserré par pincement à deux doigts, ctrl + molette ou sélection
   // à la souris (état local, hors URL) ; l'axe des y se recale sur la fenêtre.
+  // Pincement et molette gardent l'année de fin (2025, dernier millésime) et
+  // ne déplacent que l'année de début (recette du 06/09/2026) ; seule la
+  // sélection à la souris choisit ses deux bornes.
   // Un seul trait continu par série, quel que soit l'effectif (recette du
   // 05/09/2026 : plus aucun codage sous 20 naissances, la bulle et le tableau
   // portent la mention « effectif faible ») ; une barre pleine sur la ligne
@@ -145,7 +148,7 @@
   let cadre: HTMLDivElement | undefined = $state();
   let svg: SVGSVGElement | undefined = $state();
   const doigts = new Map<number, number>(); // pointerId → clientX
-  let pince: { a1: number; a2: number } | null = null; // années sous les deux doigts au départ
+  let pince: { a1: number; a2: number; fin: number } | null = null; // années sous les deux doigts au départ, année de fin gardée
   let brosse = $state.raw<{ debut: number; fin: number } | null>(null); // sélection souris, en px
   const gauche = () => cadre?.getBoundingClientRect().left ?? 0;
 
@@ -165,7 +168,7 @@
     doigts.set(e.pointerId, e.clientX);
     if (doigts.size === 2) {
       const [p1, p2] = [...doigts.values()].map((c) => c - gauche());
-      pince = { a1: x.invert(p1), a2: x.invert(p2) };
+      pince = { a1: x.invert(p1), a2: x.invert(p2), fin: fenetre[1] };
       brosse = null;
       survol = null;
     } else if (doigts.size === 1) {
@@ -179,12 +182,12 @@
   function pointermove(e: PointerEvent) {
     if (doigts.has(e.pointerId)) doigts.set(e.pointerId, e.clientX);
     if (pince && doigts.size >= 2) {
-      // Les deux années saisies restent sous les doigts : d'où la fenêtre.
+      // L'écart entre les doigts fixe l'échelle (les années saisies restent à la même
+      // distance l'une de l'autre) ; l'année de fin ne bouge pas, seul le début recule ou avance.
       const [p1, p2] = [...doigts.values()].map((c) => c - gauche());
       if (Math.abs(p2 - p1) < 10) return;
-      const parPx = (pince.a2 - pince.a1) / (p2 - p1);
-      const d0 = pince.a1 - (p1 - marge.l) * parPx;
-      poserFenetre(d0, d0 + W * parPx);
+      const etendue = (W * (pince.a2 - pince.a1)) / (p2 - p1);
+      poserFenetre(pince.fin - etendue, pince.fin);
       return;
     }
     if (brosse && e.buttons & 1) {
@@ -209,13 +212,12 @@
     if (e.pointerType === 'mouse' && !brosse) survol = null;
   }
   function molette(e: WheelEvent) {
-    // ctrl + molette (ou pincement sur pavé tactile) : zoom autour du curseur ;
+    // ctrl + molette (ou pincement sur pavé tactile) : zoom en gardant l'année de fin ;
     // molette horizontale : déplacement de la fenêtre. La molette verticale seule fait défiler la page.
     if (e.ctrlKey || e.metaKey) {
       e.preventDefault();
-      const a = x.invert(e.clientX - gauche());
       const k = Math.exp(e.deltaY * 0.004);
-      poserFenetre(a - (a - fenetre[0]) * k, a + (fenetre[1] - a) * k);
+      poserFenetre(fenetre[1] - (fenetre[1] - fenetre[0]) * k, fenetre[1]);
     } else if (zoome && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
       e.preventDefault();
       const dep = (e.deltaX / W) * (fenetre[1] - fenetre[0]);

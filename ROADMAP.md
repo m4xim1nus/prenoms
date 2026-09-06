@@ -22,6 +22,11 @@ Items `[→Jumeaux]` dans `BACKLOG.md`.
    passer d'abord : le zoom à deux doigts **garde l'année de fin** (2025,
    dernier millésime) et ne déplace que l'année de début ; les quatre vues
    sont peu visibles, **changer la couleur** de la barre d'onglets.
+   *Fait le 06/09/2026* : pincement et ctrl + molette gardent l'année de
+   fin, la sélection à la souris garde ses deux bornes ; barre d'onglets en
+   couleurs inversées (encre sur fond clair, l'inverse en sombre), chrome
+   toujours neutre. Recette Chromium rejouée (pincement CDP, clair et
+   sombre) ; à recetter sur téléphone par Max.
 1. **Cadrage : définir « même »** — banc d'essai chiffré sur données
    réelles, au format de `docs/INDICE.md` : pour chaque candidat (distance
    entre courbes de popularité en log, normalisées par leur maximum ;

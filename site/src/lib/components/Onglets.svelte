@@ -1,6 +1,8 @@
 <script lang="ts">
   // Les quatre vues. Pictogramme + libellé, cibles larges, barre fixe en bas
-  // sur téléphone (recette du 05/09/2026 : la barre passait inaperçue).
+  // sur téléphone (recette du 05/09/2026 : la barre passait inaperçue), en
+  // couleurs inversées, encre sur fond clair (recette du 06/09/2026 : les
+  // vues restaient peu visibles). Le chrome reste neutre : aucune teinte de série.
   import { page } from '$app/state';
   import { souvenir } from '$lib/memoire.svelte';
   import { lienVue } from '$lib/url';
@@ -35,9 +37,9 @@
     display: flex;
     gap: 2px;
     padding: 3px;
-    border: 1px solid var(--hair);
+    border: 1px solid var(--ink);
     border-radius: 999px;
-    background: var(--surface);
+    background: var(--ink);
   }
   a {
     flex: 1;
@@ -46,7 +48,8 @@
     justify-content: center;
     gap: 6px;
     text-decoration: none;
-    color: var(--ink);
+    color: var(--surface);
+    opacity: 0.82;
     font-size: 13.5px;
     font-weight: 500;
     padding: 6px 12px;
@@ -64,8 +67,9 @@
     stroke-linejoin: round;
   }
   a[aria-current='page'] {
-    background: var(--ink);
-    color: var(--surface);
+    background: var(--surface);
+    color: var(--ink);
+    opacity: 1;
   }
   /* Téléphone : barre fixe en bas (docs/SPEC.md §4.4, §5.5), pictogramme au-dessus du libellé. */
   @media (max-width: 759px) {
