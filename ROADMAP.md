@@ -89,8 +89,10 @@ Items `[→Jumeaux]` dans `BACKLOG.md`.
    *Premiers retours de Max, 07/09/2026, appliqués le jour même* : mot
    d'écran **« Similaires »** (onglet, titres, route `/similaires`, ancre
    `/methode#similaires` ; « jumeaux » reste le nom de code et le nom de la
-   famille `jumeaux/nat/`) ; bouton de menu **blanc** sur téléphone, pour ne
-   plus ressembler à un sélecteur ; en-tête « Prénoms · 125 ans de prénoms
+   famille `jumeaux/nat/`) ; bouton de menu sur téléphone en **bleu
+   d'accent** (`--s1`, texte blanc ; d'abord passé en blanc, Max l'a voulu
+   en couleur : il est à la fois le titre de la vue et le sélecteur
+   général), vue courante du menu dans le même bleu ; en-tête « Prénoms · 125 ans de prénoms
    en France », l'édition Insee ne vit plus qu'au pied de page ; le bouton
    « + Courbes » devient **« Courbes › »** avec l'icône de la vue (le « + »
    laissait croire qu'on ajoutait une courbe sur place) ; dans **Global**,

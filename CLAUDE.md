@@ -93,7 +93,7 @@ données réelles** et un livrable court validé par Max avant tout code
   `jumeaux/nat/{seau}.json`, vue `/similaires` avec menu en haut sur
   téléphone, maquette `docs/maquette/jumeaux.html`) ; premiers retours de
   recette de Max le 07/09/2026 (mot d'écran **« Similaires »**, « jumeaux »
-  reste le nom de code ; menu blanc ; en-tête sans Insee ; bouton
+  reste le nom de code ; bouton de menu en bleu d'accent ; en-tête sans Insee ; bouton
   « Courbes › » ; bulle d'année dans Global ; **8 voisins affichés** par
   liste sur les 10 stockés) ; reste la recette finale et le tag (étape 4).
   Détail item par item dans `ROADMAP.md`.

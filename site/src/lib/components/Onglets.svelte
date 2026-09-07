@@ -8,9 +8,11 @@
   // sur fond clair, recette du 06/09/2026). Sur téléphone, un bouton dans
   // l'en-tête porte le nom de la vue courante et ouvre la liste des vues
   // (maquette du cycle Jumeaux, décision de Max du 06/09/2026 : plus de barre
-  // fixe en bas, le bas de l'écran revient au contenu) ; ce bouton est blanc
-  // pour ne pas se confondre avec un sélecteur (recette du 07/09/2026). Le
-  // chrome reste neutre : aucune teinte de série.
+  // fixe en bas, le bas de l'écran revient au contenu). Ce bouton est à la
+  // fois le titre de la vue et le sélecteur général : il porte le bleu
+  // d'accent du site (`--s1`, celui du focus), pour se voir et ne pas se
+  // confondre avec un sélecteur encre (recette de Max du 07/09/2026). Le
+  // reste du chrome reste neutre.
   import { page } from '$app/state';
   import { souvenir } from '$lib/memoire.svelte';
   import { lienVue } from '$lib/url';
@@ -152,15 +154,15 @@
     display: none;
     position: relative;
   }
-  /* Blanc, à l'inverse des sélecteurs (encre) : recette de Max du 07/09/2026. */
+  /* Bleu d'accent, texte blanc : ni encre comme les sélecteurs, ni blanc comme les cartes. */
   .bouton {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    border: 1px solid var(--hair);
-    background: var(--surface);
-    color: var(--ink);
-    box-shadow: 0 1px 2px rgba(27, 36, 48, 0.06);
+    border: 1px solid var(--s1);
+    background: var(--s1);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(42, 120, 214, 0.35);
     border-radius: 999px;
     padding: 7px 14px 7px 11px;
     font-size: 13.5px;
@@ -205,8 +207,8 @@
     height: 22px;
   }
   .menu a[aria-current='page'] {
-    background: var(--ink);
-    color: var(--surface);
+    background: var(--s1);
+    color: #fff;
   }
   .menu hr {
     border: 0;
