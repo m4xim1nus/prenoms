@@ -89,8 +89,13 @@ données réelles** et un livrable court validé par Max avant tout code
   (même sexe, même courbe, autres « même » à définir sur banc d'essai),
   précédé de deux retouches (zoom qui garde 2025 en année de fin, couleur
   de la barre d'onglets) et d'un menu hamburger pour la cinquième vue.
-  Étapes 0 à 2 faites le 06/09/2026 (retouches, banc d'essai, pipeline
-  `jumeaux/nat/{seau}.json`) ; reste la vue (étape 3) et la recette (4).
+  Étapes 0 à 3 faites le 06/09/2026 (retouches, banc d'essai, pipeline
+  `jumeaux/nat/{seau}.json`, vue `/similaires` avec menu en haut sur
+  téléphone, maquette `docs/maquette/jumeaux.html`) ; premiers retours de
+  recette de Max le 07/09/2026 (mot d'écran **« Similaires »**, « jumeaux »
+  reste le nom de code ; menu blanc ; en-tête sans Insee ; bouton
+  « Courbes › » ; bulle d'année dans Global ; **8 voisins affichés** par
+  liste sur les 10 stockés) ; reste la recette finale et le tag (étape 4).
   Détail item par item dans `ROADMAP.md`.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV) et cycle Jumeaux (`jumeaux_candidats.py`, lit le Parquet) ; ce
@@ -135,9 +140,11 @@ pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces}.
 prerender) ; `lib/memoire.svelte.ts` (derniers paramètres de chaque vue,
 `sessionStorage`, lus par les onglets) ; `lib/components/` (`Courbes`, `Legende`, `Phrase`, `InfoBulle`,
 `ChampPrenom`, `Segment`, `SelecteurZone`, `SelecteurAnnee`, `Selecteurs`,
-`EnTetePopularite`, `PanneauGlobal`, `Onglets`, `Bandeau`) ; `routes/`
-(`/`, `/top`, `/tendances`, `/global`, `/methode`, toutes prérendues, état
-dans l'URL). Svelte 5 runes partout, D3 déclaratif (pas de `d3-selection`).
+`EnTetePopularite`, `PanneauGlobal`, `GrapheVoisins`, `ListeVoisins`,
+`Onglets` (barre en ligne sur grand écran, bouton de menu sur téléphone),
+`Bandeau`) ; `lib/jumeaux.ts` (sexe dominant, voisins à dessiner) ;
+`routes/` (`/`, `/top`, `/tendances`, `/global`, `/similaires`, `/methode`,
+toutes prérendues, état dans l'URL). Svelte 5 runes partout, D3 déclaratif (pas de `d3-selection`).
 
 ## Décisions figées (détail et justifications dans docs/PLAN.md §3)
 

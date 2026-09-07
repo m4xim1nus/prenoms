@@ -63,9 +63,12 @@ test partagés pipeline / site : `LOUISE` → 121853563 (seau nat `7b`, dpt
 **Budget par requête utilisateur** (gz, à tester en phase 3) : courbe de
 3 prénoms ≤ 105 ko (3 seaux) ; ajout d'un prénom ≤ 35 ko ; top ≤ 35 ko ;
 tendances ≤ 70 ko (2 fichiers année) ; vue globale ≤ 5 ko ; première
-frappe dans le champ ≤ 35 ko ; jumeaux d'un prénom ≤ 25 ko (1 fichier,
-cycle Jumeaux). Le test de phase 3 casse si un fichier dépasse
-son budget ou si le nombre de fichiers dépasse 18 000.
+frappe dans le champ ≤ 35 ko ; jumeaux d'un prénom : listes ≤ 25 ko (1
+fichier), plus les séries de la référence et des 8 premiers voisins de
+chaque liste pour les deux graphes, **≤ 320 ko** (≤ 17 seaux ; mesuré le
+06/09/2026 : Louise 295, Gabriel 303, Jean 275, Aalyah 289 ; décision de
+Max, étape 3 du cycle Jumeaux). Le test de phase 3 casse si un fichier
+dépasse son budget ou si le nombre de fichiers dépasse 18 000.
 
 ### Définitions calculées par le pipeline
 
@@ -119,13 +122,15 @@ Police **Bricolage Grotesque** (OFL) **auto-hébergée** dans
 | `/top` | Top d'une année | `a` année (défaut : dernière du millésime), `s`, `d`, `n` |
 | `/tendances` | Tendances | `a1` (défaut 2015), `a2` (défaut 2025), `s`, `d`, `n`, `sens` `hausses` (défaut) / `baisses` |
 | `/global` | Vue globale | `d` |
+| `/similaires` | Similaires (cycle Jumeaux, 06/09/2026 ; route et mot d'écran « Similaires » depuis le 07/09/2026, « jumeaux » reste le nom de code et le nom de la famille de fichiers) | `p` un seul prénom, `s` ; **jamais `d`** : vue nationale |
 | `/methode` | Méthode et limites | — |
 
-Les cinq routes sont prérendues ; l'état vit dans `page.url.searchParams`
+Les six routes sont prérendues ; l'état vit dans `page.url.searchParams`
 (`$app/state`) et s'écrit avec `goto(url, {replaceState: true, keepFocus:
 true, noScroll: true})`. `s` absent sur `/` : la vue demande de choisir
 garçons ou filles avant de tracer. `s`, `d` et `n` sont **conservés** d'une
-vue à l'autre par les onglets. Le bouton « copier le lien » copie l'URL
+vue à l'autre par les onglets, pour ceux que la vue quittée porte et que la
+vue visée lit (`/similaires` ne reçoit ni ne retire jamais `d`). Le bouton « copier le lien » copie l'URL
 courante.
 
 ### 4.3 Chargement des données
@@ -140,13 +145,16 @@ série dans la zone) n'est pas une erreur : la série est « absente » partout.
 
 ### 4.4 Composants
 
-`Onglets` (barre en bas sur téléphone, en haut au-delà de 760 px) ·
+`Onglets` (barre en ligne dans l'en-tête au-delà de 760 px ; sur téléphone,
+depuis le cycle Jumeaux, un **bouton de menu** dans l'en-tête portant le nom
+de la vue courante, qui ouvre la liste des cinq vues et de la page méthode ;
+plus de barre fixe en bas) ·
 `Bandeau` (source, millésime, arrondi, seuil, sur chaque vue) ·
 `Courbes` (SVG, échelles D3) · `Legende` (puces cliquables : masquer,
 retirer) · `Phrase` (la mesure en une phrase, §5.3) · `ChampPrenom`
 (autocomplétion) · `Selecteurs` (sexe, zone, mesure, échelle, année, taille
 de liste, sens) · `Tableau` (top, tendances) · `InfoBulle` ·
-`PanneauGlobal`.
+`PanneauGlobal` · `ListeVoisins` et `GrapheVoisins` (vue Jumeaux).
 
 Fonctions pures testées (`lib/`) : `casse.ts`, `normalise.ts`, `hash.ts`
 (crc32), `url.ts` (lecture/écriture des paramètres), `tendances.ts`
@@ -196,6 +204,24 @@ popularité `a1 → a2`, variation ; sur écran étroit, une seule cellule
 diffusés `N`, moyenne `T / N` en log), une courbe par sexe ; pour la France,
 un quatrième panneau « couverture du fichier » `T / B` (T35). Trois phrases
 sous les panneaux (`FONCTIONS.md` §4.4).
+
+**Jumeaux** (cycle Jumeaux, maquette `docs/maquette/jumeaux.html` validée
+par Max le 06/09/2026). Un seul prénom (le champ *remplace*), un sexe (par
+défaut celui où le prénom est le plus donné, segment pour basculer), vue
+nationale sans sélecteur de zone. Deux blocs, « Prénoms qui ont suivi la
+même courbe que Louise » et « … le même rythme que Louise » : un graphe
+compact (`GrapheVoisins`, popularité en log, x 1900-2025, la référence en
+encre, les **8 voisins** en couleur `--s1`…`--s8`, années absentes en
+trou, sans zoom ni bulle), puis la liste des mêmes 8 voisins (rang, trait de
+couleur, nom, popularité 2025, bouton « Courbes › »). Le pipeline en stocke
+10 par liste, le navigateur n'affiche que les 8 premiers (Max, 07/09/2026 :
+un voisin sans couleur ni courbe passait pour un bug). Toucher un nom
+surligne sa courbe ; « Courbes › » = `lienCourbe` vers les courbes
+mémorisées, département compris. Sur téléphone, un bloc à la fois avec une bascule « Même courbe /
+Même rythme » (état local, hors URL) ; côte à côte au-delà de 760 px. Vue
+vide : puces des prénoms des courbes en cours, sinon les exemples de la vue
+Courbes. Une ligne de lecture par bloc et le lien « Comment sont choisis
+les jumeaux ? » vers `/methode#jumeaux`.
 
 **Méthode.** Page statique : source, millésime, arrondi, seuil, définition
 de la popularité et ses limites, couverture avant 1946, géographie,
@@ -277,9 +303,10 @@ surface. Focus clavier visible, `prefers-reduced-motion` respecté.
 
 Portrait d'abord : graphe pleine largeur (hauteur ≈ 0,72 × largeur), puces
 de légende, champ d'ajout, réglages **toujours visibles** sous le graphe
-(mesure, échelle, zone), phrase, bandeau ; barre d'onglets fixe en bas. Au
-delà de 760 px, réglages et légende passent en colonne à droite du graphe,
-onglets en haut. Tableaux natifs, quatre colonnes en portrait.
+(mesure, échelle, zone), phrase, bandeau ; navigation par le bouton de
+menu de l'en-tête (la barre fixe en bas de la v1 a disparu au cycle Jumeaux,
+cinq vues ne tenant plus). Au delà de 760 px, réglages et légende passent
+en colonne à droite du graphe, onglets en haut. Tableaux natifs, quatre colonnes en portrait.
 
 ## 6. Squelette du dépôt
 

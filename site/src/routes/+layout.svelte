@@ -3,7 +3,7 @@
   import { page } from '$app/state';
   import Onglets from '$lib/components/Onglets.svelte';
   import Bandeau from '$lib/components/Bandeau.svelte';
-  import { LICENCE, MILLESIME, PAGE_INSEE, PAGE_LICENCE } from '$lib/data/millesime';
+  import { LICENCE, PAGE_INSEE, PAGE_LICENCE } from '$lib/data/millesime';
   import { memoriser, souvenir } from '$lib/memoire.svelte';
   import { parametresCourants } from '$lib/navigation';
   import { lienVue } from '$lib/url';
@@ -29,9 +29,11 @@
 
 <div class="app">
   <header class="entete">
+    <!-- L'édition Insee ne vit plus en haut de page (recette de Max du 07/09/2026) : le
+         bandeau du pied la porte sur chaque page, règle dure PLAN §4.1. -->
     <div class="marque">
       <a href={lienVue(parametresCourants(), '/', souvenir('/'), page.url.pathname)}>Prénoms</a>
-      <span>Insee, édition {MILLESIME}</span>
+      <span>125 ans de prénoms en France</span>
     </div>
     <Onglets />
   </header>
@@ -56,7 +58,7 @@
   .app {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 16px 16px 96px; /* place pour la barre d'onglets fixe */
+    padding: 16px 16px 40px;
     display: grid;
     gap: 20px;
     min-height: 100vh;
@@ -71,8 +73,8 @@
   }
   .marque {
     display: flex;
-    align-items: baseline;
-    gap: 10px;
+    flex-direction: column;
+    gap: 1px;
   }
   .marque a {
     font-size: 22px;
@@ -83,7 +85,8 @@
   }
   .marque span {
     font-size: 12.5px;
-    color: var(--ink-3);
+    color: var(--ink-2);
+    letter-spacing: 0.01em;
   }
   .pied {
     display: grid;

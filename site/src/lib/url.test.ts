@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
   ecrireCourbes,
+  ecrireJumeaux,
   ecrireTendances,
   ecrireTop,
   lienCourbe,
   lienVue,
   lireCourbes,
+  lireJumeaux,
   lireTendances,
   lireTop
 } from './url';
@@ -20,7 +22,7 @@ describe('lienVue', () => {
   it('repart du souvenir de la vue visée, sexe et zone courants par-dessus', () => {
     const souvenir = sp('p=louise,léa&s=2&d=75&m=naissances');
     expect(decodeURIComponent(lienVue(sp('s=1&d=13&n=50'), '/', souvenir, '/top'))).toBe(
-      '/?p=louise,léa&s=1&d=13&m=naissances&n=50'
+      '/?p=louise,léa&s=1&d=13&m=naissances'
     );
   });
   it('ne retire que les paramètres que la vue courante porte', () => {
@@ -29,6 +31,15 @@ describe('lienVue', () => {
     expect(decodeURIComponent(lienVue(sp(''), '/', souvenir, '/global'))).toBe('/?p=louise&s=2');
     // Une vue inconnue recopie tout, comme avant.
     expect(decodeURIComponent(lienVue(sp('d=13'), '/', souvenir))).toBe('/?p=louise&d=13');
+  });
+  it('la vue Jumeaux, nationale, porte le sexe mais jamais le département', () => {
+    const souvenir = sp('p=louise&s=2&d=75');
+    // Depuis /similaires : `s` recopié, `d` des courbes conservé.
+    expect(decodeURIComponent(lienVue(sp('p=alice&s=1'), '/', souvenir, '/similaires'))).toBe(
+      '/?p=louise&s=1&d=75'
+    );
+    // Vers /similaires : `d` de la vue courante n'est pas recopié.
+    expect(lienVue(sp('s=2&d=75&n=50'), '/similaires', null, '/top')).toBe('/similaires?s=2');
   });
 });
 
@@ -95,6 +106,21 @@ describe('tendances', () => {
   it('écrit compact', () => {
     const e = lireTendances(sp('a1=2000&s=2&sens=baisses'));
     expect(ecrireTendances(e).toString()).toBe('a1=2000&s=2&sens=baisses');
+  });
+});
+
+describe('jumeaux', () => {
+  it('un seul prénom, en clé Insee, et le sexe', () => {
+    expect(lireJumeaux(sp(''))).toEqual({ prenom: null, sexe: null });
+    expect(lireJumeaux(sp('p=louise,léa&s=2'))).toEqual({ prenom: 'LOUISE', sexe: '2' });
+    expect(lireJumeaux(sp('p=&s=3'))).toEqual({ prenom: null, sexe: null });
+  });
+  it('écrit compact et relit à l’identique', () => {
+    const e = { prenom: 'LÉA', sexe: '2' as const };
+    const q = ecrireJumeaux(e).toString();
+    expect(decodeURIComponent(q)).toBe('p=léa&s=2');
+    expect(lireJumeaux(new URLSearchParams(q))).toEqual(e);
+    expect(ecrireJumeaux({ prenom: null, sexe: null }).toString()).toBe('');
   });
 });
 

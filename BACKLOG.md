@@ -22,6 +22,15 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
   téléphone et le département Mayotte (données dès 2012) n'ont été vérifiés
   qu'à la main (claude, 2026-09-04)
 
+- [ ] Graphies : le fichier Insee sépare `JEROME` (sans accents, 13 050
+  naissances en 1974, absent en 2025) et `JÉRÔME` (1 500 en 1974, 5 en
+  2025) ; les listes de voisins et les courbes les traitent comme deux
+  prénoms, ce qui surprend (« Jerome méga présent puis absent »). Rejoint
+  l'item `[creuser]` variantes orthographiques (user:moi, 2026-09-07)
+- [ ] En-tête « 125 ans de prénoms en France » : sous-titre posé par claude
+  pour « mieux marketer » le titre ; Max à valider ou remplacer (claude,
+  2026-09-07)
+
 ## Cycle Jumeaux
 
 - [→Jumeaux] Zoom à deux doigts : garder l'année de fin fixée à 2025

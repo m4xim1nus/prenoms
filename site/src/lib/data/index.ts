@@ -6,7 +6,17 @@
 import { SEAUX_DPT, SEAUX_NAT, nomSeau, seau } from '../hash';
 import { lettreIndex } from '../normalise';
 import { BASE_DONNEES } from './millesime';
-import type { EntreeIndex, FichierAnnee, Global, Meta, Seau, SeriesPrenom, Zone } from './types';
+import type {
+  EntreeIndex,
+  FichierAnnee,
+  Global,
+  JumeauxPrenom,
+  Meta,
+  Seau,
+  SeauJumeaux,
+  SeriesPrenom,
+  Zone
+} from './types';
 
 const cache = new Map<string, Promise<unknown>>();
 
@@ -57,6 +67,14 @@ export function loadAnnee(annee: number, zone: Zone): Promise<FichierAnnee | und
 /** L'index d'autocomplétion des prénoms commençant par la lettre normalisée de `texte`. */
 export async function loadIndex(texte: string): Promise<EntreeIndex[]> {
   return (await charger<EntreeIndex[]>(`index/${lettreIndex(texte)}.json`)) ?? [];
+}
+
+/** Les voisins (par sexe) d'un prénom, France entière quelle que soit la zone affichée ; `{}` s'il n'en a pas. */
+export async function loadJumeaux(prenom: string): Promise<JumeauxPrenom> {
+  const fichier = await charger<SeauJumeaux>(
+    `jumeaux/nat/${nomSeau(seau(prenom, SEAUX_NAT), SEAUX_NAT)}.json`
+  );
+  return fichier?.[prenom] ?? {};
 }
 
 export function loadGlobal(zone: Zone): Promise<Global | undefined> {

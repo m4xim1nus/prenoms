@@ -17,6 +17,13 @@ export type SeriesPrenom = Partial<Record<Sexe, Serie>>;
 /** Un fichier `series/…/{seau}.json`. */
 export type Seau = Record<string, SeriesPrenom>;
 
+/** Les deux listes de voisins d'un prénom pour un sexe (cycle Jumeaux, docs/JUMEAUX.md §4) : noms seuls, du plus proche au plus lointain. */
+export type VoisinsSexe = { courbe: string[]; rythme: string[] };
+/** Les voisins d'un prénom, par sexe (un sexe peut manquer) ; France entière seulement. */
+export type JumeauxPrenom = Partial<Record<Sexe, VoisinsSexe>>;
+/** Un fichier `jumeaux/nat/{seau}.json`, même seau que `series/nat`. */
+export type SeauJumeaux = Record<string, JumeauxPrenom>;
+
 /** Une ligne d'un fichier « année », triée par rang. */
 export type LigneAnnee = [prenom: string, valeur: number, rang: number, indice: number];
 export type FichierAnnee = Record<Sexe, LigneAnnee[]>;
@@ -48,4 +55,5 @@ export interface Meta {
     annees_nat: number;
   };
   listes: { nat: number[]; dpt: number[] };
+  jumeaux?: { voisins: number; listes: string[]; effectif_absent: number };
 }

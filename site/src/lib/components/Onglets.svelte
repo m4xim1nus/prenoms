@@ -1,24 +1,58 @@
+<script lang="ts" module>
+  /** Tracé de l'icône de la vue Courbes, repris par le bouton « Courbes › » de la vue Similaires. */
+  export const ICONE_COURBES = 'M3 17l5-7 4 4 9-10';
+</script>
+
 <script lang="ts">
-  // Les quatre vues. Pictogramme + libellé, cibles larges, barre fixe en bas
-  // sur téléphone (recette du 05/09/2026 : la barre passait inaperçue), en
-  // couleurs inversées, encre sur fond clair (recette du 06/09/2026 : les
-  // vues restaient peu visibles). Le chrome reste neutre : aucune teinte de série.
+  // Les cinq vues. Sur grand écran, une barre en ligne dans l'en-tête (encre
+  // sur fond clair, recette du 06/09/2026). Sur téléphone, un bouton dans
+  // l'en-tête porte le nom de la vue courante et ouvre la liste des vues
+  // (maquette du cycle Jumeaux, décision de Max du 06/09/2026 : plus de barre
+  // fixe en bas, le bas de l'écran revient au contenu) ; ce bouton est blanc
+  // pour ne pas se confondre avec un sélecteur (recette du 07/09/2026). Le
+  // chrome reste neutre : aucune teinte de série.
   import { page } from '$app/state';
   import { souvenir } from '$lib/memoire.svelte';
   import { lienVue } from '$lib/url';
   import { parametresCourants } from '$lib/navigation';
 
   const vues = [
-    { chemin: '/', nom: 'Courbes', trace: 'M3 17l5-7 4 4 9-10' },
+    { chemin: '/', nom: 'Courbes', trace: ICONE_COURBES },
     { chemin: '/top', nom: 'Top', trace: 'M4 20v-7h4v7M10 20V6h4v14M16 20v-10h4v10' },
     { chemin: '/tendances', nom: 'Tendances', trace: 'M3 17l6-6 4 4 8-8M15 7h6v6' },
     {
       chemin: '/global',
       nom: 'Global',
       trace: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18'
+    },
+    {
+      chemin: '/similaires',
+      nom: 'Similaires',
+      trace: 'M3 15c3-7 6-9 9-5s6 5 9-1M3 20c3-7 6-9 9-5s6 5 9-1'
     }
   ];
+  const METHODE = {
+    chemin: '/methode',
+    nom: 'Méthode et limites',
+    trace: 'M4 5h16M4 12h16M4 19h10'
+  };
+
+  let ouvert = $state(false);
+  const courante = $derived(
+    vues.find((v) => v.chemin === page.url.pathname) ??
+      (page.url.pathname === METHODE.chemin ? METHODE : null)
+  );
+  // Toute navigation referme le menu.
+  $effect(() => {
+    void page.url.pathname;
+    ouvert = false;
+  });
+  function clavier(e: KeyboardEvent) {
+    if (e.key === 'Escape') ouvert = false;
+  }
 </script>
+
+<svelte:window onkeydown={ouvert ? clavier : undefined} />
 
 <nav class="onglets" aria-label="Vues">
   {#each vues as vue (vue.chemin)}
@@ -32,7 +66,54 @@
   {/each}
 </nav>
 
+<div class="menu-tel">
+  <button
+    type="button"
+    class="bouton"
+    aria-expanded={ouvert}
+    aria-controls="menu-vues"
+    onclick={() => (ouvert = !ouvert)}
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    <span>{courante?.nom ?? 'Vues'}</span>
+    <span class="visually-hidden">, ouvrir les vues</span>
+  </button>
+  {#if ouvert}
+    <!-- Le voile ferme le menu ; le clavier a Échap. -->
+    <div class="voile" aria-hidden="true" onclick={() => (ouvert = false)}></div>
+    <nav id="menu-vues" class="menu" aria-label="Vues">
+      {#each vues as vue (vue.chemin)}
+        <a
+          href={lienVue(parametresCourants(), vue.chemin, souvenir(vue.chemin), page.url.pathname)}
+          aria-current={page.url.pathname === vue.chemin ? 'page' : undefined}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={vue.trace} /></svg>
+          <span>{vue.nom}</span>
+        </a>
+      {/each}
+      <hr />
+      <a
+        href={METHODE.chemin}
+        aria-current={page.url.pathname === METHODE.chemin ? 'page' : undefined}
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={METHODE.trace} /></svg>
+        <span>{METHODE.nom}</span>
+      </a>
+    </nav>
+  {/if}
+</div>
+
 <style>
+  svg {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Grand écran : la barre en ligne. */
   .onglets {
     display: flex;
     gap: 2px;
@@ -41,7 +122,7 @@
     border-radius: 999px;
     background: var(--ink);
   }
-  a {
+  .onglets a {
     flex: 1;
     display: flex;
     align-items: center;
@@ -56,43 +137,88 @@
     border-radius: 999px;
     white-space: nowrap;
   }
-  svg {
+  .onglets svg {
     width: 18px;
     height: 18px;
-    flex: none;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
-  a[aria-current='page'] {
+  .onglets a[aria-current='page'] {
     background: var(--surface);
     color: var(--ink);
     opacity: 1;
   }
-  /* Téléphone : barre fixe en bas (docs/SPEC.md §4.4, §5.5), pictogramme au-dessus du libellé. */
+
+  /* Téléphone : bouton + menu. */
+  .menu-tel {
+    display: none;
+    position: relative;
+  }
+  /* Blanc, à l'inverse des sélecteurs (encre) : recette de Max du 07/09/2026. */
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--hair);
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(27, 36, 48, 0.06);
+    border-radius: 999px;
+    padding: 7px 14px 7px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .bouton svg {
+    width: 18px;
+    height: 18px;
+  }
+  .voile {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgba(27, 36, 48, 0.45);
+  }
+  .menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 30;
+    min-width: 230px;
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 18px;
+    padding: 8px;
+    display: grid;
+    gap: 2px;
+    box-shadow: var(--shadow);
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .menu svg {
+    width: 22px;
+    height: 22px;
+  }
+  .menu a[aria-current='page'] {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .menu hr {
+    border: 0;
+    border-top: 1px solid var(--hair);
+    margin: 4px 8px;
+  }
   @media (max-width: 759px) {
     .onglets {
-      position: fixed;
-      left: 10px;
-      right: 10px;
-      bottom: max(10px, env(safe-area-inset-bottom));
-      z-index: 10;
-      padding: 4px;
-      border-radius: 20px;
-      box-shadow: var(--shadow);
+      display: none;
     }
-    a {
-      flex-direction: column;
-      gap: 2px;
-      padding: 7px 4px 5px;
-      border-radius: 16px;
-      font-size: 12px;
-    }
-    svg {
-      width: 22px;
-      height: 22px;
+    .menu-tel {
+      display: block;
     }
   }
 </style>

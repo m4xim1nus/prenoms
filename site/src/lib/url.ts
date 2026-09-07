@@ -17,15 +17,17 @@ const PARAMS_PAR_VUE: Record<string, readonly string[]> = {
   '/': ['s', 'd'],
   '/top': ['s', 'd', 'n'],
   '/tendances': ['s', 'd', 'n'],
-  '/global': ['d']
+  '/global': ['d'],
+  '/similaires': ['s'] // vue nationale : elle ne porte pas `d`, donc ne l'efface jamais
 };
 
 /**
  * Lien vers une autre vue. Part des derniers paramètres de cette vue
  * (`souvenir` : les prénoms des courbes survivent aux allers-retours entre
  * onglets, recette du 05/09/2026), puis y recopie `s`, `d` et `n` de la vue
- * courante, pour ceux que la vue courante porte (`depuis`) : un `/global`
- * sans sexe ne retire pas `s`, mais revenu à la France entière il retire `d`.
+ * courante, pour ceux que la vue courante porte (`depuis`) et que la vue
+ * visée lit : un `/global` sans sexe ne retire pas `s`, mais revenu à la
+ * France entière il retire `d` ; `/similaires`, nationale, ne reçoit jamais `d`.
  */
 export function lienVue(
   courants: URLSearchParams,
@@ -35,8 +37,10 @@ export function lienVue(
 ): string {
   const params = new URLSearchParams(souvenir ?? undefined);
   const portes = (depuis && PARAMS_PAR_VUE[depuis]) || PARAMS_CONSERVES;
+  const lus = PARAMS_PAR_VUE[chemin] ?? PARAMS_CONSERVES;
   for (const cle of PARAMS_CONSERVES) {
-    if (!portes.includes(cle)) continue;
+    // Recopié seulement si la vue courante le porte et que la vue visée le lit.
+    if (!portes.includes(cle) || !lus.includes(cle)) continue;
     const v = courants.get(cle);
     if (v !== null) params.set(cle, v);
     else params.delete(cle);
@@ -214,6 +218,24 @@ export function lireGlobal(sp: URLSearchParams): { dpt: Zone } {
 export function ecrireGlobal(e: { dpt: Zone }): URLSearchParams {
   const params = new URLSearchParams();
   poser(params, 'd', e.dpt);
+  return params;
+}
+
+// --- vue Jumeaux (`/similaires`) : un seul prénom, France entière
+
+export interface EtatJumeaux {
+  prenom: string | null;
+  sexe: Sexe | null;
+}
+
+export function lireJumeaux(sp: URLSearchParams): EtatJumeaux {
+  return { prenom: lirePrenoms(sp.get('p'), 1)[0] ?? null, sexe: lireSexe(sp.get('s')) };
+}
+
+export function ecrireJumeaux(e: EtatJumeaux): URLSearchParams {
+  const params = new URLSearchParams();
+  poser(params, 'p', e.prenom === null ? null : prenomVersUrl(e.prenom));
+  poser(params, 's', e.sexe);
   return params;
 }
 

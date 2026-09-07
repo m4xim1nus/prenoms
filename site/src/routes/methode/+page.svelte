@@ -120,8 +120,35 @@
         <b>Top</b> : 20, 50 ou 200 prénoms en France, 10, 20 ou 100 dans un département.
       </li>
       <li><b>Courbes</b> : huit prénoms au plus, une couleur par prénom.</li>
+      <li><b>Similaires</b> : huit voisins par liste, une couleur par voisin.</li>
       <li><b>Popularité indicative</b> sous 20 naissances (voir plus haut).</li>
     </ul>
+  </section>
+
+  <section id="similaires">
+    <h2>Les prénoms similaires</h2>
+    <p>
+      La vue <a href="/similaires">Similaires</a> donne, pour un prénom et un sexe, deux listes de
+      huit prénoms <b>du même sexe</b>, calculées sur la <b>France entière</b> à partir des courbes de
+      popularité (en logarithme, une année absente comptée comme 2 naissances) :
+    </p>
+    <ul>
+      <li>
+        <b>Même courbe</b> : les prénoms dont la popularité a été la plus proche de celle du prénom, année
+        par année, depuis 1900 (écart quadratique moyen entre les deux courbes en log). Ils ont été donnés
+        à peu près autant, au même moment : le niveau compte, pas seulement la forme.
+      </li>
+      <li>
+        <b>Même rythme</b> : les prénoms dont la popularité a monté et baissé en même temps (corrélation
+        entre les deux courbes), quel que soit leur niveau. Un prénom rare peut y côtoyer un très grand.
+      </li>
+    </ul>
+    <p>
+      Les listes ne sont pas symétriques : qu’Alice soit voisine de Louise n’implique pas l’inverse,
+      les grands prénoms étant voisins de beaucoup de petits. Les prénoms rares ont des voisins
+      rares, et leurs deux listes se ressemblent souvent. Les voisins sont calculés une fois pour
+      toutes par le pipeline, sur le millésime affiché (détail dans <code>docs/JUMEAUX.md</code> du dépôt).
+    </p>
   </section>
 
   <section id="mise-a-jour">
@@ -165,6 +192,12 @@
     padding-left: 20px;
     display: grid;
     gap: 6px;
+  }
+  code {
+    font-size: 13px;
+    background: var(--chip);
+    padding: 1px 5px;
+    border-radius: 6px;
   }
   pre {
     margin: 0;

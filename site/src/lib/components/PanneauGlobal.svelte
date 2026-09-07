@@ -1,6 +1,9 @@
 <script lang="ts">
   // Un panneau de la vue globale (docs/SPEC.md §4.5) : une courbe par sexe,
-  // échelle linéaire ou log, sur l'axe des x commun 1900-2025.
+  // échelle linéaire ou log, sur l'axe des x commun 1900-2025. Survol ou
+  // toucher d'une année : curseur, points et bulle des valeurs, comme dans
+  // Courbes (recette de Max du 07/09/2026) ; l'année est partagée par la page
+  // (`bind:survol`), les quatre panneaux la montrent ensemble.
   import { max, min } from 'd3-array';
   import { scaleLinear, scaleLog } from 'd3-scale';
   import { line } from 'd3-shape';
@@ -19,8 +22,17 @@
     series: SerieGlobale[];
     log?: boolean;
     format?: (v: number) => string;
+    /** Année survolée ou touchée, `null` sans ; partagée entre panneaux par la page. */
+    survol?: number | null;
   }
-  let { titre, sousTitre = '', series, log = false, format = entier }: Props = $props();
+  let {
+    titre,
+    sousTitre = '',
+    series,
+    log = false,
+    format = entier,
+    survol = $bindable(null)
+  }: Props = $props();
 
   let largeur = $state(360);
   const hauteur = $derived(Math.round(Math.min(Math.max(largeur * 0.42, 150), 220)));
@@ -62,6 +74,35 @@
   );
   const annees = [1900, 1925, 1950, 1975, 2000, 2025];
   const dernier = (s: SerieGlobale) => s.points[s.points.length - 1];
+
+  // --- survol : un doigt ou la souris ; au doigt, toucher deux fois la même année efface.
+  let cadre: HTMLDivElement | undefined = $state();
+  const gauche = () => cadre?.getBoundingClientRect().left ?? 0;
+  function anneeSous(e: PointerEvent): number {
+    const a = Math.round(x.invert(e.clientX - gauche()));
+    return Math.min(ANNEE_MAX, Math.max(ANNEE_MIN, a));
+  }
+  function pointerdown(e: PointerEvent) {
+    const a = anneeSous(e);
+    survol = e.pointerType !== 'mouse' && a === survol ? null : a;
+  }
+  function pointermove(e: PointerEvent) {
+    if (e.pointerType === 'mouse') survol = anneeSous(e);
+  }
+  function pointerleave(e: PointerEvent) {
+    // Un doigt « quitte » le graphe dès qu'il se lève : le survol touché doit rester.
+    if (e.pointerType === 'mouse') survol = null;
+  }
+  /** La valeur de chaque série à l'année survolée, `null` si l'année n'y est pas. */
+  const valeurs = $derived(
+    survol === null
+      ? []
+      : series.map((s) => ({
+          ...s,
+          valeur: s.points.find((p) => p[0] === survol && p[1] > 0)?.[1] ?? null
+        }))
+  );
+  const bulleADroite = $derived(survol !== null && x(survol) < marge.l + W / 2);
 </script>
 
 <div class="panneau carte">
@@ -69,13 +110,16 @@
     <h2>{titre}</h2>
     {#if sousTitre}<p class="petit">{sousTitre}</p>{/if}
   </div>
-  <div class="cadre" bind:clientWidth={largeur}>
+  <div class="cadre" bind:this={cadre} bind:clientWidth={largeur}>
     <svg
       viewBox="0 0 {largeur} {hauteur}"
       width={largeur}
       height={hauteur}
       role="img"
       aria-label={titre}
+      onpointerdown={pointerdown}
+      onpointermove={pointermove}
+      onpointerleave={pointerleave}
     >
       <g class="grille">
         {#each graduations as g (g)}
@@ -93,7 +137,36 @@
           d={chemin(s.points.filter((p) => p[1] > 0))}
         />
       {/each}
+      {#if survol !== null}
+        <line class="curseur" x1={x(survol)} x2={x(survol)} y1={marge.t} y2={marge.t + H} />
+        {#each valeurs as v (v.nom)}
+          {#if v.valeur !== null}
+            <circle
+              class="marque"
+              style="--c: var(--s{v.couleur})"
+              cx={x(survol)}
+              cy={y(v.valeur)}
+              r="4.5"
+            />
+          {/if}
+        {/each}
+      {/if}
     </svg>
+    {#if survol !== null}
+      <div
+        class="bulle"
+        role="status"
+        style={bulleADroite ? `left:${x(survol) + 14}px` : `right:${largeur - x(survol) + 14}px`}
+      >
+        <div class="annee">{survol}</div>
+        {#each valeurs as v (v.nom)}
+          <div class="r" style="--c: var(--s{v.couleur})">
+            <span class="nom"><i></i>{v.nom}</span>
+            <span>{v.valeur === null ? '—' : format(v.valeur)}</span>
+          </div>
+        {/each}
+      </div>
+    {/if}
   </div>
   <ul class="legende">
     {#each series as s (s.nom)}
@@ -120,6 +193,7 @@
     font-variation-settings: 'opsz' 22;
   }
   .cadre {
+    position: relative;
     width: 100%;
   }
   svg {
@@ -127,6 +201,64 @@
     width: 100%;
     height: auto;
     overflow: visible;
+    /* Un doigt : la page défile, le toucher pose l'année. */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .curseur {
+    stroke: var(--ink-3);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+  .marque {
+    fill: var(--c);
+    stroke: var(--surface);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+  /* Même bulle que les courbes : sous le graphe sur téléphone, à côté au-delà (SPEC §5.4). */
+  .bulle {
+    margin-top: 8px;
+    display: inline-grid;
+    gap: 3px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 12.5px;
+    line-height: 1.35;
+    min-width: 150px;
+  }
+  .annee {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .r {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nom {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+  .nom i {
+    width: 10px;
+    height: 0;
+    border-top: 3px solid var(--c);
+    border-radius: 2px;
+  }
+  @media (min-width: 600px) {
+    .bulle {
+      position: absolute;
+      top: 8px;
+      margin: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
   }
   text {
     font-family: inherit;

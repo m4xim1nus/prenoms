@@ -14,9 +14,11 @@
     /** Prénoms déjà sur la courbe (non proposés). */
     exclus: string[];
     plein: boolean;
+    /** Invite du champ (la vue Jumeaux remplace le prénom, elle n'en ajoute pas). */
+    invite?: string;
     onchoisir: (entree: EntreeIndex) => void;
   }
-  let { sexe = null, exclus, plein, onchoisir }: Props = $props();
+  let { sexe = null, exclus, plein, invite = '+ Ajouter un prénom…', onchoisir }: Props = $props();
 
   /** Effectif cumulé servant au classement, selon le sexe choisi. */
   function poids([, g, f]: EntreeIndex): number {
@@ -100,7 +102,7 @@
     autocapitalize="off"
     spellcheck="false"
     enterkeyhint="done"
-    placeholder={plein ? 'Huit prénoms au plus' : '+ Ajouter un prénom…'}
+    placeholder={plein ? 'Huit prénoms au plus' : invite}
     disabled={plein}
     bind:value={texte}
     oninput={() => chercher(texte)}

@@ -76,6 +76,8 @@
     };
   });
   const pourcent = (v: number) => `${decimal(v, 0)} %`;
+  /** Année survolée ou touchée, la même pour les quatre panneaux ; état local, hors URL. */
+  let survol = $state<number | null>(null);
 </script>
 
 <svelte:head>
@@ -100,6 +102,7 @@
         titre="Naissances dans le fichier"
         sousTitre="Somme des effectifs diffusés (arrondis au multiple de 5)"
         series={naissances}
+        bind:survol
       />
       <PanneauGlobal
         titre="Prénoms diffusés"
@@ -107,6 +110,7 @@
           ? 'Nombre de prénoms distincts d’au moins 3 naissances'
           : 'Prénoms distincts d’au moins 3 naissances dans le département : dépend du seuil local'}
         series={prenoms}
+        bind:survol
       />
       <PanneauGlobal
         titre="Le prénom moyen"
@@ -114,6 +118,7 @@
         series={moyenne}
         log
         format={(v) => (v < 10 ? decimal(v, 1) : entier(v))}
+        bind:survol
       />
       {#if couverture.length}
         <PanneauGlobal
@@ -121,6 +126,7 @@
           sousTitre="Naissances du fichier ÷ naissances de l’état civil (Insee, T35, métropole), en %"
           series={couverture}
           format={pourcent}
+          bind:survol
         />
       {/if}
     {/if}

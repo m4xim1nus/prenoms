@@ -67,8 +67,46 @@ Items `[→Jumeaux]` dans `BACKLOG.md`.
    un toucher ; en département, voisins nationaux (à préciser en maquette). Avec une cinquième vue, la barre d'onglets ne tient plus sur
    téléphone : **menu hamburger** (ou équivalent) à concevoir en maquette
    avant le code.
+   *Fait le 06/09/2026*. Décisions de Max sur chiffres puis sur la maquette
+   `docs/maquette/jumeaux.html` (données réelles de Louise et Gabriel,
+   Artifact
+   <https://claude.ai/code/artifact/fdd31564-02a0-40f8-8f7c-2d49a4acb209>) :
+   **deux graphes**, un par liste, référence en encre et les **8 premiers
+   voisins** en couleur (budget de la vue 320 ko gz, mesuré 275-303 ko) ;
+   **vue toujours nationale** (pas de zone, `d` ni reçu ni effacé) ;
+   navigation par **menu en haut** sur téléphone (bouton portant le nom de
+   la vue courante, plus de barre fixe en bas) ; sur téléphone **un bloc à
+   la fois** avec bascule Courbe / Rythme ; nom = surligner, bouton
+   « + Courbes » = ajouter ; le champ remplace le prénom, le sexe suit le
+   prénom. Code : `lib/jumeaux.ts`, `loadJumeaux`, `lireJumeaux`,
+   `GrapheVoisins`, `ListeVoisins`, `routes/jumeaux`, `Onglets` refait,
+   section `#jumeaux` de la page méthode ; 62 tests vitest ; recette
+   Chromium rejouée (390 px tactile et 1 100 px, clair et sombre). Reste à
+   trancher par Max : les voisins 9 et 10 n'affichent pas leur popularité
+   2025 tant que leur série n'est pas chargée (4 fichiers de plus, ≈ 70 ko).
 4. **Recette téléphone, page méthode, `CHANGELOG.md`** — entrée `1.1.0`
    au tag.
+   *Premiers retours de Max, 07/09/2026, appliqués le jour même* : mot
+   d'écran **« Similaires »** (onglet, titres, route `/similaires`, ancre
+   `/methode#similaires` ; « jumeaux » reste le nom de code et le nom de la
+   famille `jumeaux/nat/`) ; bouton de menu **blanc** sur téléphone, pour ne
+   plus ressembler à un sélecteur ; en-tête « Prénoms · 125 ans de prénoms
+   en France », l'édition Insee ne vit plus qu'au pied de page ; le bouton
+   « + Courbes » devient **« Courbes › »** avec l'icône de la vue (le « + »
+   laissait croire qu'on ajoutait une courbe sur place) ; dans **Global**,
+   survol ou toucher d'une année pose curseur, points et bulle des valeurs
+   dans les quatre panneaux à la fois. Recette Chromium rejouée (390 px
+   tactile clair, 1 100 px sombre). Vérifié pour Max : dans « même rythme »
+   de Frédéric, `JEROME` est la graphie **sans accents** du fichier (13 050
+   naissances en 1974, absente en 2025), distincte de `JÉRÔME` (1 500 en
+   1974, 5 en 2025) ; Wilfrid est absent en 2025 (5 naissances en 2023
+   seulement). **Reste à trancher** : Emmanuel (9ᵉ, même courbe) et Rodolphe
+   (9ᵉ, même rythme) ne sont pas dessinés ni touchables parce que seuls les
+   8 premiers voisins ont une couleur ; mesure du 07/09/2026 sur 12 prénoms
+   : dessiner les 10 coûte +19 à +68 ko gz par prénom (moyenne 262 → 317
+   ko, Louise 360, Gabriel 367, budget SPEC 320). **Tranché par Max le
+   07/09/2026 : 8 voisins affichés par liste**, tous dessinés et touchables ;
+   le pipeline continue d'en stocker 10 (`aTracer`, `NB_VOISINS`).
 
 **Hors scope assumé** : similarité calculée dans le navigateur ; « même
 sonorité » phonétique (pas de source fiable, la forme normalisée de l'index
