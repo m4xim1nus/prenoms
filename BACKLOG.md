@@ -31,26 +31,6 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
   pour « mieux marketer » le titre ; Max à valider ou remplacer (claude,
   2026-09-07)
 
-## Cycle Jumeaux
-
-- [→Jumeaux] Zoom à deux doigts : garder l'année de fin fixée à 2025
-  (dernier millésime), ne faire bouger que l'année de début (user:moi,
-  2026-09-06)
-- [→Jumeaux] Les quatre vues sont peu visibles : changer la couleur de la
-  barre d'onglets (user:moi, 2026-09-06)
-- [→Jumeaux] Menu hamburger (ou équivalent) pour la navigation dès qu'un
-  cinquième module arrive (user:moi, 2026-09-06)
-- [→Jumeaux] Prénoms similaires : à partir d'un ou plusieurs prénoms,
-  proposer d'autres prénoms du même sexe et de même courbe, et d'autres
-  « même » à définir (user:F&F recette 2026-09-05 ; promu cycle par
-  user:moi, 2026-09-06)
-- [→Jumeaux] Banc d'essai chiffré des définitions de similarité sur
-  données réelles avant toute décision, comme `docs/INDICE.md` (claude,
-  2026-09-06)
-- [→Jumeaux] Voisins précalculés dans le pipeline et rangés dans les
-  fichiers de séries existants : 16 400 fichiers déployés pour 20 000
-  autorisés par Cloudflare (claude, 2026-09-06)
-
 ## À creuser
 
 - [creuser] Jumeaux de plusieurs prénoms (voisins communs) : la fusion des

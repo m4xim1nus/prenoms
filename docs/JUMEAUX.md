@@ -10,6 +10,8 @@
 > (corrélation C), même sexe, tous les couples, France entière seule en
 > v1, 10 voisins ; l'entrée multiple sort du cycle. Étape 2 (même jour) :
 > famille de fichiers séparée `jumeaux/nat/{seau}.json`, noms seuls.
+> Recette du 07/09/2026 : **8 voisins affichés** par liste sur les 10
+> stockés (question 4 amendée) ; mot d'écran « Similaires ».
 
 ## 1. Le problème : « même courbe » n'est pas une notion unique
 
@@ -82,7 +84,7 @@ que A ne fasse ou ne rende inutile.
 | 1 | Définition de « même » | A seule ; ou A + une seconde liste « même rythme » (C) | **A + C** : deux listes, « même courbe » et « même rythme » |
 | 2 | Même sexe imposé ? | Sur les deux sexes (section D), A donne 8 filles sur 10 à GABRIEL (ANNA, JULIETTE, ALICE, GABRIELLE…), 8 garçons sur 10 à NATHALIE (STÉPHANE, CHRISTOPHE, FRANCK, OLIVIER…), 3 sur 10 à JEAN (MARIE, ANNE, HÉLÈNE), 0 à AALYAH. Une liste de l'autre sexe est lisible et amusante (« les garçons de la vague NATHALIE »), mais double le poids | **Même sexe seulement** |
 | 3 | France seule en v1, ou aussi département ? | Paris lisible, Ariège bruit ; ≈ 9,5 Mo bruts contre 1,1 Mo pour la France ; il faudrait un plancher par département et une mention « effectif faible » dans la liste | **France seule en v1** ; en département la vue montre les voisins nationaux (à préciser à l'étape 3) |
-| 4 | Nombre de voisins | 10 affichés lisent bien ; 20 stockés rendent la fusion exacte (section F) | **10 stockés, 10 affichés** |
+| 4 | Nombre de voisins | 10 affichés lisent bien ; 20 stockés rendent la fusion exacte (section F) | **10 stockés, 10 affichés** ; amendé le 07/09/2026 à la recette : **8 affichés** (tous dessinés et touchables, dessiner les 10 coûtait +19 à +68 ko gz par prénom pour un budget de vue de 320 ko), 10 toujours stockés |
 | 5 | Plancher | A ne change pas avec le plancher pour les gros prénoms ; le plancher décide **qui a une liste** et le poids : tous (52 340, 6,3 Mo), max annuel ≥ 20 (8 995, 1,1 Mo, cohérent avec le plancher « indicatif » du site), cumul ≥ 200 (9 416, 1,1 Mo). Un rare sous le plancher n'aurait pas de liste plutôt qu'une liste de rares | **Tous les couples** (52 340 ; deux listes de 10 ≈ 12,6 Mo bruts, budget gz à mesurer à l'étape 2) |
 | 6 | Sens de l'entrée multiple | Fusion des listes stockées (exacte avec 20), ou simplement une liste par prénom choisi | **Hors cycle** : l'entrée multiple est gardée pour un autre cycle ou module (`BACKLOG.md` `[creuser]`) ; la vue Jumeaux prend un prénom |
 | 7 | Emplacement des listes (étape 2) | Mesuré en gz sur la sortie réelle : embarquées dans `series/nat`, le pire fichier passe de 24,2 à 44,7 ko (budget 35 ko dépassé, et chaque courbe affichée chargerait des voisins inutiles) ; en famille séparée, 256 fichiers de 18,2 ko max, 16 613 fichiers au total pour 18 000 tolérés | **Famille séparée `jumeaux/nat/{seau}.json`**, même hash que les séries, budget 25 ko ; amende le « dans les fichiers de séries » du cadrage |

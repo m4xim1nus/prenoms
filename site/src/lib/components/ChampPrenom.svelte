@@ -14,7 +14,7 @@
     /** Prénoms déjà sur la courbe (non proposés). */
     exclus: string[];
     plein: boolean;
-    /** Invite du champ (la vue Jumeaux remplace le prénom, elle n'en ajoute pas). */
+    /** Invite du champ (la vue Similaires remplace le prénom, elle n'en ajoute pas). */
     invite?: string;
     onchoisir: (entree: EntreeIndex) => void;
   }

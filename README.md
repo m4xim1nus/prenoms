@@ -2,8 +2,8 @@
 
 125 ans de prénoms en France, d'après le fichier des prénoms de l'Insee.
 Courbes d'évolution d'une liste de prénoms (naissances ou popularité), top
-d'une année, prénoms en tendance entre deux années, vue globale, France
-entière ou par département.
+d'une année, prénoms en tendance entre deux années, vue globale, prénoms
+similaires (même courbe, même rythme), France entière ou par département.
 
 **En ligne : <https://prenoms.technoperchoir.fr>**
 
@@ -18,7 +18,7 @@ Prérequis : [uv](https://docs.astral.sh/uv/) (Python 3.12) et Node 22.
 ```
 cd pipeline
 make data            # télécharge les sources Insee (sha256 vérifié), construit
-                     # ../site/static/data/2025/ (16 600 fichiers), vérifie les budgets ; ≈ 1 min
+                     # ../site/static/data/2025/ (16 613 fichiers), vérifie les budgets ; ≈ 1 min
 make test            # pytest
 
 cd ../site
@@ -60,8 +60,10 @@ L'Insee publie une édition par an. La procédure est dans
 - `ROADMAP.md` (cycle en cours et cycles livrés), `BACKLOG.md` (retours et
   idées), `CHANGELOG.md` (versions).
 - `docs/` : cadrage (`PLAN.md`), périmètre (`FONCTIONS.md`), spécification
-  (`SPEC.md`), sources et écarts mesurés (`SOURCES.md`), procédure annuelle
-  (`MISE_A_JOUR.md`), journaux des phases de la v1 (`archive/`).
+  (`SPEC.md`), bancs d'essai chiffrés de l'indice (`INDICE.md`) et des
+  prénoms similaires (`JUMEAUX.md`), sources et écarts mesurés
+  (`SOURCES.md`), procédure annuelle (`MISE_A_JOUR.md`), journaux des
+  phases de la v1 (`archive/`).
 
 ## Données et licences
 

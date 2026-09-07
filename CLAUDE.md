@@ -78,25 +78,16 @@ données réelles** et un livrable court validé par Max avant tout code
 
 ## État du projet
 
-- **v1 (`1.0.0`) en ligne depuis le 05/09/2026** sur
+- **v1.1.0 en ligne depuis le 07/09/2026** (v1 `1.0.0` le 05/09/2026) sur
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
-  chaque push sur `main`, GitHub Actions ne fait que les tests. 16 357 JSON
-  (56 Mo gz) à la v1, 16 613 (60 Mo gz) depuis le cycle Jumeaux ; 66 tests
-  pytest, 55 tests vitest. Le détail des phases 0-5
-  (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*.
-- **Cycle en cours : Jumeaux** (ouvert le 06/09/2026) — prénoms similaires
-  (même sexe, même courbe, autres « même » à définir sur banc d'essai),
-  précédé de deux retouches (zoom qui garde 2025 en année de fin, couleur
-  de la barre d'onglets) et d'un menu hamburger pour la cinquième vue.
-  Étapes 0 à 3 faites le 06/09/2026 (retouches, banc d'essai, pipeline
-  `jumeaux/nat/{seau}.json`, vue `/similaires` avec menu en haut sur
-  téléphone, maquette `docs/maquette/jumeaux.html`) ; premiers retours de
-  recette de Max le 07/09/2026 (mot d'écran **« Similaires »**, « jumeaux »
-  reste le nom de code ; bouton de menu en bleu d'accent ; en-tête sans Insee ; bouton
-  « Courbes › » ; bulle d'année dans Global ; **8 voisins affichés** par
-  liste sur les 10 stockés) ; reste la recette finale et le tag (étape 4).
-  Détail item par item dans `ROADMAP.md`.
+  chaque push sur `main`, GitHub Actions ne fait que les tests. 16 613 JSON
+  (60 Mo gz) ; 66 tests pytest, 64 tests vitest. Le détail des phases 0-5
+  (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*, celui du
+  cycle Jumeaux (06-07/09/2026, vue **Similaires**, menu téléphone, 8
+  voisins affichés sur 10 stockés) dans *Cycles livrés*.
+- **Aucun cycle en cours** : le prochain se nomme au tri en lot du
+  `BACKLOG.md`.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV) et cycle Jumeaux (`jumeaux_candidats.py`, lit le Parquet) ; ce
   ne sont pas le pipeline.

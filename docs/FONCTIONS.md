@@ -17,8 +17,9 @@ Les quatre fonctions du notebook entrent en v1, plus les « petits plus » du
 §5 : autocomplétion, partage par URL, comparaison fille/garçon d'un même
 prénom, lien Insee, page méthode.
 
-Hors v1 (PLAN, post-v1) : régions, carte par département, « prénoms
-jumeaux », export PNG, variantes orthographiques.
+Hors v1 (PLAN, post-v1) : régions, carte par département, export PNG,
+variantes orthographiques. Les « prénoms jumeaux » (vue **Similaires**)
+sont livrés au cycle Jumeaux, version 1.1.0 (`docs/JUMEAUX.md`).
 
 Ordre de livraison (PLAN §5, phase 4) : v0 « une courbe nationale » →
 courbes complètes → filtre département → top → tendances → vue globale →

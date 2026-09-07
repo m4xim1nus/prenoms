@@ -160,7 +160,7 @@ Fonctions pures testées (`lib/`) : `casse.ts`, `normalise.ts`, `hash.ts`
 (crc32), `url.ts` (lecture/écriture des paramètres), `tendances.ts`
 (jointure, planchers, tri).
 
-### 4.5 Les quatre vues
+### 4.5 Les cinq vues
 
 **Courbes.** 1 à **8 prénoms** (au lieu de 10 ; une couleur validée par
 prénom). La couleur suit le prénom (ordre d'ajout dans `p`) et ne change
@@ -205,7 +205,7 @@ diffusés `N`, moyenne `T / N`, tout en linéaire depuis le 07/09/2026), une cou
 un quatrième panneau « couverture du fichier » `T / B` (T35). Trois phrases
 sous les panneaux (`FONCTIONS.md` §4.4).
 
-**Jumeaux** (cycle Jumeaux, maquette `docs/maquette/jumeaux.html` validée
+**Similaires** (nom de code Jumeaux, maquette `docs/maquette/jumeaux.html` validée
 par Max le 06/09/2026). Un seul prénom (le champ *remplace*), un sexe (par
 défaut celui où le prénom est le plus donné, segment pour basculer), vue
 nationale sans sélecteur de zone. Deux blocs, « Prénoms qui ont suivi la
@@ -220,8 +220,8 @@ surligne sa courbe ; « Courbes › » = `lienCourbe` vers les courbes
 mémorisées, département compris. Sur téléphone, un bloc à la fois avec une bascule « Même courbe /
 Même rythme » (état local, hors URL) ; côte à côte au-delà de 760 px. Vue
 vide : puces des prénoms des courbes en cours, sinon les exemples de la vue
-Courbes. Une ligne de lecture par bloc et le lien « Comment sont choisis
-les jumeaux ? » vers `/methode#jumeaux`.
+Courbes. Une ligne de lecture par bloc et le lien « Comment sont-ils
+choisis ? » vers `/methode#similaires`.
 
 **Méthode.** Page statique : source, millésime, arrondi, seuil, définition
 de la popularité et ses limites, couverture avant 1946, géographie,
