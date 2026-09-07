@@ -1,11 +1,12 @@
 <script lang="ts">
   // Un panneau de la vue globale (docs/SPEC.md §4.5) : une courbe par sexe,
-  // échelle linéaire ou log, sur l'axe des x commun 1900-2025. Survol ou
+  // échelle linéaire (Max, 07/09/2026 : plus de log dans cette vue), sur
+  // l'axe des x commun 1900-2025. Survol ou
   // toucher d'une année : curseur, points et bulle des valeurs, comme dans
   // Courbes (recette de Max du 07/09/2026) ; l'année est partagée par la page
   // (`bind:survol`), les quatre panneaux la montrent ensemble.
-  import { max, min } from 'd3-array';
-  import { scaleLinear, scaleLog } from 'd3-scale';
+  import { max } from 'd3-array';
+  import { scaleLinear } from 'd3-scale';
   import { line } from 'd3-shape';
   import { ANNEE_MAX, ANNEE_MIN } from '$lib/data/millesime';
   import { entier } from '$lib/format';
@@ -20,7 +21,6 @@
     titre: string;
     sousTitre?: string;
     series: SerieGlobale[];
-    log?: boolean;
     format?: (v: number) => string;
     /** Année survolée ou touchée, `null` sans ; partagée entre panneaux par la page. */
     survol?: number | null;
@@ -29,7 +29,6 @@
     titre,
     sousTitre = '',
     series,
-    log = false,
     format = entier,
     survol = $bindable(null)
   }: Props = $props();
@@ -48,25 +47,12 @@
   const y = $derived.by(() => {
     const vals = series.flatMap((s) => s.points.map((p) => p[1])).filter((v) => v > 0);
     const hi = vals.length ? max(vals)! : 1;
-    if (log) {
-      const lo = vals.length ? min(vals)! : 0.1;
-      return scaleLog()
-        .domain([Math.pow(10, Math.floor(Math.log10(lo))), hi * 1.2])
-        .range([marge.t + H, marge.t]);
-    }
     return scaleLinear()
       .domain([0, hi * 1.05])
       .range([marge.t + H, marge.t])
       .nice(3);
   });
-  const graduations = $derived.by(() => {
-    if (!log) return y.ticks(3);
-    const [d0, d1] = y.domain();
-    const out: number[] = [];
-    for (let e = Math.round(Math.log10(d0)); Math.pow(10, e) <= d1 * 1.0001; e++)
-      out.push(Math.pow(10, e));
-    return out;
-  });
+  const graduations = $derived(y.ticks(3));
   const chemin = $derived(
     line<[number, number]>()
       .x((p) => x(p[0]))

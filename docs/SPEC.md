@@ -201,7 +201,7 @@ popularité `a1 → a2`, variation ; sur écran étroit, une seule cellule
 « a1 → a2 ».
 
 **Vue globale.** Trois panneaux empilés (naissances du fichier `T`, prénoms
-diffusés `N`, moyenne `T / N` en log), une courbe par sexe ; pour la France,
+diffusés `N`, moyenne `T / N`, tout en linéaire depuis le 07/09/2026), une courbe par sexe ; pour la France,
 un quatrième panneau « couverture du fichier » `T / B` (T35). Trois phrases
 sous les panneaux (`FONCTIONS.md` §4.4).
 

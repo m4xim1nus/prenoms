@@ -135,7 +135,7 @@ numpy, pandas 3, pyarrow 25.
 
 Site `site/src/` : `lib/data/` (`millesime.ts` constantes du millésime,
 `types.ts`, `index.ts` chargement avec cache, `meta.svelte.ts`) ; fonctions
-pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces}.ts` ;
+pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces,jumeaux,departements}.ts` ;
 `lib/navigation.ts` (garde `browser` : `url.searchParams` est interdit au
 prerender) ; `lib/memoire.svelte.ts` (derniers paramètres de chaque vue,
 `sessionStorage`, lus par les onglets) ; `lib/components/` (`Courbes`, `Legende`, `Phrase`, `InfoBulle`,

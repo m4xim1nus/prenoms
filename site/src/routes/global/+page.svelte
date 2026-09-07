@@ -114,10 +114,9 @@
       />
       <PanneauGlobal
         titre="Le prénom moyen"
-        sousTitre="Naissances ÷ prénoms diffusés, échelle logarithmique : le dénominateur de la popularité"
+        sousTitre="Naissances ÷ prénoms diffusés : le dénominateur de la popularité"
         series={moyenne}
-        log
-        format={(v) => (v < 10 ? decimal(v, 1) : entier(v))}
+        format={(v) => (v > 0 && v < 10 ? decimal(v, 1) : entier(v))}
         bind:survol
       />
       {#if couverture.length}

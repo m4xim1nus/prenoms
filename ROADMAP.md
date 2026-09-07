@@ -98,7 +98,12 @@ Items `[→Jumeaux]` dans `BACKLOG.md`.
    laissait croire qu'on ajoutait une courbe sur place) ; dans **Global**,
    survol ou toucher d'une année pose curseur, points et bulle des valeurs
    dans les quatre panneaux à la fois. Recette Chromium rejouée (390 px
-   tactile clair, 1 100 px sombre). Vérifié pour Max : dans « même rythme »
+   tactile clair, 1 100 px sombre). *Deuxième salve du 07/09* : menu en
+   bleu d'accent ; invites de Courbes centrées sur le graphe avec flèches
+   vers le sélecteur et le champ ; **Global tout en linéaire** (le prénom
+   moyen quittait le log) ; sélecteur de zone trié 01 … 19, 2A, 2B, 21 …
+   95, 971 … 976 (`lib/departements.ts` : `Object.entries` passait les clés
+   entières devant 01-09 et la Corse). Vérifié pour Max : dans « même rythme »
    de Frédéric, `JEROME` est la graphie **sans accents** du fichier (13 050
    naissances en 1974, absente en 2025), distincte de `JÉRÔME` (1 500 en
    1974, 5 en 2025) ; Wilfrid est absent en 2025 (5 naissances en 2023

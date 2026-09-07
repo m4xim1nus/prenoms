@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Zone } from '$lib/data/types';
   import { metaStore } from '$lib/data/meta.svelte';
+  import { trierDepartements } from '$lib/departements';
 
   let {
     zone,
@@ -8,7 +9,7 @@
     id = 'zone'
   }: { zone: Zone; onchange: (zone: Zone) => void; id?: string } = $props();
 
-  const departements = $derived(Object.entries(metaStore.meta?.departements ?? {}));
+  const departements = $derived(trierDepartements(metaStore.meta?.departements ?? {}));
 </script>
 
 <select
