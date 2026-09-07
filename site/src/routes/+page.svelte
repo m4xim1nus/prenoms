@@ -218,16 +218,29 @@
     </div>
 
     <div class="graphe carte">
+      <!-- Invites au centre du graphe, une flèche courbe vers ce qu'il faut toucher
+           (recette de Max du 07/09/2026) : le sélecteur de sexe, en haut à gauche ;
+           le champ prénom, sous le graphe sur téléphone, à droite au-delà de 760 px. -->
       {#if !etat.sexe}
-        <p class="invite">Garçons ou filles ? Choisissez pour tracer.</p>
+        <p class="invite">
+          <svg class="fleche vers-sexe" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 19C15 19 8 15 6 7M6 7l-1.5 5.5M6 7l5.5 1" />
+          </svg>
+          Garçons ou filles ? Choisissez pour tracer.
+        </p>
       {:else if !etat.prenoms.length}
         <p class="invite">
-          Ajoutez un prénom, par exemple
-          {#each exemples as p, i (p)}
-            <button type="button" class="exemple" onclick={() => modifier({ prenoms: [p] })}
-              >{capitaliser(p)}</button
-            >{i < exemples.length - 1 ? ', ' : '.'}
-          {/each}
+          <span>
+            Ajoutez un prénom, par exemple
+            {#each exemples as p, i (p)}
+              <button type="button" class="exemple" onclick={() => modifier({ prenoms: [p] })}
+                >{capitaliser(p)}</button
+              >{i < exemples.length - 1 ? ', ' : '.'}
+            {/each}
+          </span>
+          <svg class="fleche vers-champ" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 4v15M12 19l-5-5M12 19l5-5" />
+          </svg>
         </p>
       {/if}
       <Courbes
@@ -408,12 +421,32 @@
   }
   .invite {
     position: absolute;
-    inset: 12px 10px auto 10px;
+    /* La zone tracée : le bas laisse la légende de l'axe (≈ 60 px). */
+    inset: 12px 10px 60px 10px;
     z-index: 2;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 6px;
     text-align: center;
-    padding: 24px 12px;
+    padding: 12px;
     font-size: 15px;
     color: var(--ink-2);
+  }
+  .fleche {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: var(--ink-2);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (min-width: 760px) {
+    /* Le champ est en haut à droite : la flèche du bas se retourne vers lui. */
+    .fleche.vers-champ {
+      transform: rotate(-135deg);
+    }
   }
   .exemple {
     border: 0;
