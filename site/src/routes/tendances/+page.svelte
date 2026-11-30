@@ -18,6 +18,7 @@
     type Sens
   } from '$lib/url';
   import EnTetePopularite from '$lib/components/EnTetePopularite.svelte';
+  import LigneOrthographes from '$lib/components/LigneOrthographes.svelte';
   import Segment from '$lib/components/Segment.svelte';
   import SelecteurAnnee from '$lib/components/SelecteurAnnee.svelte';
   import Selecteurs from '$lib/components/Selecteurs.svelte';
@@ -59,6 +60,8 @@
       .finally(() => enCours--);
   });
 
+  /** Prénom dont le panneau des orthographes est déplié ; état local, hors URL. */
+  let ouvert = $state<string | null>(null);
   const resultat = $derived.by(() => {
     const sexe = etat.sexe;
     if (!sexe || !fichiers || !fichiers[0] || !fichiers[1]) return null;
@@ -148,13 +151,27 @@
                 <td class="texte"
                   ><a href={lienCourbe(l.prenom, etat.sexe, etat.dpt, souvenir('/'), regroupe)}
                     >{capitaliser(l.prenom)}</a
-                  >{#if l.orthographes}<span class="nb">{l.orthographes} orthographes</span
+                  >{#if l.orthographes}<button
+                      type="button"
+                      class="nb"
+                      aria-expanded={ouvert === l.prenom}
+                      onclick={() => (ouvert = ouvert === l.prenom ? null : l.prenom)}
+                      >{l.orthographes} orthographes</button
                     >{/if}</td
                 >
                 <td>{entier(l.valeur1)} → {entier(l.valeur2)}</td>
                 <td>{popularite(l.indice1)} → {popularite(l.indice2)}</td>
                 <td class="variation">{variation(l.variation)}</td>
               </tr>
+              {#if ouvert === l.prenom && l.orthographes && etat.sexe}
+                <LigneOrthographes
+                  prenom={l.prenom}
+                  sexe={etat.sexe}
+                  {regroupe}
+                  colonnes={4}
+                  onfermer={() => (ouvert = null)}
+                />
+              {/if}
             {/each}
           </tbody>
         </table>
@@ -189,7 +206,7 @@
       se lit contre le prénom moyen compté en regroupements.
       <a href="/methode#orthographes">Comment sont-elles regroupées ?</a>
     {/if}
-    Un prénom ouvre sa courbe.
+    Un prénom ouvre sa courbe ; « N orthographes » montre la part de chacune.
     <button type="button" class="lien" onclick={copier}>{copie || 'Copier le lien'}</button>
   </p>
 </section>
@@ -245,8 +262,17 @@
   }
   .nb {
     margin-left: 8px;
+    border: 0;
+    background: none;
+    padding: 0;
     color: var(--ink-3);
     font-size: 12px;
+    text-decoration: underline;
+    text-decoration-color: var(--grid);
+    text-underline-offset: 2px;
+  }
+  .nb[aria-expanded='true'] {
+    color: var(--ink);
   }
   /* Téléphone : sous le nom, pour ne pas pousser la popularité hors de l'écran. */
   @media (max-width: 600px) {

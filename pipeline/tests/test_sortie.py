@@ -359,10 +359,12 @@ def test_graphies_annees(sortie, lire):
     cohérents avec `graphies/nat` (famille) et `series/nat` (prénom seul), nombre d'orthographes cohérent avec l'index."""
     g = lire("global/nat.json")["graphies_regroupees"]
     index = {r[0]: r for c in (sortie / "index").glob("*.json") for r in json.loads(c.read_text(encoding="utf-8"))}
-    nb = {}
-    for r in index.values():
-        if len(r) == 4:
-            nb[r[3]] = nb.get(r[3], 0) + 1
+    familles = {r[3] for r in index.values() if len(r) == 4}
+
+    def nb_orthographes(lib, x):
+        par = lire(f"graphies/nat/{nom_seau(seau(lib, SEAUX_NAT), SEAUX_NAT)}.json").get(lib, {})
+        return len(par[x]["graphies"]) if x in par else 1
+
     for a in (1950, 2011, 2025):
         fichier = lire(f"graphies/annees/{a}.json")
         for x in ("1", "2"):
@@ -371,16 +373,37 @@ def test_graphies_annees(sortie, lire):
             assert [l[2] for l in lignes] == list(range(1, len(lignes) + 1)), (a, x)
             assert all(lignes[i][1] >= lignes[i + 1][1] for i in range(len(lignes) - 1))
             assert lignes[-1][1] >= 20
-            for lib, valeur, rang, indice, *reste in lignes:
+            for lib, valeur, rang, indice, *_ in lignes:
                 assert abs(indice - valeur * n / t) <= 0.005 + 1e-9, (a, x, lib)
-                assert reste == ([nb[lib]] if lib in nb else []), (a, x, lib)
-            for lib, valeur, rang, indice, *_ in lignes[:60:7] + lignes[-10:]:
-                if lib in nb:
+            for lib, valeur, rang, indice, *reste in lignes[:60:7] + lignes[-10:]:
+                k = nb_orthographes(lib, x) if lib in familles else 1
+                assert reste == ([k] if k > 1 else []), (a, x, lib)
+                if lib in familles:
                     obj = lire(f"graphies/nat/{nom_seau(seau(lib, SEAUX_NAT), SEAUX_NAT)}.json")
                     assert obj[lib][x]["serie"][a - 1900] == [valeur, rang, indice], (a, x, lib)
                 else:                                   # famille d'un seul membre : mêmes effectifs qu'en séparé
                     assert serie(lire, lib, x)[a - 1900][0] == valeur, (a, x, lib)
     assert sum(1 for l in lire("graphies/annees/2025.json")["1"] if len(l) == 5) > 20
+
+
+def test_annees_nat_orthographes(lire):
+    """Fichiers « année » séparés : le 5ᵉ élément = nombre d'orthographes de la famille K3 (index), par sexe."""
+    index = {}
+    for c in "abcdefghijklmnopqrstuvwxyz_":
+        try:
+            index.update({r[0]: r for r in lire(f"index/{c}.json")})
+        except FileNotFoundError:
+            pass
+    lignes = lire("annees/nat/2025.json")["2"]
+    assert sum(1 for l in lignes if len(l) == 5) > 100
+    for p, *_, reste in [(l[0], *l[1:4], l[4:]) for l in lignes[:200:9]]:
+        lib = index[p][3] if len(index[p]) == 4 else None
+        if not lib:
+            assert reste == [], p
+            continue
+        par = lire(f"graphies/nat/{nom_seau(seau(lib, SEAUX_NAT), SEAUX_NAT)}.json")[lib]
+        k = len(par["2"]["graphies"]) if "2" in par else 1
+        assert reste == ([k] if k > 1 else []), p
 
 
 # ---- meta -------------------------------------------------------------------

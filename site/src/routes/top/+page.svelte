@@ -10,6 +10,7 @@
   import { copierLien, naviguer, parametresCourants } from '$lib/navigation';
   import { ecrireTop, lienCourbe, lireTop, type EtatTop } from '$lib/url';
   import EnTetePopularite from '$lib/components/EnTetePopularite.svelte';
+  import LigneOrthographes from '$lib/components/LigneOrthographes.svelte';
   import SelecteurAnnee from '$lib/components/SelecteurAnnee.svelte';
   import Selecteurs from '$lib/components/Selecteurs.svelte';
 
@@ -47,6 +48,8 @@
   });
 
   const lignes = $derived(etat.sexe && fichier ? fichier[etat.sexe].slice(0, n) : []);
+  /** Prénom dont le panneau des orthographes est déplié ; état local, hors URL. */
+  let ouvert = $state<string | null>(null);
 
   let copie = $state('');
   async function copier() {
@@ -110,11 +113,26 @@
               <td class="texte"
                 ><a href={lienCourbe(prenom, etat.sexe, etat.dpt, souvenir('/'), regroupe)}
                   >{capitaliser(prenom)}</a
-                >{#if orthographes}<span class="nb">{orthographes} orthographes</span>{/if}</td
+                >{#if orthographes}<button
+                    type="button"
+                    class="nb"
+                    aria-expanded={ouvert === prenom}
+                    onclick={() => (ouvert = ouvert === prenom ? null : prenom)}
+                    >{orthographes} orthographes</button
+                  >{/if}</td
               >
               <td>{entier(valeur)}</td>
               <td>{popularite(indice)}</td>
             </tr>
+            {#if ouvert === prenom && orthographes && etat.sexe}
+              <LigneOrthographes
+                {prenom}
+                sexe={etat.sexe}
+                {regroupe}
+                colonnes={4}
+                onfermer={() => (ouvert = null)}
+              />
+            {/if}
           {/each}
         </tbody>
       </table>
@@ -134,7 +152,7 @@
       Rang Insee, calculé sur les effectifs non arrondis : deux prénoms peuvent afficher le même
       effectif avec des rangs différents.
     {/if}
-    Un prénom ouvre sa courbe.
+    Un prénom ouvre sa courbe ; « N orthographes » montre la part de chacune.
     <button type="button" class="lien" onclick={copier}>{copie || 'Copier le lien'}</button>
   </p>
 </section>
@@ -179,8 +197,17 @@
   }
   .nb {
     margin-left: 8px;
+    border: 0;
+    background: none;
+    padding: 0;
     color: var(--ink-3);
     font-size: 12px;
+    text-decoration: underline;
+    text-decoration-color: var(--grid);
+    text-underline-offset: 2px;
+  }
+  .nb[aria-expanded='true'] {
+    color: var(--ink);
   }
   /* Téléphone : sous le nom, pour ne pas pousser la popularité hors de l'écran. */
   @media (max-width: 600px) {

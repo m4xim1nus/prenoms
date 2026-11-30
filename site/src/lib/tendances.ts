@@ -14,7 +14,7 @@ export interface LigneTendance {
   indice2: number;
   /** `indice2 / indice1`. */
   variation: number;
-  /** Nombre d'orthographes de la famille (orthographes regroupées, si au moins deux). */
+  /** Nombre d'orthographes de la famille K3 (France entière, si au moins deux). */
   orthographes?: number;
 }
 

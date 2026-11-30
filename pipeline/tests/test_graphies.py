@@ -3,7 +3,14 @@
 import pandas as pd
 import pytest
 
-from prenoms_pipeline.build import construire_annees_k3, construire_graphies, construire_index
+from prenoms_pipeline.build import (
+    ajouter_orthographes,
+    construire_annees,
+    construire_annees_k3,
+    construire_graphies,
+    construire_index,
+    nombre_orthographes,
+)
 from prenoms_pipeline.graphies import cle_k2, cle_k3, familles, fusionner, libelles
 from prenoms_pipeline.hashing import nom_seau, seau
 from prenoms_pipeline.indice import ajouter_indice
@@ -132,8 +139,9 @@ def test_construire_graphies(mini):
 
 def test_construire_annees_k3(mini):
     k2 = ajouter_indice(fusionner(mini, libelles(mini, cle_k2), ZONE), ZONE)
-    _, membre_de, k3 = construire_graphies(k2, libelles(k2, cle_k3), 4, [2010, 2011, 2012])
-    out = construire_annees_k3(k3, membre_de)
+    graphies, membre_de, k3 = construire_graphies(k2, libelles(k2, cle_k3), 4, [2010, 2011, 2012])
+    nb = nombre_orthographes(graphies)
+    out = construire_annees_k3(k3, nb)
     garcons = out[2012]["1"]
     assert [l[2] for l in garcons] == list(range(1, len(garcons) + 1))            # rang = position
     assert [l[1] for l in garcons] == sorted((l[1] for l in garcons), reverse=True)
@@ -141,4 +149,8 @@ def test_construire_annees_k3(mini):
     assert famille[1] == 45 and len(famille) == 5 and famille[4] == 2             # MATHÉO + MATTÉO
     assert all(len(l) == 4 for l in garcons if l[0] != "MATHÉO")                  # pas de 5ᵉ élément sans famille
     assert famille[3] == round(45 * 3 / 130, 2)                                   # N_K3 = 3, T = 130
-    assert construire_annees_k3(k3, membre_de, 40)[2012]["1"] == [l for l in garcons if l[1] >= 40]
+    assert construire_annees_k3(k3, nb, 40)[2012]["1"] == [l for l in garcons if l[1] >= 40]
+    # Fichiers séparés : chaque orthographe porte le nombre d'orthographes de sa famille, par sexe.
+    separes = ajouter_orthographes(construire_annees(k2), nb, membre_de.get)[2012]["1"]
+    assert {l[0]: l[4:] for l in separes if l[0] in ("MATHÉO", "MATTÉO", "CLÉMENT")} == {
+        "MATHÉO": [2], "MATTÉO": [2], "CLÉMENT": []}

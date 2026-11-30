@@ -133,7 +133,8 @@
         <path d={c.d} fill={c.c} opacity="0.85" />
       {/each}
       {#each graduations as a (a)}
-        <text x={x(a)} y={H - 4} text-anchor="middle">{a}</text>
+        <!-- Près du bord droit, l'année s'aligne à droite au lieu d'être coupée (« 202 »). -->
+        <text x={x(a)} y={H - 4} text-anchor={L - m.d - x(a) < 14 ? 'end' : 'middle'}>{a}</text>
       {/each}
     </svg>
   </div>

@@ -76,20 +76,38 @@ def construire_annees(df: pd.DataFrame, plancher: int = 0) -> dict[int, dict]:
     return out
 
 
-def construire_annees_k3(k3: pd.DataFrame, membre_de: dict[str, str], plancher: int = 0) -> dict[int, dict]:
+def nombre_orthographes(graphies: dict[str, dict]) -> dict[tuple[str, str], int]:
+    """{(sexe, libellé K3): nombre d'orthographes de la famille chez ce sexe}, depuis `construire_graphies`.
+
+    Le même nombre que le panneau « Les orthographes de… » (membres du même sexe, toutes années).
+    """
+    return {(x, lib): len(d["graphies"])
+            for seau_ in graphies.values() for lib, par in seau_.items() for x, d in par.items()}
+
+
+def ajouter_orthographes(annees: dict[int, dict], nb: dict[tuple[str, str], int], famille=None) -> dict[int, dict]:
+    """5ᵉ élément des lignes « année » : le nombre d'orthographes de la famille K3 du prénom, s'il y en a au moins deux.
+
+    `famille` : prénom → libellé K3 (`membre_de.get` pour les fichiers séparés) ; par défaut le prénom
+    lui-même (fichiers des familles K3).
+    """
+    for sexes in annees.values():
+        for x, lignes in sexes.items():
+            for ligne in lignes:
+                lib = famille(ligne[0]) if famille else ligne[0]
+                n = nb.get((x, lib), 1)
+                if n > 1:
+                    ligne.append(n)
+    return annees
+
+
+def construire_annees_k3(k3: pd.DataFrame, nb: dict[tuple[str, str], int], plancher: int = 0) -> dict[int, dict]:
     """Comme `construire_annees`, sur les familles K3 (`k3` de `construire_graphies`, rang et popularité F2).
 
-    Une ligne dont la famille réunit au moins deux familles K2 porte en 5ᵉ élément ce nombre
-    d'orthographes (toutes années confondues, comme le panneau des orthographes).
+    Une ligne dont la famille réunit au moins deux orthographes chez ce sexe porte ce nombre en
+    5ᵉ élément (`nombre_orthographes`, comme le panneau des orthographes).
     """
-    nb = pd.Series(list(membre_de.values())).value_counts().to_dict()
-    out = construire_annees(k3, plancher)
-    for sexes in out.values():
-        for lignes in sexes.values():
-            for ligne in lignes:
-                if nb.get(ligne[0], 1) > 1:
-                    ligne.append(int(nb[ligne[0]]))
-    return out
+    return ajouter_orthographes(construire_annees(k3, plancher), nb)
 
 
 def construire_index(nat: pd.DataFrame, famille_k3: dict[str, str] | None = None) -> dict[str, list]:
@@ -240,10 +258,11 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     graphies, membre_de, k3 = construire_graphies(nat, libelle_k3, SEAUX_NAT, ans)
     for s, obj in graphies.items():
         ecrire(out, f"graphies/nat/{s}.json", obj)
-    for a, obj in construire_annees_k3(k3, membre_de, PLANCHER_ANNEES_NAT).items():
+    nb = nombre_orthographes(graphies)
+    for a, obj in construire_annees_k3(k3, nb, PLANCHER_ANNEES_NAT).items():
         ecrire(out, f"graphies/annees/{a}.json", obj)
     _log("familles de graphies (K3) nationales", t0)
-    for a, obj in construire_annees(nat, PLANCHER_ANNEES_NAT).items():
+    for a, obj in ajouter_orthographes(construire_annees(nat, PLANCHER_ANNEES_NAT), nb, membre_de.get).items():
         ecrire(out, f"annees/nat/{a}.json", obj)
     for lettre, obj in construire_index(nat, membre_de).items():
         ecrire(out, f"index/{lettre}.json", obj)

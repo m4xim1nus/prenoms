@@ -3,6 +3,7 @@
 // requêtes parallèles. Un fichier manquant n'est pas une erreur : c'est un
 // prénom sans série dans la zone, ou une année sans fichier (Mayotte avant 2012).
 
+import { version } from '$app/environment';
 import { SEAUX_DPT, SEAUX_NAT, nomSeau, seau } from '../hash';
 import { libelleDansIndex } from '../graphies';
 import { lettreIndex } from '../normalise';
@@ -28,7 +29,10 @@ const cache = new Map<string, Promise<unknown>>();
 export function charger<T>(chemin: string): Promise<T | undefined> {
   let p = cache.get(chemin);
   if (!p) {
-    p = fetch(`${BASE_DONNEES}/${chemin}`).then((r) => {
+    // `?v=` : les JSON se cachent un jour (static/_headers) sous un nom stable ; la version du
+    // build change l'URL à chaque déploiement, sinon un navigateur garde les données de la
+    // version précédente avec le code de la nouvelle (v1.3.0, 30/11/2026).
+    p = fetch(`${BASE_DONNEES}/${chemin}?v=${version}`).then((r) => {
       if (r.status === 404) return undefined;
       if (!r.ok) throw new Error(`Chargement impossible : ${chemin} (${r.status})`);
       return r.json();
@@ -104,6 +108,22 @@ export async function loadGraphies(famille: string): Promise<Partial<Record<Sexe
     `graphies/nat/${nomSeau(seau(famille, SEAUX_NAT), SEAUX_NAT)}.json`
   );
   return fichier?.[famille] ?? {};
+}
+
+/**
+ * Les orthographes d'un prénom pour le panneau « Les orthographes de… » (Top, Tendances) : sa
+ * famille K3 (le prénom lui-même si `regroupe`, sinon celle de l'index) et ses données pour ce
+ * sexe ; `undefined` sans famille.
+ */
+export async function loadOrthographes(
+  prenom: string,
+  sexe: Sexe,
+  regroupe: boolean
+): Promise<{ famille: string; donnees: GraphiesSexe } | undefined> {
+  const famille = regroupe ? prenom : await loadFamilleK3(prenom);
+  if (!famille) return undefined;
+  const donnees = (await loadGraphies(famille))[sexe];
+  return donnees ? { famille, donnees } : undefined;
 }
 
 /** Les voisins (par sexe) d'un prénom, France entière quelle que soit la zone affichée ; `{}` s'il n'en a pas. */

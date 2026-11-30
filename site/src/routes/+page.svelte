@@ -159,9 +159,17 @@
     const sexe = etat.sexe;
     if (!sexe) return [];
     const out: Trace[] = [];
+    // Regroupées, deux orthographes d'une même famille (Aurèle, Orel) donneraient deux fois la
+    // même courbe : seule la première de la liste est tracée.
+    const vues = new Set<string>();
     for (const prenom of etat.prenoms) {
       const sp = series.get(cle(etat.dpt, prenom));
       if (!sp) continue;
+      const famille = regroupe ? familles.get(prenom) : null;
+      if (famille) {
+        if (vues.has(famille)) continue;
+        vues.add(famille);
+      }
       const couleur = couleurs.get(prenom) ?? 1;
       const serie = serieAffichee(prenom, sexe, sp[sexe] ?? VIDE);
       out.push({

@@ -53,8 +53,8 @@ position par effectif décroissant puis meilleur rang Insee des graphies.
 | `series/dpt/{dpt}/{seau}.json` | même forme ; `seau` = crc32(prenom) mod 32, `00`…`1f` ; Mayotte a ses 126 cases, `null` avant 2012 | 3 232 | 30 ko | 40 ko |
 | `jumeaux/nat/{seau}.json` | `{prenom: {sexe: {"courbe": [prenom × 10], "rythme": [prenom × 10]}}}` ; même `seau` que `series/nat` ; voisins du même sexe, noms seuls dans l'ordre, définitions dans `docs/JUMEAUX.md` §1 et §4. **Ajouté au cycle Jumeaux (06/09/2026)** ; calculé sur les familles K2 depuis le cycle Graphies | 256 | 16 ko | 25 ko |
 | `graphies/nat/{seau}.json` | `{libellé K3: {sexe: {"serie": [[valeur, rang, indice] \| null] × 126, "graphies": [[prénom, [valeur \| null] × 126], …]}}}` ; familles K3 (même prononciation : h, y → i, lettres doublées, ph → f, c dur → k, au → o, e final muet ; `docs/GRAPHIES.md` §6) d'au moins deux prénoms K2, France entière ; `seau` = crc32(libellé) mod 256 ; `serie` avec rang et popularité calculés sur les familles K3 ; `graphies` = effectif de chaque membre du même sexe, par cumul décroissant. **Ajouté au cycle Graphies (30/11/2026)** | 256 | 14 ko | 35 ko |
-| `graphies/annees/{annee}.json` | `{sexe: [[libellé K3, valeur, rang, indice(, nb), …], …]}` trié par `rang` : le fichier `annees/nat` des **familles K3**, France entière, mêmes années et même plancher (valeur ≥ 20). Une ligne = une famille K3 (singletons compris), `valeur` = somme des effectifs de ses familles K2 (libellé de `graphies/nat`), `rang` = position par effectif décroissant puis meilleur rang Insee de ses membres (règle de la fusion K2 : rang calculé, pas celui de l'Insee), `indice` = `valeur × N_K3 / T` (F2, mêmes valeurs que `graphies/nat` et `global/nat.json` · `graphies_regroupees`, calculé sur les effectifs). 5ᵉ élément `nb`, seulement si la famille réunit au moins deux familles K2 : nombre d'orthographes, toutes années confondues. **Ajouté au cycle Graphies (30/11/2026, top et tendances regroupés)** | 126 | 26 ko | 35 ko |
-| `annees/nat/{annee}.json` | `{sexe: [[prenom, valeur, rang, indice], …]}` trié par `rang`, **prénoms d'effectif ≥ 20 seulement** (plancher de début des tendances ; les tops ≤ 200 et les tendances n'y perdent rien) | 126 | 28 ko | 35 ko |
+| `graphies/annees/{annee}.json` | `{sexe: [[libellé K3, valeur, rang, indice(, nb), …], …]}` trié par `rang` : le fichier `annees/nat` des **familles K3**, France entière, mêmes années et même plancher (valeur ≥ 20). Une ligne = une famille K3 (singletons compris), `valeur` = somme des effectifs de ses familles K2 (libellé de `graphies/nat`), `rang` = position par effectif décroissant puis meilleur rang Insee de ses membres (règle de la fusion K2 : rang calculé, pas celui de l'Insee), `indice` = `valeur × N_K3 / T` (F2, mêmes valeurs que `graphies/nat` et `global/nat.json` · `graphies_regroupees`, calculé sur les effectifs). 5ᵉ élément `nb`, seulement si la famille réunit au moins deux orthographes chez ce sexe : leur nombre, toutes années confondues (celui du panneau « Les orthographes de… »). **Ajouté au cycle Graphies (30/11/2026, top et tendances regroupés)** | 126 | 26 ko | 35 ko |
+| `annees/nat/{annee}.json` | `{sexe: [[prenom, valeur, rang, indice(, nb)], …]}` trié par `rang`, **prénoms d'effectif ≥ 20 seulement** (plancher de début des tendances ; les tops ≤ 200 et les tendances n'y perdent rien) ; `nb` (v1.3.1) = nombre d'orthographes de la famille K3 du prénom chez ce sexe, s'il y en a au moins deux (bouton « N orthographes » de Top et Tendances) | 126 | 30 ko | 35 ko |
 | `annees/dpt/{dpt}/{annee}.json` | même forme, **tous les prénoms** du département (14 ko max, et un top 100 dans un petit département a besoin des effectifs 5) ; Mayotte : 2012-2025 seulement | 12 614 | 14 ko | 20 ko |
 | `index/{lettre}.json` | `[[prenom, cumul garçons, cumul filles(, libellé K3)], …]` (4ᵉ élément si le prénom appartient à une famille de `graphies/nat`) trié par cumul total décroissant ; `lettre` = première lettre du prénom normalisé (`a`…`z`, sinon `_`) ; construit depuis le fichier national, **pas** depuis la liste Insee (135 k couples sans série) | ≤ 27 | 26 ko | 35 ko |
 | `global/nat.json` | `{"1": [[annee, T, N], …], "2": […], "etat_civil": {"1": [[annee, naissances], …], "2": […]}, "graphies_regroupees": {"1": [[annee, T, N_K3, H], …], "2": […]}}` (T35, 1901-2024 ; `N` compte les familles K2, `N_K3` les familles K3 ; `H` = naissances données sous une autre orthographe que la plus donnée de leur famille K3 l'année même, soit T − Σ des dominantes, cycle Graphies « Vue globale », 30/11/2026 : 5,4 ko gz avec `H`, budget inchangé) | 1 | 5 ko | 8 ko |
@@ -152,7 +152,7 @@ courante.
 
 `lib/data/` : une fonction par famille de fichiers (`loadSerie(prenom,
 sexe, zone)`, `loadAnnee(annee, zone)`, `loadIndex(lettre)`, `loadGlobal(zone)`,
-`loadMeta()`), `fetch` relatif à `/data/2025/`, cache mémoire par URL,
+`loadMeta()`), `fetch` relatif à `/data/2025/` suivi de `?v=` + version du build (les JSON se cachent un jour sous un nom stable : sans ce paramètre, un navigateur gardait les données d'un déploiement précédent, v1.3.1), cache mémoire par URL,
 requêtes parallèles quand plusieurs seaux sont nécessaires. Pendant un
 chargement, la vue précédente reste affichée en opacité réduite (pas de
 squelette, pas de saut de mise en page). Un fichier manquant (prénom sans
@@ -202,7 +202,9 @@ sous la légende le panneau « Les orthographes de… » : phrase de la
 répartition de la dernière année, parts empilées depuis l'année où la
 famille atteint 5 % de son record (4 orthographes en couleur, les autres
 réunies), tableau (cumul, dernière année, pic) ; toucher une orthographe
-l'ajoute aux courbes et repasse en « séparées ».
+l'ajoute aux courbes et repasse en « séparées ». Regroupées, deux prénoms
+de la même famille (Aurèle et Orel) ne donnent qu'une courbe, celle du
+premier de la liste (v1.3.1).
 
 **Top.** Tableau rang, prénom, effectif, popularité, pour l'année, le sexe
 et la zone ; `n` ∈ {20 (défaut), 50, 200} en France, {10, 20, 100} en
@@ -212,11 +214,14 @@ département (Max, 04/09/2026). Rang Insee tel quel. Clic sur un prénom →
 « Orthographes : Séparées / Regroupées » que les courbes (`g=1`, masqué en
 département où `g` est ignoré, retenu par la mémoire de session de la vue).
 Regroupées, le tableau lit `graphies/annees/{a}.json` : une ligne par famille
-K3, libellé de la famille, rang calculé (la note de bas de page le dit), et,
-pour une famille de plusieurs orthographes, la mention discrète « N
-orthographes » après le nom ; l'en-tête ajoute « toutes orthographes
-confondues » ; un clic ouvre les courbes avec `g=1` (le réglage de la vue
-d'origine, regroupé ou non, s'impose à celui des courbes).
+K3, libellé de la famille, rang calculé (la note de bas de page le dit) ;
+l'en-tête ajoute « toutes orthographes confondues » ; un clic ouvre les
+courbes avec `g=1` (le réglage de la vue d'origine, regroupé ou non,
+s'impose à celui des courbes). Dans les deux modes (v1.3.1), un prénom dont
+la famille K3 a plusieurs orthographes porte un bouton discret « N
+orthographes » qui déplie sous sa ligne le panneau « Les orthographes de… »
+de la vue Courbes ; toucher une orthographe ouvre sa courbe. Même chose
+dans Tendances.
 
 **Tendances.** Le navigateur charge les fichiers « année » `a1` et `a2`,
 joint sur le prénom, puis :

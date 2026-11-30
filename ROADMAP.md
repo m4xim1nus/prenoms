@@ -82,8 +82,20 @@ le 30/11/2026.
      principale* (`docs/GRAPHIES.md`, « Vue globale ») ;
    - 113 tests pytest, 87 tests vitest, recettes Chromium vertes.
 
-   Tag `v1.3.0`. Reste la rotation du
-   cycle quand Max le fermera.
+   Tag `v1.3.0`.
+6. **Retours de Max sur la v1.3.0** (30/11/2026) :
+   - données mises en cache un jour sans version, donc anciennes données
+     avec le nouveau code (« le toggle ne change rien ») : `?v=` + version
+     du build sur chaque JSON ;
+   - Aurèle et Orel tracés deux fois en « Regroupées » : une courbe par
+     famille ;
+   - Top et Tendances : bouton « N orthographes » qui déplie le panneau des
+     orthographes, dans les deux modes (5ᵉ élément de `annees/nat`, compte
+     par sexe) ;
+   - année 2025 coupée sur l'axe du panneau.
+
+   Fait en local, à pousser sur le go de Max. Reste la rotation du cycle
+   quand il le fermera.
 
 **Hors scope assumé** : la sonorité comme notion de « similaire »
 (troisième liste de la vue Similaires, `[creuser]`) ; la carte d'identité
