@@ -8,107 +8,36 @@ dans `CLAUDE.md` (section *Workflow & docs*).
 
 ## Cycle en cours
 
-### Graphies
-
-Traiter les **orthographes d'un même prénom** comme une famille :
-regrouper (MATHÉO, MATTÉO, MATÉO… sur une seule courbe), comparer les
-graphies entre elles (part de chacune dans le temps), classer le top et
-les tendances par famille si on le souhaite. Demandé par Max le 30/11/2026,
-après le « Jerome méga présent puis absent » de la recette du 07/09. Le
-problème est double : les variantes réelles choisies par les parents
-(KYLIAN/KILLIAN), et un **artefact de la source** sur les accents (la
-part des naissances sous une graphie accentuée tombe à 8,9 % en 2010 et
-remonte à 16,9 % en 2012). Items `[→Graphies]` dans `BACKLOG.md`. Ouvert
-le 30/11/2026.
-
-1. **Cadrage : définir « même prénom »** — banc d'essai chiffré sur
-   données réelles (`docs/GRAPHIES.md`, sortie de
-   `pipeline/explo/graphies_candidats.py`) : artefact des accents année
-   par année ; clés de regroupement candidates (accents seuls, ponctuation,
-   graphie légère, sonorité) avec couverture, familles des prénoms tests,
-   faux amis ; effet sur le top 2025 ; popularité d'une famille ; effet sur
-   les mesures qui en dépendent (demi-vie) ; coût en fichiers et en poids.
-   Questions à trancher par Max sur ces sorties, livrable validé avant
-   tout code.
-   **Livré le 30/11/2026, tranché par Max** (`docs/GRAPHIES.md` §4) : K2
-   (accents et ponctuation) fusionné partout, K3 derrière un interrupteur
-   « regrouper les graphies », nom = graphie dominante depuis 2012,
-   popularité **F2 partout** (`N` compté en familles, ce qui corrige une
-   surestimation de 11 à 15 % de toutes les popularités après 2010), K3 en
-   national seulement.
-2. **Pipeline** — popularité recalculée sur les familles K2 depuis les
-   effectifs (jamais depuis des popularités arrondies), en France et par
-   département ; séries de familles K3 précalculées en national (+256
-   fichiers) ; étiquette de famille dans l'index ; voisins Similaires
-   recalculés sur les familles K2 ; `N_K2` (et `N_K3` en national) dans
-   les fichiers `global`. Tests : contrôles C1-C6 de `GRAPHIES.md` §I
-   (prénom moyen = 1, clés emboîtées), aucune graphie orpheline, une
-   graphie dans une seule famille, nouveaux points de contrôle (GABRIEL
-   2025 = 92,83), budgets ; SPEC §2 amendée.
-   **Fait le 30/11/2026** : `prenoms_pipeline/graphies.py`, 42 977
-   familles K2, 7 039 familles K3 dans `graphies/nat` (14 ko gz au pire),
-   16 869 fichiers ; 89 tests pytest (dont 10 nouveaux), build
-   déterministe. Côté site, compatibilité seulement : les anciens liens
-   (`?p=jerome`) sont réécrits vers le libellé de la famille (`jérôme`).
-3. **Vue** — regroupement sur les courbes (et top, tendances, similaires
-   si retenu), panneau « graphies de ce prénom », phrase en clair,
-   maquette avant le code si un nouvel écran apparaît.
-   Maquette `docs/maquette/graphies.html` (30/11/2026, données réelles) :
-   interrupteur sous le graphe, légende « 5 graphies › », trois formes de
-   panneau. **Tranché le 30/11/2026** (Max : « réponds avec tes recos ») :
-   mot d'écran « orthographes » ; réglage « Orthographes : Séparées /
-   Regroupées » dans l'URL (`g=1`) ; panneau A + C (parts empilées puis
-   tableau), ouvrable même interrupteur éteint ; top et tendances par
-   famille renvoyés au backlog ; en département, réglage et boutons
-   masqués. **Fait le 30/11/2026** : `PanneauGraphies.svelte`,
-   `lib/graphies.ts` (résolution, remise à l'échelle F2, parts), section
-   « Les orthographes » de la page méthode ; 78 tests vitest, recette
-   automatisée sur téléphone simulé.
-4. **Recette téléphone, page méthode, `CHANGELOG.md`** — entrée au tag.
-   **Fait le 30/11/2026** : recette automatisée par Claude à la demande de
-   Max (« fais le test toi-même ») : `build.sh` complet, 89 tests pytest
-   dont le rejeu déterministe, 78 tests vitest, 30 contrôles Chromium sur
-   téléphone simulé et grand écran sombre (cinq vues, menu, mémoire des
-   vues, anciens liens, département) ; tag `v1.2.0`.
-5. **Règles K3 affinées, Top/Tendances et Globale regroupées** (Max,
-   30/11/2026, après la v1.2.0). **Fait le 30/11/2026, en local** :
-   - règles K3 « se prononce pareil » (h initial, ph → f, c dur → k, au → o,
-     e final muet, « ch » chuintant protégé ; 32 448 → 29 317 familles,
-     `docs/GRAPHIES.md` §6) ;
-   - réglage « Orthographes » dans Top et Tendances, avec 126 fichiers
-     `graphies/annees/{annee}.json` (16 995 fichiers en tout) ;
-   - Globale : réglage sur *Prénoms diffusés* et *Le prénom moyen*, et
-     deux panneaux, *Orthographes en plus* et *Une autre orthographe que la
-     principale* (`docs/GRAPHIES.md`, « Vue globale ») ;
-   - 113 tests pytest, 87 tests vitest, recettes Chromium vertes.
-
-   Tag `v1.3.0`.
-6. **Retours de Max sur la v1.3.0** (30/11/2026) :
-   - données mises en cache un jour sans version, donc anciennes données
-     avec le nouveau code (« le toggle ne change rien ») : `?v=` + version
-     du build sur chaque JSON ;
-   - Aurèle et Orel tracés deux fois en « Regroupées » : une courbe par
-     famille ;
-   - Top et Tendances : bouton « N orthographes » qui déplie le panneau des
-     orthographes, dans les deux modes (5ᵉ élément de `annees/nat`, compte
-     par sexe) ;
-   - année 2025 coupée sur l'axe du panneau.
-
-   Tag `v1.3.1`. Reste la rotation du cycle quand Max le fermera.
-
-**Hors scope assumé** : la sonorité comme notion de « similaire »
-(troisième liste de la vue Similaires, `[creuser]`) ; la carte d'identité
-d'un prénom (demi-vie, pic), qui attend ce cycle pour ne pas mesurer des
-artefacts.
+Aucun cycle ouvert depuis la fermeture de Graphies (30/11/2026). Le
+prochain se choisit parmi les candidats ci-dessous, au tri du backlog.
 
 ## Prochains cycles
 
-Aucun cycle nommé. Candidats en `[creuser]` dans `BACKLOG.md` : aide au
-choix (entrée multiple, filtres de profil), carte d'identité d'un prénom,
-carte animée par département, régions, export PNG, fenêtre de zoom dans
-l'URL partagée.
+Aucun cycle nommé. Candidats dans `BACKLOG.md` :
+- **aide au choix** : entrée multiple, filtres de profil (« rare mais pas
+  trop », « intemporel »), similarité par sonorité ou par profil
+  géographique ;
+- **carte d'identité d'un prénom** (pic, demi-vie, « feu de paille »), que
+  Graphies débloque : l'artefact des accents ne la fausse plus ;
+- **vue globale** : part du top 10, prénoms nouveaux par an ;
+- **orthographes regroupées en département** ;
+- carte animée par département, régions, export PNG, fenêtre de zoom dans
+  l'URL partagée.
 
 ## Cycles livrés
+
+### Graphies — `1.2.0`, `1.3.0`, `1.3.1` (2026-11-30)
+
+Les **orthographes d'un même prénom** traitées comme une famille, sur banc
+d'essai chiffré (`docs/GRAPHIES.md`). L'artefact des accents de la source
+est corrigé partout (JEROME/JÉRÔME fusionnés), et la popularité est
+recalculée sur les familles (« F2 partout », −11 à −15 % après 2010).
+Réglage « Orthographes : Regroupées » (« se prononce pareil » : Mathéo/
+Mattéo, Anna/Hanna, Aurèle/Orel) dans Courbes, Top, Tendances et Globale,
+panneau « Les orthographes de… », deux panneaux de dispersion dans
+Globale. Données versionnées par build (`?v=`) depuis la 1.3.1. Hors scope,
+au backlog : orthographes regroupées en département, similaires par
+sonorité. Détails dans `CHANGELOG.md` `[1.2.0]` à `[1.3.1]`.
 
 ### Jumeaux — `1.1.0` (2026-09-07)
 

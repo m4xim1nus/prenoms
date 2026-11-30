@@ -16,46 +16,6 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 ---
 
-## Cycle Graphies
-
-- [→Graphies] Gérer les différentes orthographes d'un même prénom :
-  regrouper, comparer, statistiques internes à la famille (part de chaque
-  graphie dans le temps) (user:moi, 2026-11-30)
-- [→Graphies] Le fichier Insee sépare `JEROME` (sans accents, 13 050
-  naissances en 1974, absent en 2025) et `JÉRÔME` (1 500 en 1974, 5 en
-  2025) ; les listes de voisins et les courbes les traitent comme deux
-  prénoms, ce qui surprend (« Jerome méga présent puis absent »)
-  (user:moi, 2026-09-07). Mesuré le 30/11 : la part des naissances sous
-  une graphie accentuée passe de 10,4 % en 2008 à 8,9 % en 2010 puis
-  16,9 % en 2012 (CLEMENT 0 → 1 210 → 535, LEA 5 → 1 900 → 755) ; les
-  accents sont en partie un artefact de la source, pas un choix des
-  parents (claude, 2026-11-30)
-- [→Graphies] Comparaison d'un prénom avec ses variantes orthographiques
-  (LÉA/LEA) : l'index en montre l'ampleur, 4 750 formes normalisées pour
-  10 453 prénoms ; recoupe le cycle Jumeaux (`docs/SPEC.md` §7,
-  2026-09-04). Mesuré le 30/11 : clé « accents » = 4 904 familles à ≥ 2
-  graphies, 1,4 M naissances hors graphie dominante ; clé phonétique
-  simple (h muet, lettres doublées, y→i, ph→f) = 9 008 familles, 5,2 M
-  naissances ; en 2025, la famille ALYA/ALIYAH/AALIYAH (21 graphies)
-  passerait 2ᵉ chez les filles (claude, 2026-11-30)
-- [→Graphies] Banc d'essai chiffré des clés de regroupement avant tout
-  code (`docs/GRAPHIES.md`, `pipeline/explo/graphies_candidats.py`)
-  (claude, 2026-11-30)
-- [→Graphies] Top et tendances par famille d'orthographes (K3) : +126
-  fichiers « année » en national (les fichiers actuels perdent jusqu'à
-  17 % d'une famille sous le plancher de 20), rang calculé ; renvoyé du
-  cycle Graphies (claude, 2026-11-30) ; redemandé : l'interrupteur
-  « Orthographes » aussi dans Top et Tendances (user:moi, 2026-11-30)
-- [→Graphies] Vue globale, orthographes : interrupteur « regroupées » pour le
-  nombre de prénoms et les naissances par prénom (`graphies_regroupees`
-  déjà dans `global/nat.json`), et part des naissances hors orthographe
-  dominante de leur famille K3 (garçons 0,6 % en 1950, 7,5 % en 2000,
-  12,9 % en 2025 ; filles 4,0 %, 7,1 %, 16,0 %, règles du §6) (user:moi,
-  2026-11-30)
-- [→Graphies] Règles K3 affinées : « se prononce pareil » (EDDY/HÉDI,
-  ANNA/HANNA, AURÈLE/AUREL/OREL sont un même prénom) ; h initial, ph, c
-  dur, au, e final muet (`docs/GRAPHIES.md` §6) (user:moi, 2026-11-30)
-
 ## À trier
 
 - [ ] Recette automatisée : la copie du lien (`navigator.clipboard`) sur
@@ -101,8 +61,9 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 - [creuser] Carte d'identité d'un prénom : année du pic, demi-vie (années
   du pic à la moitié), vitesse de montée et de descente (« feu de paille »,
   Berger & Le Mens 2009). Médiane mesurée : 9-10 ans pour les pics ≥ 500 ;
-  **dépend de Graphies** (CLEMENT et LEA ont une demi-vie d'un an en 2011,
-  pur artefact d'accents) (claude, 2026-11-30, vidéo Fouloscopie)
+  dépendait de Graphies (CLEMENT et LEA avaient une demi-vie d'un an en
+  2011, pur artefact d'accents), débloqué par la fusion K2 de la 1.2.0
+  (claude, 2026-11-30, vidéo Fouloscopie)
 - [creuser] Liste « en décollage » : prénoms dans la zone où la croissance
   d'une année à l'autre est la plus forte (≈ 30 à 1 000 naissances selon
   la vidéo). À mesurer en popularité, pas en effectifs : en effectifs bruts
