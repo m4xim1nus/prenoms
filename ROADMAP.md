@@ -32,7 +32,7 @@ la recette.
   section de la page méthode, fonctions pures testées (`lib/idees.ts`).
 - [x] **Étape 4 — recette** automatisée (Chromium, 30 contrôles sur les cas
   du banc, Top et Tendances regroupés compris), push.
-- [ ] Recette de Max sur téléphone, retours, puis CHANGELOG et tag `1.4.0`.
+- [x] Recette de Max (« top »), CHANGELOG et tag `1.4.0` (30/11/2026).
 
 ## Cycles livrés
 

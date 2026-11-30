@@ -3,6 +3,43 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Les tags `v*` du dépôt suivent ces versions.
 
+## [1.4.0] — 2026-11-30
+
+Cycle **Aide au choix** : des idées de prénoms (`docs/CHOIX.md`).
+
+### Ajouté
+
+- Vue **Idées** (`/idees`), sixième onglet : des prénoms proposés pour un
+  sexe, France entière, à partir de prénoms aimés (8 au plus) et de
+  filtres. Avec des prénoms aimés, la liste se classe par ressemblance de
+  leur histoire depuis 1901 (la forme de la courbe, à un facteur près ;
+  proche de plusieurs prénoms aimés, un prénom passe devant) : Louise et
+  Alice donnent Juliette, Célestine, Andréa ; Jules et Léon, Gustave,
+  Marius, Octave.
+- Filtres : naissances 2025 en six tranches (absent, très rare, rare, peu
+  courant, courant, très courant), tendance (2023-2025 contre 2018-2020),
+  profils « intemporel », « de retour », « nouveau », « pas à la mode dans
+  les années… » (top 100 d'une décennie, 1950 à 2010), commence par, finit
+  par, longueur, département typique (au moins trois fois plus donné
+  qu'en moyenne depuis 1990 : Nolwenn dans le Finistère). Tout l'état est
+  dans le lien.
+- Chaque ligne : mini-courbe 1901-2025, naissances 2025, tendance,
+  orthographes, profils, département typique, « comme Louise » ; « + »
+  l'ajoute aux prénoms aimés, le nom ouvre ses courbes en orthographes
+  regroupées. Les orthographes qui se prononcent pareil comptent ensemble.
+- Catalogue précalculé par le pipeline (`prenoms_pipeline/choix.py`,
+  `choix/{sexe}.json`, 81 et 85 ko gz, budget 100 ; 16 997 JSON au total) ;
+  banc d'essai des définitions dans `docs/CHOIX.md`.
+- Similaires : lien « D'autres idées comme… » ; page méthode : section
+  « Les idées de prénoms ».
+
+### Corrigé
+
+- Orthographes regroupées : une famille porte le nom de son orthographe la
+  plus donnée **chez ce sexe**. Le top et les tendances des filles
+  affichaient Gabriel pour Gabrielle (de même Valentin, Maël, Noah), ceux
+  des garçons Jeanne pour Jean.
+
 ## [1.3.1] — 2026-11-30
 
 Retours de Max sur la 1.3.0.

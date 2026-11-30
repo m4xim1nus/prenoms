@@ -83,7 +83,7 @@ données réelles** et un livrable court validé par Max avant tout code
 
 ## État du projet
 
-- **v1.3.1 poussée le 30/11/2026** (cycle Graphies : v1.2.0, v1.3.0,
+- **v1.4.0 poussée le 30/11/2026** (cycle Aide au choix) ; cycle Graphies : v1.2.0, v1.3.0,
   v1.3.1) ; v1.1.0 le 07/09/2026, v1 `1.0.0` le 05/09/2026, sur
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
@@ -95,7 +95,8 @@ données réelles** et un livrable court validé par Max avant tout code
 - **Cycle Aide au choix ouvert le 30/11/2026** (`ROADMAP.md`, cadrage
   `docs/CHOIX.md`) : sixième vue **Idées** (`/idees`), catalogue
   `choix/{sexe}.json`, nom des familles K3 par sexe ; poussé sur `main`,
-  en attente de la recette de Max sur téléphone avant le tag `1.4.0`.
+  `1.4.0` taguée le 30/11/2026 ; le cycle reste ouvert jusqu'à sa
+  rotation (« ferme le cycle »).
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV), cycles Jumeaux, Graphies et Aide au choix (`jumeaux_candidats.py`,
   `graphies_candidats.py`, `choix_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.
