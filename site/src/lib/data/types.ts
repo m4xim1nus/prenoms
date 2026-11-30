@@ -51,6 +51,42 @@ export type GraphiesSexe = {
 export type SeauGraphies = Record<string, Partial<Record<Sexe, GraphiesSexe>>>;
 
 /**
+ * Une famille du catalogue de la vue Idées (`choix/{sexe}.json`, cycle Aide au choix, docs/CHOIX.md §4) :
+ * clé K3, naissances de la dernière année, tendance (`round(100 × écart log10)`, `null` sous 20
+ * naissances), profils (`i`, `r`, `n`), top 100 par décennie (bit k = 1900 + 10k), département typique
+ * (`""` sinon), nombre d'orthographes, popularité par fenêtre de 5 ans en dixièmes de log10, et le nom
+ * de la famille pour ce sexe s'il diffère de la clé.
+ */
+export type LigneChoix =
+  | [
+      cle: string,
+      valeur: number,
+      tendance: number | null,
+      profils: string,
+      decennies: number,
+      dpt: string,
+      orthographes: number,
+      fenetres: number[]
+    ]
+  | [
+      cle: string,
+      valeur: number,
+      tendance: number | null,
+      profils: string,
+      decennies: number,
+      dpt: string,
+      orthographes: number,
+      fenetres: number[],
+      nom: string
+    ];
+export interface CatalogueChoix {
+  /** Première année de la première fenêtre. */
+  debut: number;
+  pas: number;
+  lignes: LigneChoix[];
+}
+
+/**
  * Une ligne des agrégats : année, T (naissances du fichier), N (prénoms diffusés) ; dans
  * `graphies_regroupees` seulement, H (naissances données sous une autre orthographe que la
  * plus donnée de leur famille K3, l'année même).

@@ -24,14 +24,15 @@ la recette.
   décennies, ressemblance « même histoire » (B', noyau σ = 0,25),
   département typique (`q ≥ 3`), sonorité par initiale, terminaison,
   longueur.
-- [ ] **Étape 2 — pipeline** : `prenoms_pipeline/choix.py`, deux fichiers
+- [x] **Étape 2 — pipeline** : `prenoms_pipeline/choix.py`, deux fichiers
   `choix/{sexe}.json` (budget 100 ko gz), tests ; correction du nom des
   familles par sexe dans `graphies/annees` (GABRIEL affiché pour
   Gabrielle dans le top regroupé des filles).
-- [ ] **Étape 3 — site** : vue Idées, onglet, lien depuis Similaires,
+- [x] **Étape 3 — site** : vue Idées, onglet, lien depuis Similaires,
   section de la page méthode, fonctions pures testées (`lib/idees.ts`).
-- [ ] **Étape 4 — recette** automatisée (Chromium) sur les cas du banc,
-  push ; recette de Max sur téléphone, puis tag `1.4.0`.
+- [x] **Étape 4 — recette** automatisée (Chromium, 30 contrôles sur les cas
+  du banc, Top et Tendances regroupés compris), push.
+- [ ] Recette de Max sur téléphone, retours, puis CHANGELOG et tag `1.4.0`.
 
 ## Cycles livrés
 

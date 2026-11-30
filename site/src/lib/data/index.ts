@@ -9,6 +9,7 @@ import { libelleDansIndex } from '../graphies';
 import { lettreIndex } from '../normalise';
 import { BASE_DONNEES } from './millesime';
 import type {
+  CatalogueChoix,
   EntreeIndex,
   FichierAnnee,
   Global,
@@ -112,15 +113,15 @@ export async function loadGraphies(famille: string): Promise<Partial<Record<Sexe
 
 /**
  * Les orthographes d'un prénom pour le panneau « Les orthographes de… » (Top, Tendances) : sa
- * famille K3 (le prénom lui-même si `regroupe`, sinon celle de l'index) et ses données pour ce
- * sexe ; `undefined` sans famille.
+ * famille K3 (celle de l'index : en orthographes regroupées, la ligne porte le nom de la famille
+ * pour le sexe, GABRIELLE pour la clé GABRIEL) et ses données pour ce sexe ; `undefined` sans famille.
  */
 export async function loadOrthographes(
   prenom: string,
   sexe: Sexe,
   regroupe: boolean
 ): Promise<{ famille: string; donnees: GraphiesSexe } | undefined> {
-  const famille = regroupe ? prenom : await loadFamilleK3(prenom);
+  const famille = (await loadFamilleK3(prenom)) ?? (regroupe ? prenom : null);
   if (!famille) return undefined;
   const donnees = (await loadGraphies(famille))[sexe];
   return donnees ? { famille, donnees } : undefined;
@@ -132,6 +133,11 @@ export async function loadJumeaux(prenom: string): Promise<JumeauxPrenom> {
     `jumeaux/nat/${nomSeau(seau(prenom, SEAUX_NAT), SEAUX_NAT)}.json`
   );
   return fichier?.[prenom] ?? {};
+}
+
+/** Le catalogue de la vue Idées pour un sexe (France entière, familles K3). */
+export function loadChoix(sexe: Sexe): Promise<CatalogueChoix | undefined> {
+  return charger<CatalogueChoix>(`choix/${sexe}.json`);
 }
 
 export function loadGlobal(zone: Zone): Promise<Global | undefined> {

@@ -15,7 +15,7 @@
   import { aTracer, LISTES, sexeDominant, type Liste } from '$lib/jumeaux';
   import { souvenir } from '$lib/memoire.svelte';
   import { copierLien, naviguer, parametresCourants } from '$lib/navigation';
-  import { ecrireJumeaux, lireCourbes, lireJumeaux, type EtatJumeaux } from '$lib/url';
+  import { ecrireJumeaux, lienIdees, lireCourbes, lireJumeaux, type EtatJumeaux } from '$lib/url';
   import ChampPrenom from '$lib/components/ChampPrenom.svelte';
   import ListeVoisins from '$lib/components/ListeVoisins.svelte';
   import Segment from '$lib/components/Segment.svelte';
@@ -217,6 +217,11 @@
       <a href="/methode#similaires">Comment sont-ils choisis ?</a>
     </p>
     <div class="actions">
+      {#if etat.prenom && sexe}
+        <a class="lien" href={lienIdees(etat.prenom, sexe, souvenir('/idees'))}
+          >D’autres idées comme {capitaliser(etat.prenom)} ›</a
+        >
+      {/if}
       <button type="button" class="lien" onclick={copier}>{copie || 'Copier le lien'}</button>
     </div>
     {#if erreur}

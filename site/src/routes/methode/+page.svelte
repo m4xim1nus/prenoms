@@ -209,6 +209,54 @@
     </p>
   </section>
 
+  <section id="idees">
+    <h2>Les idées de prénoms</h2>
+    <p>
+      La vue <a href="/idees">Idées</a> part d’un catalogue par sexe, France entière : tous les
+      prénoms donnés en 2025 et tous ceux qui ont atteint 20 naissances une année (4 823 pour les
+      garçons, 5 223 pour les filles). Les orthographes qui <b>se prononcent pareil</b> y comptent ensemble,
+      sous l’orthographe la plus donnée depuis 2012 chez ce sexe : la question « est-il rare ? » porte
+      sur le prénom entendu, pas sur une graphie.
+    </p>
+    <ul>
+      <li>
+        <b>Vos prénoms</b> : la liste se classe par ressemblance de leur histoire. On compare la popularité
+        par tranches de cinq ans depuis 1901 (en log), une fois retirée sa moyenne : deux prénoms qui
+        ont monté et baissé de la même façon se ressemblent, même si l’un est dix fois plus donné que
+        l’autre (le niveau, c’est le filtre des naissances qui le règle). Avec plusieurs prénoms, un prénom
+        proche de l’un d’eux compte, proche de plusieurs il passe devant. Ce n’est ni le son ni l’origine
+        du prénom : c’est son destin.
+      </li>
+      <li>
+        <b>Naissances en 2025</b> : très rare (5 à 19), rare (20 à 49), peu courant (50 à 199), courant
+        (200 à 999), très courant (1 000 et plus), ou absent (moins de 3).
+      </li>
+      <li>
+        <b>Tendance</b> : popularité moyenne de 2023-2025 contre 2018-2020 ; en hausse ou en baisse au-delà
+        d’un facteur 1,5, à partir de 20 naissances en 2025. La popularité met la natalité de côté.
+      </li>
+      <li>
+        <b>Intemporel</b> : jamais moins d’un tiers du prénom moyen d’une décennie depuis 1900, et
+        jamais plus de vingt fois d’écart entre deux décennies (Paul, Charles, Hélène, Claire).
+        <b>De retour</b> : plus donné que le prénom moyen avant 1950 et aujourd’hui, au moins dix
+        fois moins entre 1960 et 1999 (Jules, Léon, Louise, Rose). <b>Nouveau</b> : jamais 20 naissances
+        une année avant 1990.
+      </li>
+      <li>
+        <b>Pas à la mode dans les années…</b> : écarte les 100 prénoms les plus donnés de la décennie.
+      </li>
+      <li>
+        <b>Typique d’un département</b> : le département où le prénom est le plus sur-représenté depuis
+        1990, s’il y est au moins trois fois plus donné qu’en moyenne et y compte au moins 50 naissances
+        (Nolwenn dans le Finistère, Guilhem dans les Pyrénées-Orientales).
+      </li>
+    </ul>
+    <p>
+      Les chiffres et les seuils ont été choisis sur les données réelles (détail dans
+      <code>docs/CHOIX.md</code> du dépôt).
+    </p>
+  </section>
+
   <section id="mise-a-jour">
     <h2>Mise à jour</h2>
     <p>

@@ -4,7 +4,7 @@
 </script>
 
 <script lang="ts">
-  // Les cinq vues. Sur grand écran, une barre en ligne dans l'en-tête (encre
+  // Les six vues (Idées depuis le cycle Aide au choix). Sur grand écran, une barre en ligne dans l'en-tête (encre
   // sur fond clair, recette du 06/09/2026). Sur téléphone, un bouton dans
   // l'en-tête porte le nom de la vue courante et ouvre la liste des vues
   // (maquette du cycle Jumeaux, décision de Max du 06/09/2026 : plus de barre
@@ -31,6 +31,12 @@
       chemin: '/similaires',
       nom: 'Similaires',
       trace: 'M3 15c3-7 6-9 9-5s6 5 9-1M3 20c3-7 6-9 9-5s6 5 9-1'
+    },
+    {
+      chemin: '/idees',
+      nom: 'Idées',
+      trace:
+        'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3'
     }
   ];
   const METHODE = {

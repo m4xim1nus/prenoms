@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   ecrireCourbes,
   ecrireGlobal,
+  ecrireIdees,
+  lienIdees,
+  lireIdees,
   ecrireJumeaux,
   ecrireTendances,
   ecrireTop,
@@ -195,5 +198,31 @@ describe('lienCourbe', () => {
   it('fait de la place quand la courbe est pleine', () => {
     const souvenir = sp('p=a,b,c,d,e,f,g,h');
     expect(decodeURIComponent(lienCourbe('I', null, null, souvenir))).toBe('/?p=b,c,d,e,f,g,h,i');
+  });
+});
+
+describe('vue Idées', () => {
+  it('lit les défauts : toutes les tranches sauf « absent », aucun filtre', () => {
+    const e = lireIdees(sp(''));
+    expect(e).toMatchObject({ prenoms: [], sexe: null, tranches: '12345', dpt: null });
+    expect(e.tendances).toEqual([]);
+    expect(ecrireIdees(e).toString()).toBe('');
+  });
+  it('aller-retour de tous les paramètres', () => {
+    const q = 'p=louise,alice&s=2&f=23&t=h&q=ir&ev=1980,1990&deb=a&fin=ine&l=cm&dep=29';
+    expect(decodeURIComponent(ecrireIdees(lireIdees(sp(q))).toString())).toBe(q);
+  });
+  it('ignore les valeurs inconnues', () => {
+    const e = lireIdees(sp('f=9&t=x&q=z&ev=1985,1990&l=q&dep=999x'));
+    expect(e).toMatchObject({ tranches: '12345', tendances: [], profils: [], eviter: [1990] });
+    expect(e.dpt).toBeNull();
+  });
+  it('ne lit pas `d` (vue nationale) et lienVue ne le recopie pas', () => {
+    expect(lireIdees(sp('d=75')).dpt).toBeNull();
+    expect(lienVue(sp('s=2&d=75'), '/idees', null, '/top')).toBe('/idees?s=2');
+  });
+  it('« D’autres idées comme… » garde les filtres mémorisés, remplace les prénoms', () => {
+    const souvenir = sp('p=jade&s=2&f=3');
+    expect(decodeURIComponent(lienIdees('LOUISE', '2', souvenir))).toBe('/idees?p=louise&s=2&f=3');
   });
 });

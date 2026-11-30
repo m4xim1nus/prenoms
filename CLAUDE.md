@@ -72,6 +72,8 @@ données réelles** et un livrable court validé par Max avant tout code
    `docs/GRAPHIES.md` — banc d'essai chiffré des clés de regroupement des
    graphies d'un même prénom (cycle Graphies), sortie de
    `pipeline/explo/graphies_candidats.py`, questions à Max en §4.
+   `docs/CHOIX.md` — banc d'essai et définitions de la vue Idées (cycle
+   Aide au choix), sortie de `pipeline/explo/choix_candidats.py`.
 6. `docs/archive/PHASE2.md` à `PHASE5.md` — journaux des phases de la v1,
    figés (décisions datées, recettes, rapports de poids). À consulter pour
    le « pourquoi » d'une décision, pas pour l'état du projet.
@@ -85,17 +87,18 @@ données réelles** et un livrable court validé par Max avant tout code
   v1.3.1) ; v1.1.0 le 07/09/2026, v1 `1.0.0` le 05/09/2026, sur
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
-  chaque push sur `main`, GitHub Actions ne fait que les tests. 16 995 JSON
-  en ligne (62 Mo gz) ; 114 tests pytest, 87 tests vitest. Le détail des
+  chaque push sur `main`, GitHub Actions ne fait que les tests. 16 997 JSON
+  (62 Mo gz) ; 121 tests pytest, 108 tests vitest. Le détail des
   phases 0-5 (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*,
   celui des cycles Jumeaux (06-07/09/2026) et Graphies (30/11/2026) dans
   *Cycles livrés*.
-- **Aucun cycle ouvert** depuis la fermeture de Graphies (30/11/2026) : le
-  prochain se choisit au tri du backlog (candidats dans `ROADMAP.md`
-  *Prochains cycles*).
+- **Cycle Aide au choix ouvert le 30/11/2026** (`ROADMAP.md`, cadrage
+  `docs/CHOIX.md`) : sixième vue **Idées** (`/idees`), catalogue
+  `choix/{sexe}.json`, nom des familles K3 par sexe ; poussé sur `main`,
+  en attente de la recette de Max sur téléphone avant le tag `1.4.0`.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
-  les CSV), cycles Jumeaux et Graphies (`jumeaux_candidats.py`,
-  `graphies_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.
+  les CSV), cycles Jumeaux, Graphies et Aide au choix (`jumeaux_candidats.py`,
+  `graphies_candidats.py`, `choix_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.
 
 ## Commandes
 
@@ -124,7 +127,8 @@ Package `pipeline/prenoms_pipeline/` : `sources.py` (URL, sha256, dates
 épinglés par millésime), `load.py` (Parquet niveaux FRANCE/DEP, T35 champ
 FM), `indice.py`, `hashing.py` (crc32, seaux), `normalise.py`,
 `departements.py` (101 noms), `graphies.py` (clés K2/K3, libellés,
-fusion des familles, `docs/GRAPHIES.md`), `jumeaux.py` (voisins « même courbe » et
+noms par sexe, fusion des familles, `docs/GRAPHIES.md`), `choix.py` (catalogue
+de la vue Idées, `docs/CHOIX.md`), `jumeaux.py` (voisins « même courbe » et
 « même rythme », toutes paires numpy, `docs/JUMEAUX.md` §5), `build.py` (une
 fonction pure par famille de fichiers, écriture département par
 département), `check.py` (budgets SPEC §2), `cli.py`. Python 3.12 via uv,
@@ -132,15 +136,15 @@ numpy, pandas 3, pyarrow 25.
 
 Site `site/src/` : `lib/data/` (`millesime.ts` constantes du millésime,
 `types.ts`, `index.ts` chargement avec cache, `meta.svelte.ts`) ; fonctions
-pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces,jumeaux,departements,graphies}.ts` ;
+pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces,jumeaux,departements,graphies,idees}.ts` ;
 `lib/navigation.ts` (garde `browser` : `url.searchParams` est interdit au
 prerender) ; `lib/memoire.svelte.ts` (derniers paramètres de chaque vue,
 `sessionStorage`, lus par les onglets) ; `lib/components/` (`Courbes`, `Legende`, `Phrase`, `InfoBulle`,
 `PanneauGraphies`, `ChampPrenom`, `Segment`, `SelecteurZone`, `SelecteurAnnee`, `Selecteurs`,
-`EnTetePopularite`, `PanneauGlobal`, `GrapheVoisins`, `ListeVoisins`,
+`EnTetePopularite`, `PanneauGlobal`, `GrapheVoisins`, `ListeVoisins`, `MiniCourbe`,
 `Onglets` (barre en ligne sur grand écran, bouton de menu sur téléphone),
 `Bandeau`) ; `lib/jumeaux.ts` (sexe dominant, voisins à dessiner) ;
-`routes/` (`/`, `/top`, `/tendances`, `/global`, `/similaires`, `/methode`,
+`routes/` (`/`, `/top`, `/tendances`, `/global`, `/similaires`, `/idees`, `/methode`,
 toutes prérendues, état dans l'URL). Svelte 5 runes partout, D3 déclaratif (pas de `d3-selection`).
 
 ## Décisions figées (détail et justifications dans docs/PLAN.md §3)

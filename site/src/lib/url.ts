@@ -3,6 +3,15 @@
 
 import { ANNEE_MAX, ANNEE_MIN } from './data/millesime';
 import type { Sexe, Zone } from './data/types';
+import {
+  DECENNIES,
+  TRANCHES,
+  TRANCHES_DEFAUT,
+  type Criteres,
+  type Longueur,
+  type Profil,
+  type Tendance
+} from './idees';
 
 export const MAX_PRENOMS = 8;
 export type Mesure = 'popularite' | 'naissances';
@@ -18,7 +27,8 @@ const PARAMS_PAR_VUE: Record<string, readonly string[]> = {
   '/top': ['s', 'd', 'n'],
   '/tendances': ['s', 'd', 'n'],
   '/global': ['d'],
-  '/similaires': ['s'] // vue nationale : elle ne porte pas `d`, donc ne l'efface jamais
+  '/similaires': ['s'], // vue nationale : elle ne porte pas `d`, donc ne l'efface jamais
+  '/idees': ['s'] // nationale aussi
 };
 
 /**
@@ -257,6 +267,69 @@ export function ecrireJumeaux(e: EtatJumeaux): URLSearchParams {
   poser(params, 'p', e.prenom === null ? null : prenomVersUrl(e.prenom));
   poser(params, 's', e.sexe);
   return params;
+}
+
+// --- vue Idées (`/idees`, cycle Aide au choix) : prénoms aimés et filtres, France entière
+
+export interface EtatIdees extends Criteres {
+  /** Prénoms aimés, tels que choisis (graphies K2), 8 au plus. */
+  prenoms: string[];
+  sexe: Sexe | null;
+}
+
+/** Lettres de `v` qui sont dans `permis`, sans doublon, dans l'ordre de `permis`. */
+function lireCodes<T extends string>(v: string | null, permis: readonly T[]): T[] {
+  return v ? permis.filter((c) => v.includes(c)) : [];
+}
+
+function lireTexte(v: string | null): string {
+  return (v ?? '').trim().slice(0, 12);
+}
+
+const CODES_TRANCHES = TRANCHES.map((t) => t.code);
+
+export function lireIdees(sp: URLSearchParams): EtatIdees {
+  const f = sp.get('f');
+  const tranches = f === null ? TRANCHES_DEFAUT : lireCodes(f, CODES_TRANCHES).join('');
+  return {
+    prenoms: lirePrenoms(sp.get('p')),
+    sexe: lireSexe(sp.get('s')),
+    tranches: tranches || TRANCHES_DEFAUT,
+    tendances: lireCodes<Tendance>(sp.get('t'), ['h', 's', 'b']),
+    profils: lireCodes<Profil>(sp.get('q'), ['i', 'r', 'n']),
+    eviter: (sp.get('ev') ?? '')
+      .split(',')
+      .map(Number)
+      .filter((d) => DECENNIES.includes(d)),
+    debut: lireTexte(sp.get('deb')),
+    fin: lireTexte(sp.get('fin')),
+    longueurs: lireCodes<Longueur>(sp.get('l'), ['c', 'm', 'l']),
+    dpt: lireDpt(sp.get('dep'))
+  };
+}
+
+export function ecrireIdees(e: EtatIdees): URLSearchParams {
+  const params = new URLSearchParams();
+  poser(params, 'p', ecrirePrenoms(e.prenoms));
+  poser(params, 's', e.sexe);
+  if (e.tranches !== TRANCHES_DEFAUT) poser(params, 'f', e.tranches);
+  poser(params, 't', e.tendances.join(''));
+  poser(params, 'q', e.profils.join(''));
+  poser(params, 'ev', [...e.eviter].sort().join(','));
+  poser(params, 'deb', e.debut.trim());
+  poser(params, 'fin', e.fin.trim());
+  poser(params, 'l', e.longueurs.join(''));
+  poser(params, 'dep', e.dpt);
+  return params;
+}
+
+/**
+ * Lien vers la vue Idées « comme ce prénom » (depuis Similaires) : les filtres mémorisés de la vue
+ * (`souvenir`), le sexe donné, et ce seul prénom aimé.
+ */
+export function lienIdees(prenom: string, sexe: Sexe, souvenir?: URLSearchParams | null): string {
+  const etat = lireIdees(souvenir ?? new URLSearchParams());
+  return avecParams('/idees', ecrireIdees({ ...etat, prenoms: [prenom], sexe }));
 }
 
 /**

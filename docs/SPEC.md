@@ -53,15 +53,16 @@ position par effectif décroissant puis meilleur rang Insee des graphies.
 | `series/dpt/{dpt}/{seau}.json` | même forme ; `seau` = crc32(prenom) mod 32, `00`…`1f` ; Mayotte a ses 126 cases, `null` avant 2012 | 3 232 | 30 ko | 40 ko |
 | `jumeaux/nat/{seau}.json` | `{prenom: {sexe: {"courbe": [prenom × 10], "rythme": [prenom × 10]}}}` ; même `seau` que `series/nat` ; voisins du même sexe, noms seuls dans l'ordre, définitions dans `docs/JUMEAUX.md` §1 et §4. **Ajouté au cycle Jumeaux (06/09/2026)** ; calculé sur les familles K2 depuis le cycle Graphies | 256 | 16 ko | 25 ko |
 | `graphies/nat/{seau}.json` | `{libellé K3: {sexe: {"serie": [[valeur, rang, indice] \| null] × 126, "graphies": [[prénom, [valeur \| null] × 126], …]}}}` ; familles K3 (même prononciation : h, y → i, lettres doublées, ph → f, c dur → k, au → o, e final muet ; `docs/GRAPHIES.md` §6) d'au moins deux prénoms K2, France entière ; `seau` = crc32(libellé) mod 256 ; `serie` avec rang et popularité calculés sur les familles K3 ; `graphies` = effectif de chaque membre du même sexe, par cumul décroissant. **Ajouté au cycle Graphies (30/11/2026)** | 256 | 14 ko | 35 ko |
-| `graphies/annees/{annee}.json` | `{sexe: [[libellé K3, valeur, rang, indice(, nb), …], …]}` trié par `rang` : le fichier `annees/nat` des **familles K3**, France entière, mêmes années et même plancher (valeur ≥ 20). Une ligne = une famille K3 (singletons compris), `valeur` = somme des effectifs de ses familles K2 (libellé de `graphies/nat`), `rang` = position par effectif décroissant puis meilleur rang Insee de ses membres (règle de la fusion K2 : rang calculé, pas celui de l'Insee), `indice` = `valeur × N_K3 / T` (F2, mêmes valeurs que `graphies/nat` et `global/nat.json` · `graphies_regroupees`, calculé sur les effectifs). 5ᵉ élément `nb`, seulement si la famille réunit au moins deux orthographes chez ce sexe : leur nombre, toutes années confondues (celui du panneau « Les orthographes de… »). **Ajouté au cycle Graphies (30/11/2026, top et tendances regroupés)** | 126 | 26 ko | 35 ko |
+| `graphies/annees/{annee}.json` | `{sexe: [[nom, valeur, rang, indice(, nb), …], …]}` trié par `rang` : le fichier `annees/nat` des **familles K3**, France entière, mêmes années et même plancher (valeur ≥ 20). Une ligne = une famille K3 (singletons compris), nommée **pour ce sexe** depuis le cycle Aide au choix (graphie la plus donnée depuis 2012 chez ce sexe : GABRIELLE et non GABRIEL chez les filles, JEAN et non JEANNE chez les garçons ; la clé K3 se retrouve par l'index), `valeur` = somme des effectifs de ses familles K2 (libellé de `graphies/nat`), `rang` = position par effectif décroissant puis meilleur rang Insee de ses membres (règle de la fusion K2 : rang calculé, pas celui de l'Insee), `indice` = `valeur × N_K3 / T` (F2, mêmes valeurs que `graphies/nat` et `global/nat.json` · `graphies_regroupees`, calculé sur les effectifs). 5ᵉ élément `nb`, seulement si la famille réunit au moins deux orthographes chez ce sexe : leur nombre, toutes années confondues (celui du panneau « Les orthographes de… »). **Ajouté au cycle Graphies (30/11/2026, top et tendances regroupés)** | 126 | 26 ko | 35 ko |
 | `annees/nat/{annee}.json` | `{sexe: [[prenom, valeur, rang, indice(, nb)], …]}` trié par `rang`, **prénoms d'effectif ≥ 20 seulement** (plancher de début des tendances ; les tops ≤ 200 et les tendances n'y perdent rien) ; `nb` (v1.3.1) = nombre d'orthographes de la famille K3 du prénom chez ce sexe, s'il y en a au moins deux (bouton « N orthographes » de Top et Tendances) | 126 | 30 ko | 35 ko |
 | `annees/dpt/{dpt}/{annee}.json` | même forme, **tous les prénoms** du département (14 ko max, et un top 100 dans un petit département a besoin des effectifs 5) ; Mayotte : 2012-2025 seulement | 12 614 | 14 ko | 20 ko |
 | `index/{lettre}.json` | `[[prenom, cumul garçons, cumul filles(, libellé K3)], …]` (4ᵉ élément si le prénom appartient à une famille de `graphies/nat`) trié par cumul total décroissant ; `lettre` = première lettre du prénom normalisé (`a`…`z`, sinon `_`) ; construit depuis le fichier national, **pas** depuis la liste Insee (135 k couples sans série) | ≤ 27 | 26 ko | 35 ko |
 | `global/nat.json` | `{"1": [[annee, T, N], …], "2": […], "etat_civil": {"1": [[annee, naissances], …], "2": […]}, "graphies_regroupees": {"1": [[annee, T, N_K3, H], …], "2": […]}}` (T35, 1901-2024 ; `N` compte les familles K2, `N_K3` les familles K3 ; `H` = naissances données sous une autre orthographe que la plus donnée de leur famille K3 l'année même, soit T − Σ des dominantes, cycle Graphies « Vue globale », 30/11/2026 : 5,4 ko gz avec `H`, budget inchangé) | 1 | 5 ko | 8 ko |
 | `global/dpt/{dpt}.json` | `{"1": [[annee, T, N], …], "2": […]}` | 101 | 2 ko | 5 ko |
+| `choix/{sexe}.json` | `{"debut": 1901, "pas": 5, "lignes": [[clé K3, naissances 2025, tendance, profils, décennies, dpt, nb, [W × 25](, nom)], …]}` : catalogue de la vue Idées, familles K3 France entière présentes en 2025 ou d'au moins 20 naissances une année (4 823 garçons, 5 223 filles), triées par naissances 2025 ; définitions et format dans `docs/CHOIX.md` §2 et §4. **Ajouté au cycle Aide au choix (30/11/2026)** | 2 | 85 ko | 100 ko |
 
-Total : **16 995 fichiers** (16 357 à la v1, plus 256 au cycle Jumeaux,
-plus 256 + 126 au cycle Graphies ; limite Cloudflare Pages : 20 000, marge 3 100 ; le site lui-même en ajoute
+Total : **16 997 fichiers** (16 357 à la v1, plus 256 au cycle Jumeaux,
+plus 256 + 126 au cycle Graphies, plus 2 au cycle Aide au choix ; limite Cloudflare Pages : 20 000, marge 3 000 ; le site lui-même en ajoute
 quelques dizaines), ≈ 60 Mo gz. Le
 hachage est le `crc32` de zlib sur le prénom encodé en UTF-8 ; vecteurs de
 test partagés pipeline / site : `LOUISE` → 121853563 (seau nat `7b`, dpt
@@ -137,6 +138,7 @@ Police **Bricolage Grotesque** (OFL) **auto-hébergée** dans
 | `/top` | Top d'une année | `a` année (défaut : dernière du millésime), `s`, `d`, `n`, `g` `1` = orthographes regroupées (sans effet en département) |
 | `/tendances` | Tendances | `a1` (défaut 2015), `a2` (défaut 2025), `s`, `d`, `n`, `sens` `hausses` (défaut) / `baisses`, `g` `1` = orthographes regroupées (sans effet en département) |
 | `/global` | Vue globale | `d`, `g` (`g=1` : orthographes regroupées, France entière seulement, comme dans Courbes) |
+| `/idees` | Idées (cycle Aide au choix, 30/11/2026, `docs/CHOIX.md` §3) | `s`, `p` prénoms aimés (8 au plus), `f` tranches de naissances (défaut `12345`), `t` tendances, `q` profils, `ev` décennies évitées, `deb`, `fin`, `l` longueur, `dep` département typique ; **jamais `d`** : vue nationale |
 | `/similaires` | Similaires (cycle Jumeaux, 06/09/2026 ; route et mot d'écran « Similaires » depuis le 07/09/2026, « jumeaux » reste le nom de code et le nom de la famille de fichiers) | `p` un seul prénom, `s` ; **jamais `d`** : vue nationale |
 | `/methode` | Méthode et limites | — |
 
@@ -162,18 +164,19 @@ série dans la zone) n'est pas une erreur : la série est « absente » partout.
 
 `Onglets` (barre en ligne dans l'en-tête au-delà de 760 px ; sur téléphone,
 depuis le cycle Jumeaux, un **bouton de menu** dans l'en-tête portant le nom
-de la vue courante, qui ouvre la liste des cinq vues et de la page méthode ;
+de la vue courante, qui ouvre la liste des six vues (Idées depuis le cycle Aide au choix) et de la page méthode ;
 plus de barre fixe en bas) ·
 `Bandeau` (source, millésime, arrondi, seuil, sur chaque vue) ·
 `Courbes` (SVG, échelles D3) · `Legende` (puces cliquables : masquer,
 retirer) · `Phrase` (la mesure en une phrase, §5.3) · `ChampPrenom`
 (autocomplétion) · `Selecteurs` (sexe, zone, mesure, échelle, année, taille
 de liste, sens) · `Tableau` (top, tendances) · `InfoBulle` ·
-`PanneauGlobal` · `ListeVoisins` et `GrapheVoisins` (vue Jumeaux).
+`PanneauGlobal` · `ListeVoisins` et `GrapheVoisins` (vue Jumeaux) ·
+`MiniCourbe` (vue Idées).
 
 Fonctions pures testées (`lib/`) : `casse.ts`, `normalise.ts`, `hash.ts`
 (crc32), `url.ts` (lecture/écriture des paramètres), `tendances.ts`
-(jointure, planchers, tri).
+(jointure, planchers, tri), `idees.ts` (filtres et ressemblance de la vue Idées).
 
 ### 4.5 Les cinq vues
 
@@ -279,6 +282,15 @@ Même rythme » (état local, hors URL) ; côte à côte au-delà de 760 px. Vue
 vide : puces des prénoms des courbes en cours, sinon les exemples de la vue
 Courbes. Une ligne de lecture par bloc et le lien « Comment sont-ils
 choisis ? » vers `/methode#similaires`.
+
+**Idées** (cycle Aide au choix, `docs/CHOIX.md` §3). Un sexe, des prénoms
+aimés et des filtres ; le navigateur filtre le catalogue `choix/{sexe}.json`
+et, s'il y a des prénoms aimés, classe par ressemblance « même histoire »
+(seul calcul de la vue, ≈ 5 000 distances sur 25 nombres). Une ligne par
+famille : mini-courbe (forme 1901-2025, échelle propre à la ligne), nom pour
+le sexe (ouvre les courbes regroupées), naissances 2025, tendance, « comme
+X », orthographes, profils, département typique, bouton « + ». 30 lignes,
+« 30 de plus ». Liens entrants : « D'autres idées comme… » de Similaires.
 
 **Méthode.** Page statique : source, millésime, arrondi, seuil, définition
 de la popularité et ses limites, couverture avant 1946, géographie,

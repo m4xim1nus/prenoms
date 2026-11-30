@@ -45,7 +45,7 @@ combien d'enfants s'appellent [ma'teo], pas combien l'écrivent avec deux t.
 | 3 | **Naissances 2025** | six tranches : absent, 5-19 *très rare*, 20-49 *rare*, 50-199 *peu courant*, 200-999 *courant*, 1 000 et plus *très courant* | « rare mais pas trop » = rare + peu courant | Garçons : 653 / 2 755 / 662 / 473 / 210 / 70 familles ; les 70 « très courants » font 43 % des naissances (section C). Par défaut toutes sauf « absent » |
 | 4 | **Tendance** | `t = moyenne(M[2023-2025]) − moyenne(M[2018-2020])`, en hausse si `10^t ≥ 1,5`, en baisse si `≤ 1/1,5`, au moins 20 naissances en 2025 | « donné une fois et demie plus (moins) souvent qu'il y a cinq ans, natalité mise à part » | Garçons : 394 en hausse (ELIO × 2,6, ISAAC × 1,7, MARCEAU), 817 stables (GABRIEL, RAPHAËL, LOUIS), 204 en baisse (LUCAS × 0,6, HUGO, ETHAN). En popularité, pas en effectifs : la natalité baisse pour tous (section D) |
 | 5 | **Intemporel** | `min(D) ≥ −0,5` et `max(D) − min(D) ≤ 1,3`, au moins 20 naissances en 2025 | « donné à toutes les époques : jamais moins d'un tiers du prénom moyen d'une décennie, jamais plus de 20 fois d'écart entre deux décennies » | 17 garçons (PAUL, CHARLES, ANTOINE, JOSEPH, JEAN, FÉLIX, HENRI, PIERRE, ETIENNE…), 16 filles (MARIA, GABRIELLE, VIOLETTE, ELISABETH, HÉLÈNE, CLAIRE, IRÈNE, AGNÈS…) ; la version stricte (`min ≥ 0`, `écart ≤ 1`) n'en garde que 2 et 3 (section E) |
-| 6 | **Revenu** | au-dessus du prénom moyen dans une décennie d'avant 1950 et en 2021-2025, et au moins 10 fois moins donné au creux de 1960-1999 | « un prénom d'arrière-grand-parent revenu » | 23 garçons (LOUIS, JULES, LÉON, ARTHUR, MARCEAU, MARIUS, EMILE, AUGUSTE…), 31 filles (LOUISE, EMMA, ROSE, ADÈLE, ALICE, JEANNE, LÉONIE, JULIETTE…) ; un facteur 4 ajouterait GABRIEL, PAUL, VICTOR, JOSEPH (34 et 43) |
+| 6 | **De retour** (code `r`) | au-dessus du prénom moyen dans une décennie d'avant 1950 et en 2021-2025, et au moins 10 fois moins donné au creux de 1960-1999 | « un prénom d'arrière-grand-parent revenu » | 23 garçons (LOUIS, JULES, LÉON, ARTHUR, MARCEAU, MARIUS, EMILE, AUGUSTE…), 31 filles (LOUISE, EMMA, ROSE, ADÈLE, ALICE, JEANNE, LÉONIE, JULIETTE…) ; un facteur 4 ajouterait GABRIEL, PAUL, VICTOR, JOSEPH (34 et 43) |
 | 7 | **Nouveau** | jamais 20 naissances une année avant 1990, au moins 20 en 2025 | « apparu depuis une génération » | 791 garçons (NOAH, LIAM, EDEN, AYDEN…), 801 filles (MIA, INAYA, LYANA, ESMÉE…) |
 | 8 | **Pas de ma génération** | écarter les familles du top 100 (naissances cumulées) d'une ou plusieurs décennies choisies, 1950 à 2010 | « pas un prénom de ma classe » | Années 1990 : écarte 23 des 100 premiers garçons de 2025 (GABRIEL, RAPHAËL, LÉO, LOUIS, ARTHUR…) et 21 filles (ANNA, LOUISE, EMMA, ALICE…) ; années 1980 : 8 et 6 (section F) |
 | 9 | **« J'aime… »** | **B', même histoire** : `d_a = rms(Wc − Wc_a)`, `Wc = W − moyenne(W)` ; plusieurs prénoms aimés : **noyau** `score = Σ_a exp(−(d_a / 0,25)²)` ; classement par score décroissant | « les prénoms dont l'histoire a la même forme que celle de vos prénoms, à un facteur près ; un prénom proche de plusieurs des vôtres passe devant » | Voir le tableau ci-dessous et la section G |
@@ -92,7 +92,8 @@ méthode.
 - **Réglages** : sexe (obligatoire), « Vos prénoms » (champ d'ajout, 8 au
   plus, les puces se retirent), **Filtres** : naissances en 2025 (six
   puces, plusieurs à la fois), tendance (en hausse, stable, en baisse),
-  profil (intemporel, revenu, nouveau ; « ou » entre eux), « pas à la mode
+  profil (intemporel, de retour, nouveau ; « ou » entre eux ; « revenu »
+  se lisait « argent »), « pas à la mode
   dans les années » (1950 à 2010, plusieurs à la fois), commence par,
   finit par, longueur, typique d'un département (liste des départements
   qui ont au moins un prénom typique).
@@ -100,11 +101,14 @@ méthode.
   2025, classés par ressemblance avec Louise et Alice » ; sans prénom aimé,
   classés par naissances 2025.
 - **Liste** : 30 lignes, « 30 de plus ». Chaque ligne : petite courbe de la
-  popularité 1901-2025 (même échelle pour toutes les lignes, log), le nom
+  popularité 1901-2025 (log, échelle propre à la ligne et d'au moins un
+  facteur 10 : elle montre la forme, celle que compare la ressemblance ;
+  une échelle commune aplatissait tout à la recette), le nom
   (ouvre ses courbes, orthographes regroupées), le nombre d'orthographes
   réunies, les naissances 2025 (« absent » sinon), la tendance (« ↗ × 2,6 »)
   si au moins 20 naissances, les profils, le département typique
-  (« Finistère × 7 ») ; bouton « + » qui l'ajoute à vos prénoms.
+  (« typique : Finistère »), et, avec plusieurs prénoms aimés, le plus proche
+  (« comme Louise ») ; bouton « + » qui l'ajoute à vos prénoms.
 - **Sous la liste** : « Voir vos prénoms en courbes › » (vue Courbes,
   orthographes regroupées).
 - **Liens entrants** : la vue Similaires propose « D'autres idées comme
@@ -117,7 +121,7 @@ méthode.
 ## 4. Le fichier `choix/{sexe}.json`
 
 ```
-{"debut": 1901, "pas": 5, "lignes": [[clé, naissances 2025, tendance, profils, décennies, dpt, [W × 25](, nom)], …]}
+{"debut": 1901, "pas": 5, "lignes": [[clé, naissances 2025, tendance, profils, décennies, dpt, nb, [W × 25](, nom)], …]}
 ```
 
 - `clé` : libellé K3 de la famille (clé de `graphies/nat`, ou le prénom K2
@@ -129,13 +133,14 @@ méthode.
 - `décennies` : masque de bits, bit `k` = top 100 de la décennie
   `1900 + 10k` ;
 - `dpt` : code du département typique, `""` sinon ;
+- `nb` : nombre d'orthographes de la famille chez ce sexe (1 si seule) ;
 - `W` : `round(10 × W)` (pas de 0,1 en log10) ;
 - `nom` : graphie affichée pour ce sexe, seulement si elle diffère de la
   clé (JEAN pour la clé JEANNE chez les garçons) ;
 - lignes triées par naissances 2025 décroissantes, puis clé.
 
-Poids mesuré (section I) : 73 ko gz (garçons), 80 ko gz (filles) ; budget
-**100 ko gz**. Deux fichiers de plus (16 997 au total).
+Poids mesuré (section I, puis `make check` avec `nb`) : 81 ko et 85 ko gz ;
+budget **100 ko gz**. Deux fichiers de plus (16 997 au total).
 
 ## 5. Hors cycle
 
