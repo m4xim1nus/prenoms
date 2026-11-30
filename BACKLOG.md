@@ -41,6 +41,19 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 - [→Graphies] Banc d'essai chiffré des clés de regroupement avant tout
   code (`docs/GRAPHIES.md`, `pipeline/explo/graphies_candidats.py`)
   (claude, 2026-11-30)
+- [→Graphies] Top et tendances par famille d'orthographes (K3) : +126
+  fichiers « année » en national (les fichiers actuels perdent jusqu'à
+  17 % d'une famille sous le plancher de 20), rang calculé ; renvoyé du
+  cycle Graphies (claude, 2026-11-30) ; redemandé : l'interrupteur
+  « Orthographes » aussi dans Top et Tendances (user:moi, 2026-11-30)
+- [→Graphies] Vue globale, orthographes : interrupteur « regroupées » pour le
+  nombre de prénoms et les naissances par prénom (`graphies_regroupees`
+  déjà dans `global/nat.json`), et part des naissances hors orthographe
+  dominante de leur famille K3 (garçons 0,4 % en 1950, 5,8 % en 2000,
+  10,3 % en 2025 ; filles 3,7 %, 5,0 %, 13,4 %) (user:moi, 2026-11-30)
+- [→Graphies] Règles K3 affinées : « se prononce pareil » (EDDY/HÉDI,
+  ANNA/HANNA, AURÈLE/AUREL/OREL sont un même prénom) ; h initial, ph, c
+  dur, au, e final muet (`docs/GRAPHIES.md` §6) (user:moi, 2026-11-30)
 
 ## À trier
 
@@ -63,10 +76,6 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 ## À creuser
 
-- [creuser] Top et tendances par famille d'orthographes (K3) : +126
-  fichiers « année » en national (les fichiers actuels perdent jusqu'à
-  17 % d'une famille sous le plancher de 20), rang calculé ; renvoyé du
-  cycle Graphies (claude, 2026-11-30)
 - [creuser] Orthographes regroupées (K3) en département : séries de
   familles par département hors limite Cloudflare (+3 232 fichiers), à
   calculer dans le navigateur (≤ 32 seaux) ; national seul au cycle

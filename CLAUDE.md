@@ -170,8 +170,9 @@ toutes prérendues, état dans l'URL). Svelte 5 runes partout, D3 déclaratif (p
   fusionnées partout dès la lecture (artefact de la source en 2010-2012) ;
   un « prénom » des JSON est une famille K2, nommée par sa graphie la plus
   donnée depuis 2012 ; la popularité se calcule sur les familles (`N`
-  compté en familles, « F2 partout »). Regroupement plus large K3 (h muet,
-  y → i, lettres doublées) au choix, national seulement
+  compté en familles, « F2 partout »). Regroupement plus large K3 (« se
+  prononce pareil » : h, y → i, lettres doublées, ph → f, c dur → k, au →
+  o, e final muet ; règles affinées par Max, `docs/GRAPHIES.md` §6) au choix, national seulement
   (`graphies/nat/{seau}.json`).
 - **Série de l'état civil (Insee T35)** : information de couverture
   seulement, jamais en dénominateur (le fichier couvre 49 % des naissances de

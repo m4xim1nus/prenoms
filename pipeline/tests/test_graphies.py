@@ -13,17 +13,37 @@ ZONE = ["sexe", "annee"]
 
 
 @pytest.mark.parametrize("prenom, k2, k3", [
-    ("JÉRÔME", "jerome", "jerome"),
-    ("JEROME", "jerome", "jerome"),
-    ("LÉO-PAUL", "leopaul", "leopaul"),
-    ("ROSE LINE", "roseline", "roseline"),
+    ("JÉRÔME", "jerome", "jerom"),
+    ("JEROME", "jerome", "jerom"),
+    ("LÉO-PAUL", "leopaul", "leopol"),
+    ("ROSE LINE", "roseline", "roselin"),
     ("N'DEYE", "ndeye", "ndeie"),
     ("LÆTITIA", "lætitia", "lætitia"),        # æ gardé : la clé ne retire que tiret, espace, apostrophe
     ("MATTHÉO", "mattheo", "mateo"),
     ("MATHÉO", "matheo", "mateo"),
     ("KYLLIAN", "kyllian", "kilian"),
-    ("CHLOÉ", "chloe", "cloe"),
-    ("HUGO", "hugo", "hugo"),                  # h initial gardé
+    ("CHLOÉ", "chloe", "kloe"),
+    ("HUGO", "hugo", "ugo"),                   # h initial supprimé aussi (Max, 30/11/2026)
+    ("HANNAH", "hannah", "ana"),
+    ("ANNA", "anna", "ana"),
+    ("AURÈLE", "aurele", "orel"),
+    ("AUREL", "aurel", "orel"),
+    ("OREL", "orel", "orel"),
+    ("MICHAEL", "michael", "mikael"),
+    ("MICKAËL", "mickael", "mikael"),
+    ("RAPHAËL", "raphael", "rafael"),
+    ("SASHA", "sasha", "sacha"),
+    ("SACHA", "sacha", "sacha"),
+    ("CHANEL", "chanel", "chanel"),           # « ch » chuintant gardé : ≠ CANNELLE (kanel)
+    ("CANNELLE", "cannelle", "kanel"),
+    ("ERICH", "erich", "erik"),
+    ("MARCEAU", "marceau", "marceau"),          # « eau » ≠ « au » : ≠ MARCO (marko)
+    ("MARCO", "marco", "marko"),
+    ("AMÉDÉE", "amedee", "amede"),             # e final après d gardé : ≠ AHMED (amed)
+    ("AHMED", "ahmed", "amed"),
+    ("JOSÉ", "jose", "jose"),                  # ≠ JOSS
+    ("TIMOTHÉE", "timothee", "timote"),
+    ("TIMOTHÉ", "timothe", "timote"),
 ])
 def test_cles(prenom, k2, k3):
     assert cle_k2(prenom) == k2 and cle_k3(prenom) == k3

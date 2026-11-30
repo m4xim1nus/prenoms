@@ -100,16 +100,18 @@
     <p>
       Sur les courbes, en France entière, le réglage <b>Orthographes : regroupées</b> va plus loin :
       il réunit aussi les orthographes qui ne diffèrent que par
-      <b>un h muet, un y à la place d’un i ou une lettre doublée</b> (Mathéo, Mattéo, Matéo ; Kylian,
-      Killian, Kyllian ; Alya, Aliya, Aaliyah). La règle est mécanique : elle réunit aussi des prénoms
-      que l’usage distingue (Michèle et Michelle, Jean et Jehan), c’est pourquoi elle reste un choix et
-      non le défaut. Le bouton « 5 orthographes » de la légende montre la part de chacune dans le temps.
+      <b>leur orthographe et se prononcent pareil</b> : un h muet (Anna, Hanna), un y pour un i (Kylian,
+      Kilian), une lettre doublée (Mattéo, Matéo), ph pour f (Raphaël, Rafael), c, ck ou qu pour k (Karine,
+      Carine ; Mickaël, Michael), au pour o (Laura, Lora), un e final muet (Aurèle, Aurel, Orel). La règle
+      est mécanique : elle peut réunir deux prénoms qu’une famille tient pour différents, ou en laisser
+      deux séparés (Céline, Séline), c’est pourquoi elle reste un choix et non le défaut. Le bouton «
+      5 orthographes » de la légende montre la part de chacune dans le temps.
     </p>
     <ul>
       <li>
         Regrouper change le prénom moyen : il y a moins de prénoms diffusés, donc la popularité de
         <b>tous</b> les prénoms baisse, même sans autre orthographe (Louise en {MILLESIME} : 71 avec les
-        orthographes séparées, 49 regroupées).
+        orthographes séparées, 46 regroupées).
       </li>
       <li>
         Les effectifs d’une famille additionnent des effectifs arrondis au multiple de 5, et une

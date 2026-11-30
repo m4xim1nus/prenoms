@@ -165,7 +165,7 @@ K4 ajoute peu (60 familles) pour des erreurs plus visibles.
 
 | # | Question | Ce que disent les chiffres | Décision |
 |---|---|---|---|
-| 1 | Quelle clé pour « même prénom » ? | K1/K2 : artefact seul, 1,6 % des naissances. K3 : variantes, 5,4 %, mais MICHÈLE/MICHELLE, RÉMI/RÉMY, JEAN/JEHAN. K4 : +RAPHAËL/RAFAEL, ISAAC/ISHAK, KARINE/CARINE | **K2 + K3** (Max, 30/11/2026, lecture de Claude acceptée) |
+| 1 | Quelle clé pour « même prénom » ? | K1/K2 : artefact seul, 1,6 % des naissances. K3 : variantes, 5,4 %, mais MICHÈLE/MICHELLE, RÉMI/RÉMY, JEAN/JEHAN. K4 : +RAPHAËL/RAFAEL, ISAAC/ISHAK, KARINE/CARINE | **K2 + K3** (Max, 30/11/2026, lecture de Claude acceptée) ; règles K3 affinées le même jour, §6 |
 | 2 | Deux niveaux ? | Un regroupement **toujours actif** contre l'artefact (K1 ou K2), et un regroupement **au choix** (K3 ou K4) derrière un interrupteur « regrouper les graphies » ; ou un seul niveau | **Deux niveaux** : K2 toujours actif, K3 derrière l'interrupteur « regrouper les graphies » |
 | 3 | Que montre l'écran par défaut ? | Graphies séparées (état actuel, fidèle au fichier) ; ou K1 fusionné partout (JEROME disparaît comme prénom à part, un top fusionné n'a plus le rang Insee) | **K2 fusionné** partout ; la page méthode dit que le rang d'une famille est calculé |
 | 4 | Nom d'une famille | Graphie dominante sur le siècle (donne **JEROME** sans accent), dominante de l'année affichée (le nom change avec l'année), ou dominante depuis 2012, après l'artefact (JÉRÔME, CLÉMENT, MATHÉO) | **Dominante depuis 2012** |
@@ -184,6 +184,50 @@ Le Parquet vient de `make download` (sha256 vérifié, `docs/SOURCES.md`) ;
 réels des seaux. ≈ 4 min. Le script n'écrit rien : il imprime le Markdown
 sur la sortie standard. Les prénoms tests sont dans la constante `TESTS` en
 tête de script, et les clés dans `CLES`.
+
+L'affinage du §6 se rejoue avec
+`uv run python explo/graphies_regles.py data/raw/prenoms-2025.parquet`
+(≈ 30 s), qui compare la clé K3 de la v1.2.0 à `cle_k3`.
+
+## 6. Affinage des règles K3 (Max, 30/11/2026, après la v1.2.0)
+
+Max, à la lecture des paires écartées : « EDDY/HÉDI, HARRY/ARI,
+AHMED/HAMED, ADRIEN/HADRIEN, ÉDWIGE/HEDWIGE […] ce sont vraiment des
+graphies du même prénom. Pareil, Aurèle/Orel/Aurel : même prénom. » Le
+critère de K3 devient donc **« se prononce pareil »**, sans égard pour
+l'étymologie. La lecture « l'usage les distingue » (§3, MICHÈLE/MICHELLE,
+JEAN/JEHAN) est abandonnée. Max a délégué le réglage fin des règles.
+
+Règles de `graphie()` (`pipeline/prenoms_pipeline/graphies.py`),
+appliquées dans l'ordre à la clé K2 :
+
+| # | Règle | Réunit | Garde-fou, mesuré |
+|---|---|---|---|
+| 1 | ph → f | RAPHAËL/RAFAEL, SOFIA/SOPHIA, PHILIPPE/FILIPE | — |
+| 2 | « ch » dur → k : devant « ae », en fin de mot, devant une consonne | MICHAEL/MICKAEL, ERIC/ERICH, CHLOÉ/KLOÉ, CHRISTEL/KRISTEL | — |
+| 3 | sch, sh → ch ; le « ch » restant (chuintant) est gardé | SACHA/SASHA, AICHA/AÏSHA, NATACHA/NATASHA | Sans cette règle, « sh » perd son h : SHANA/SANA, ALYSSA/ALISHA, ELISA/ELISHA, CHANEL/CANNELLE se mélangent |
+| 4 | tous les autres h tombent, **initial compris** | ANNA/HANNA, HUGO/UGO, ÉLOÏSE/HÉLOÏSE, EDDY/HÉDI | Avant : h initial gardé |
+| 5 | qu, ck, c dur → k | KARINE/CARINE, FRANCK/FRANK, LUCAS/LUKAS, MARC/MARK | — |
+| 6 | y → i ; au → o, sauf dans « eau » | KYLIAN/KILIAN, LAURA/LORA, PAUL/POL, ORIANE/AURIANE | « eau » → o réunirait MARCEAU et MARCO |
+| 7 | lettres doublées réduites | MATTÉO/MATÉO | — |
+| 8 | e final muet après l, n, m, r | AURÈLE/AUREL/OREL, CYRIL/CYRILLE, RAYAN/RAYANE, MAXIME/MAXIM | Après n'importe quelle consonne, la règle réunit AHMED et AMÉDÉE (d), JOSÉ et JOSS (s) : la clé K2 a perdu l'accent |
+
+Effet, sortie de `pipeline/explo/graphies_regles.py` (fin du document) :
+32 448 familles K3 en v1.2.0, **29 317** désormais. 2 976 familles de la
+v1.2.0 sont réunies (1,15 M naissances dans la deuxième sous-famille).
+350 sont séparées (48 000 naissances), presque toutes des « sh » qui
+avaient perdu leur h. Les vraies pertes sont petites : NICOLAS/NICHOLAS
+(805 naissances), CHIARA/CIARA, ISHAK/ISAAK, JOSHUA/JOSUA.
+
+Ce qui change à l'écran, en « Regroupées » : ANNA (16 orthographes dont
+HANNA et HANNAH) passe 1ʳᵉ chez les filles en 2025. La popularité de
+Louise passe de 49 à 46, parce qu'il y a moins de familles, donc un
+prénom moyen plus gros. La clé K2 (toujours active) ne change pas.
+
+Limites connues : la règle reste mécanique. Le « c » doux n'est pas
+réuni au « s » (CÉLINE/SÉLINE), ni « z » à « s » (INÈS/INEZ). Un « ch »
+dur devant une voyelle reste chuintant (NICHOLAS, ZACHARY). Le e final
+après d, s ou t est gardé (MAUD/MAUDE séparés).
 
 ---
 
@@ -747,3 +791,108 @@ JÉRÔME 1974 en K0 ne compte que la graphie accentuée (1 500 naissances) ; en 
 | ALICE | 0.984 | 0.985 | 0.984 | 0.902 | 0.860 | 0.867 | 0.872 | 0.880 |
 | JADE | 0.984 | 0.985 | 0.984 | 0.902 | 0.860 | 0.867 | 0.872 | 0.880 |
 
+---
+
+# Sortie de explo/graphies_regles.py
+
+Familles K3 v1.2.0 : 32 448 ; K3 actuelle : 29 317
+
+### Réunies par la clé actuelle, séparées en v1.2.0 : 2976 familles, 1 153 040 naissances (2ᵉ sous-famille)
+
+| 2ᵉ sous-famille | sexe | familles réunies (cumul 1900-2025) |
+|---:|---|---|
+| 91 430 | garçons | MICKAEL 123 325 / MICHAEL 91 430 / MIKAEL 20 460 |
+| 47 355 | filles | KARINE 122 305 / CARINE 47 355 / KARIN 2 245 / CARIN 20 |
+| 38 960 | filles | MURIEL 70 855 / MURIELLE 38 960 |
+| 37 025 | garçons | CYRIL 88 990 / CYRILLE 37 025 |
+| 29 615 | filles | ELOISE 36 790 / HÉLOÏSE 29 615 |
+| 27 000 | garçons | RAPHAËL 170 335 / RAFAEL 27 000 / RAFFAELE 505 |
+| 26 380 | filles | CHRISTELLE 186 205 / CHRISTEL 26 380 / KRISTELL 3 605 / KRISTELLE 875 |
+| 23 615 | filles | ANNA 142 165 / HANNA 23 615 |
+| 21 100 | filles | ELENA 41 660 / HELENA 21 100 |
+| 17 905 | filles | SOFIA 34 970 / SOPHIA 17 905 |
+| 13 850 | garçons | STÉPHANE 308 920 / STEPHAN 13 850 / STEFAN 3 120 / STEFANE 170 |
+| 13 565 | garçons | RAYAN 48 490 / RAYANE 13 565 |
+| 12 095 | filles | CATHY 28 245 / KATY 12 095 |
+| 12 050 | garçons | SACHA 66 140 / SASHA 12 050 / SASCHA 410 |
+| 11 640 | garçons | LUCA 18 250 / LUKA 11 640 / LUCKA 420 |
+| 11 605 | garçons | FRANCK 177 730 / FRANK 11 605 / FRANC 1 570 |
+| 11 255 | garçons | HUGO 156 470 / UGO 11 255 |
+| 10 070 | filles | LOUANE 38 280 / LOU-ANN 10 070 |
+| 9 625 | garçons | LUCAS 188 035 / LUKAS 9 625 / LUCKAS 415 |
+| 9 240 | garçons | YASSINE 22 805 / YASSIN 9 240 |
+| 9 050 | filles | LAUREEN 9 295 / LAURENE 9 050 / LORENE 3 840 / LOREN 1 305 |
+| 8 625 | filles | ANAÉ 12 395 / HANAÉ 8 625 |
+| 7 530 | filles | SOLÈNE 38 040 / SOLENN 7 530 |
+| 7 145 | garçons | ADRIEN 139 540 / HADRIEN 7 145 |
+| 6 920 | garçons | ERIC 321 890 / ERICK 6 920 / ERIK 3 155 / HERIC 100 |
+| 6 760 | garçons | SOFIANE 25 065 / SOFIAN 6 760 / SOPHIAN 1 050 / SOPHIANE 950 |
+| 6 705 | filles | MARYLINE 50 025 / MARILYN 6 705 |
+| 6 565 | filles | ORIANE 13 360 / AURIANE 6 565 |
+| 6 385 | filles | RACHEL 51 460 / RACHELLE 6 385 / RASHEL 20 |
+| 6 280 | garçons | IMRAN 20 880 / IMRANE 6 280 / HIMRAN 10 |
+| 6 140 | garçons | CAMILLE 83 095 / KAMIL 6 140 / CAMIL 2 795 / KAMILLE 120 |
+| 5 750 | garçons | AYDEN 20 725 / HAYDEN 5 750 / AYDENE 20 |
+| 5 615 | garçons | KARL 10 675 / CARL 5 615 / CARLE 70 |
+| 5 530 | garçons | EDDY 25 540 / HEDI 5 530 |
+| 4 860 | filles | YAELLE 5 335 / YAEL 4 860 |
+| 4 855 | garçons | FRÉDÉRIC 328 070 / FREDERICK 4 855 / FREDERIK 1 185 |
+| 4 790 | filles | CASSANDRA 24 805 / KASSANDRA 4 790 |
+| 4 635 | garçons | MUSTAPHA 9 470 / MUSTAFA 4 635 |
+| 4 565 | garçons | SOULEYMANE 6 345 / SOULEYMAN 4 565 |
+| 4 445 | filles | CAMÉLIA 12 635 / KAMELIA 4 445 |
+| 4 255 | filles | HAWA 7 025 / AWA 4 255 |
+| 4 245 | filles | CHAIMA 11 575 / SHAIMA 4 245 / SCHAIMA 70 |
+| 4 230 | filles | ABIGAËLLE 6 515 / ABIGAEL 4 230 / HABIGAELLE 5 |
+| 4 170 | filles | CHANTAL 232 125 / CHANTALE 4 170 |
+| 4 150 | filles | LAURINE 29 850 / LORINE 4 150 / LAURYN 2 215 / LORIN 270 |
+| 4 120 | filles | MALLAURY 5 095 / MALLORY 4 120 |
+| 4 095 | filles | ISABELLE 378 440 / ISABEL 4 095 |
+| 4 025 | filles | IMENE 5 075 / IMEN 4 025 / HIMEN 30 / HIMENE 10 |
+| 3 960 | filles | SASHA 8 690 / SACHA 3 960 / SASCHA 135 |
+| 3 885 | garçons | HAKIM 10 285 / AKIM 3 885 / HAKIME 195 / AKIME 20 |
+| 3 880 | garçons | AMINE 26 365 / AMIN 3 880 / HAMINE 60 / HAMIN 25 |
+| 3 850 | filles | CAMILA 4 250 / KAMILA 3 850 |
+| 3 690 | filles | ERINE 4 610 / ERIN 3 690 / HERINE 60 |
+| 3 660 | filles | LAURIANE 19 335 / LORIANE 3 660 / LAURY-ANN 50 |
+| 3 620 | filles | MARYAM 24 190 / MARIAME 3 620 |
+| 3 615 | garçons | LOUKA 14 740 / LOUCA 3 615 / LOUCKA 280 |
+| 3 555 | filles | AYLINE 4 325 / AYLIN 3 555 / HAYLINE 45 |
+| 3 430 | garçons | MARWAN 8 260 / MARWANE 3 430 |
+| 3 325 | garçons | AYMAN 4 770 / AYMANE 3 325 |
+| 3 295 | garçons | MAXIME 224 690 / MAXIM 3 295 |
+
+### Réunies en v1.2.0, séparées par la clé actuelle : 350 familles, 48 320 naissances (2ᵉ sous-famille)
+
+| 2ᵉ sous-famille | sexe | familles réunies (cumul 1900-2025) |
+|---:|---|---|
+| 14 295 | filles | SHANA 14 780 / SANA 14 295 |
+| 1 700 | filles | SHERINE 4 120 / SERINE 1 700 |
+| 1 600 | filles | CHIARA 10 915 / CIARA 1 600 |
+| 1 440 | garçons | ISHAK 2 120 / ISAAK 1 440 / ISSHAK 160 |
+| 1 300 | filles | SHAINA 8 970 / SAÏNA 1 300 |
+| 1 295 | filles | CYRINE 1 530 / CHIRINE 1 295 |
+| 1 090 | garçons | JOSHUA 12 130 / JOSUA 1 090 |
+| 1 035 | filles | CANNELLE 2 065 / CHANELLE 1 035 |
+| 1 000 | garçons | SAYAN 1 820 / SHAYAN 1 000 |
+| 885 | filles | AÏSHA 3 065 / AÏSSA 885 |
+| 865 | filles | SIRINE 15 080 / SHIRINE 865 |
+| 805 | garçons | NICOLAS 406 315 / NICHOLAS 805 |
+| 795 | filles | CHARLINE 37 555 / CARLINE 795 |
+| 730 | filles | SANIA 1 720 / SHANIA 730 |
+| 650 | filles | ALYSSA 14 275 / ALISHA 650 |
+| 625 | filles | CHERINE 2 530 / CERINE 625 |
+| 625 | filles | SHEIMA 1 010 / SEYMA 625 |
+| 605 | filles | SAYANA 675 / SHAYANA 605 |
+| 540 | garçons | ISHAQ 3 075 / ISAAQ 540 / ISSHAQ 190 |
+| 520 | garçons | SADI 870 / SHADY 520 |
+| 490 | garçons | JOSH 605 / JOSS 490 |
+| 445 | filles | ELISA 62 995 / ELISHA 445 |
+| 375 | garçons | IHSAN 1 260 / ISHAN 375 |
+| 360 | garçons | SAID 13 175 / SHAHID 360 |
+| 310 | garçons | SHAHIN 1 210 / SAHIN 310 |
+| 300 | garçons | SASHA 12 050 / SASA 300 |
+| 280 | garçons | ISAAC 30 655 / ISHAC 280 / ISSHAC 20 |
+| 270 | garçons | ASTON 280 / ASHTON 270 |
+| 270 | filles | GHISLAINE 73 595 / GISHLAINE 270 |
+| 260 | filles | CHARLY 815 / CARLY 260 |

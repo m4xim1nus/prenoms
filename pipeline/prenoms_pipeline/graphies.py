@@ -9,9 +9,10 @@ l'écrit :
   Tout le site travaille sur ces familles : le « prénom » d'un fichier est le
   libellé de sa famille K2.
 - **K3, au choix** (`cle_k3`, interrupteur « regrouper les graphies ») : K2,
-  puis h non initial supprimé, y → i, lettres doublées réduites
-  (MATHÉO/MATTÉO/MATÉO, KYLIAN/KILLIAN). Familles précalculées en national
-  seulement (`graphies/nat/{seau}.json`).
+  puis règles de graphie (`graphie` : h, y → i, lettres doublées, ph → f,
+  c dur → k, au → o, e final muet ; affinées par Max le 30/11/2026)
+  (MATHÉO/MATTÉO/MATÉO, KYLIAN/KILLIAN, ANNA/HANNA, AURÈLE/OREL). Familles
+  précalculées en national seulement (`graphies/nat/{seau}.json`).
 
 Une famille porte le **libellé** de sa graphie la plus donnée depuis
 ANNEE_LIBELLE (après l'artefact), deux sexes confondus pour qu'un prénom ait
@@ -41,17 +42,41 @@ def cle_k2(prenom: str) -> str:
     return PONCTUATION.sub("", normaliser(prenom))
 
 
+CH = "§"  # « ch » chuintant, mis à l'abri pendant que les h tombent
+
+
 def graphie(cle: str) -> str:
-    """h non initial supprimé, y → i, lettres doublées réduites (appliqué à une clé K2)."""
+    """Règles de graphie, appliquées dans l'ordre à une clé K2 (docs/GRAPHIES.md §6) :
+
+    1. ph → f (RAPHAËL/RAFAEL, SOPHIA/SOFIA) ;
+    2. « ch » dur → k : devant « ae » (MICHAEL/MICKAEL), en fin de mot
+       (ERIC/ERICH), devant une consonne (CHLOÉ/KLOÉ, CHRISTEL/KRISTEL) ;
+    3. sch, sh → ch (SACHA/SASHA, AICHA/AÏSHA) ; le « ch » restant est gardé ;
+    4. tous les autres h tombent, initial compris (ANNA/HANNA, HUGO/UGO) ;
+    5. qu, ck et c dur → k (KARINE/CARINE, FRANCK/FRANK, LUCAS/LUKAS) ;
+    6. y → i (KYLIAN/KILIAN) ; au → o, sauf « eau » (LAURA/LORA ; MARCEAU ≠ MARCO) ;
+    7. lettres doublées réduites (MATTÉO/MATÉO) ;
+    8. e final muet après l, n, m, r (AURÈLE/AUREL/OREL, CYRILLE/CYRIL,
+       RAYANE/RAYAN) ; pas après d (AMÉDÉE ≠ AHMED) ni s (JOSÉ ≠ JOSS).
+    """
     if not cle:
         return cle
-    s = cle[0] + cle[1:].replace("h", "")
+    s = cle.replace("ph", "f").replace("chae", "kae")
+    s = re.sub(r"ch$", "k", s)
+    s = s.replace("sch", "ch").replace("sh", "ch")
+    s = re.sub(r"ch(?=[^aeiouyh])", "k", s)
+    s = s.replace("ch", CH).replace("h", "")
+    s = s.replace("qu", "k").replace("ck", "k")
+    s = re.sub(rf"c(?=[aou]|[^aeiouy{CH}]|$)", "k", s)
     s = s.replace("y", "i")
-    return re.sub(r"(.)\1+", r"\1", s)
+    s = re.sub(r"(?<!e)au", "o", s)
+    s = re.sub(r"(.)\1+", r"\1", s)
+    s = re.sub(r"(?<=[lnmr])e$", "", s)
+    return s.replace(CH, "ch")
 
 
 def cle_k3(prenom: str) -> str:
-    """Graphie : MATTHÉO → mateo, KYLLIAN → kilian. Ne dépend que de la clé K2 (les niveaux s'emboîtent)."""
+    """Graphie : MATTHÉO → mateo, AURÈLE → orel. Ne dépend que de la clé K2 (les niveaux s'emboîtent)."""
     return graphie(cle_k2(prenom))
 
 
