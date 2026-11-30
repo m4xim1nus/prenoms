@@ -51,7 +51,8 @@ describe('courbes', () => {
       dpt: null,
       mesure: 'popularite',
       echelle: 'log',
-      autres: []
+      autres: [],
+      regroupe: false
     });
   });
   it('remonte les prénoms en clés Insee, dédoublonne, plafonne à 8', () => {
@@ -66,6 +67,10 @@ describe('courbes', () => {
     expect(lireCourbes(sp('d=2A')).dpt).toBe('2A');
     expect(lireCourbes(sp('d=971')).dpt).toBe('971');
   });
+  it('ne lit les orthographes regroupées que sur g=1', () => {
+    expect(lireCourbes(sp('g=1')).regroupe).toBe(true);
+    expect(lireCourbes(sp('g=oui')).regroupe).toBe(false);
+  });
   it('ne garde en o que des prénoms de p', () => {
     expect(lireCourbes(sp('p=camille&o=camille,louise')).autres).toEqual(['CAMILLE']);
   });
@@ -76,10 +81,11 @@ describe('courbes', () => {
       dpt: '75',
       mesure: 'naissances' as const,
       echelle: 'lin' as const,
-      autres: ['LÉA']
+      autres: ['LÉA'],
+      regroupe: true
     };
     const q = ecrireCourbes(e).toString();
-    expect(decodeURIComponent(q)).toBe('p=louise,léa&s=2&d=75&m=naissances&e=lin&o=léa');
+    expect(decodeURIComponent(q)).toBe('p=louise,léa&s=2&d=75&m=naissances&e=lin&o=léa&g=1');
     expect(lireCourbes(new URLSearchParams(q))).toEqual(e);
     expect(ecrireCourbes(lireCourbes(sp(''))).toString()).toBe('');
   });

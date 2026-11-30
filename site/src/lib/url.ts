@@ -118,6 +118,8 @@ export interface EtatCourbes {
   echelle: Echelle;
   /** Prénoms dont la série de l'autre sexe est ajoutée (sous-ensemble de `prenoms`). */
   autres: string[];
+  /** Orthographes regroupées (familles K3, cycle Graphies, `g=1`) ; sans effet en département. */
+  regroupe: boolean;
 }
 
 export function lireCourbes(sp: URLSearchParams): EtatCourbes {
@@ -128,7 +130,8 @@ export function lireCourbes(sp: URLSearchParams): EtatCourbes {
     dpt: lireDpt(sp.get('d')),
     mesure: lireChoix(sp.get('m'), ['popularite', 'naissances'], 'popularite'),
     echelle: lireChoix(sp.get('e'), ['log', 'lin'], 'log'),
-    autres: lirePrenoms(sp.get('o')).filter((p) => prenoms.includes(p))
+    autres: lirePrenoms(sp.get('o')).filter((p) => prenoms.includes(p)),
+    regroupe: sp.get('g') === '1'
   };
 }
 
@@ -140,6 +143,7 @@ export function ecrireCourbes(e: EtatCourbes): URLSearchParams {
   if (e.mesure !== 'popularite') params.set('m', e.mesure);
   if (e.echelle !== 'log') params.set('e', e.echelle);
   poser(params, 'o', ecrirePrenoms(e.autres.filter((p) => e.prenoms.includes(p))));
+  if (e.regroupe) params.set('g', '1');
   return params;
 }
 

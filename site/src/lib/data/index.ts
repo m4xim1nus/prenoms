@@ -11,11 +11,14 @@ import type {
   EntreeIndex,
   FichierAnnee,
   Global,
+  GraphiesSexe,
   JumeauxPrenom,
   Meta,
   Seau,
+  SeauGraphies,
   SeauJumeaux,
   SeriesPrenom,
+  Sexe,
   Zone
 } from './types';
 
@@ -76,6 +79,20 @@ export async function loadIndex(texte: string): Promise<EntreeIndex[]> {
  */
 export async function resoudrePrenom(prenom: string): Promise<string> {
   return libelleDansIndex(prenom, await loadIndex(prenom)) ?? prenom;
+}
+
+/** Le libellé de la famille K3 d'un prénom (4ᵉ élément de son entrée d'index), `null` s'il n'en a pas. */
+export async function loadFamilleK3(prenom: string): Promise<string | null> {
+  const e = (await loadIndex(prenom)).find(([p]) => p === prenom);
+  return e && e.length === 4 ? e[3] : null;
+}
+
+/** Une famille K3 (orthographes regroupées), par sexe, France entière ; `{}` si inconnue. */
+export async function loadGraphies(famille: string): Promise<Partial<Record<Sexe, GraphiesSexe>>> {
+  const fichier = await charger<SeauGraphies>(
+    `graphies/nat/${nomSeau(seau(famille, SEAUX_NAT), SEAUX_NAT)}.json`
+  );
+  return fichier?.[famille] ?? {};
 }
 
 /** Les voisins (par sexe) d'un prénom, France entière quelle que soit la zone affichée ; `{}` s'il n'en a pas. */

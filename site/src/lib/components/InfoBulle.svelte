@@ -30,7 +30,7 @@
           <span
             >{l.naissances}{l.pourDixMille === null ? '' : ` · ${l.pourDixMille} pour 10 000`}</span
           >
-          <span>rang {l.rang}</span>
+          {#if l.rang !== null}<span>rang {l.rang}</span>{/if}
         {/if}
       </div>
       {#if l.faible}

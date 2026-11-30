@@ -18,9 +18,25 @@
     onmasquer: (prenom: string) => void;
     onretirer: (prenom: string) => void;
     onautre: (prenom: string) => void;
+    /** Nombre d'orthographes de la famille K3 de chaque prénom qui en a plusieurs (France entière). */
+    orthographes?: Map<string, number>;
+    /** Prénom dont le panneau des orthographes est ouvert. */
+    ouvert?: string | null;
+    onorthographes?: (prenom: string) => void;
   }
-  let { traces, mesure, masques, avecAutre, autres, onmasquer, onretirer, onautre }: Props =
-    $props();
+  let {
+    traces,
+    mesure,
+    masques,
+    avecAutre,
+    autres,
+    onmasquer,
+    onretirer,
+    onautre,
+    orthographes,
+    ouvert = null,
+    onorthographes
+  }: Props = $props();
 
   const principales = $derived(traces.filter((t) => !t.autre));
 
@@ -56,6 +72,17 @@
         >
           <i class="dash"></i>
           {NOM[autreSexe(t.sexe)]}
+        </button>
+      {/if}
+      {#if orthographes?.has(t.prenom) && onorthographes}
+        <button
+          type="button"
+          class="autre ortho"
+          aria-expanded={ouvert === t.prenom}
+          title="Les orthographes de {capitaliser(t.prenom)}"
+          onclick={() => onorthographes(t.prenom)}
+        >
+          {orthographes.get(t.prenom)} orthographes
         </button>
       {/if}
       <button
@@ -124,8 +151,14 @@
     border-left: 1px solid var(--hair);
     border-radius: 0;
   }
-  .autre[aria-pressed='true'] {
+  .autre[aria-pressed='true'],
+  .ortho[aria-expanded='true'] {
     color: var(--ink);
+  }
+  .ortho {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .x {
     color: var(--ink-3);

@@ -11,8 +11,10 @@
     annee: number;
     point: Point | null;
     zone: Zone;
+    /** Orthographes regroupées (familles K3) : le prénom moyen se compte en familles. */
+    regroupe?: boolean;
   }
-  let { prenom, sexe, annee, point, zone }: Props = $props();
+  let { prenom, sexe, annee, point, zone, regroupe = false }: Props = $props();
 
   const donne = $derived(sexe === '2' ? 'donnée' : 'donné');
   const moyen = $derived(zone === null ? 'de l’année' : 'du département');
@@ -20,10 +22,12 @@
 
 <p class="phrase">
   {#if point}
-    En {annee}, <b>{capitaliser(prenom)}</b> est {donne}
+    En {annee}, <b>{capitaliser(prenom)}</b>{regroupe ? ', toutes orthographes confondues,' : ''}
+    est {donne}
     <b>{fois(point[2])}</b> que le prénom moyen {moyen}, {naissances(point[0])}.
   {:else}
-    En {annee}, <b>{capitaliser(prenom)}</b> a été {donne} moins de 3 fois.
+    En {annee}, <b>{capitaliser(prenom)}</b>{regroupe ? ', toutes orthographes confondues,' : ''}
+    a été {donne} moins de 3 fois.
   {/if}
   <a href="/methode#popularite">Comment est calculée la popularité ?</a>
 </p>

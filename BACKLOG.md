@@ -63,6 +63,15 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 ## À creuser
 
+- [creuser] Top et tendances par famille d'orthographes (K3) : +126
+  fichiers « année » en national (les fichiers actuels perdent jusqu'à
+  17 % d'une famille sous le plancher de 20), rang calculé ; renvoyé du
+  cycle Graphies (claude, 2026-11-30)
+- [creuser] Orthographes regroupées (K3) en département : séries de
+  familles par département hors limite Cloudflare (+3 232 fichiers), à
+  calculer dans le navigateur (≤ 32 seaux) ; national seul au cycle
+  Graphies (claude, 2026-11-30)
+
 - [creuser] Jumeaux de plusieurs prénoms (voisins communs) : la fusion des
   listes stockées suffit si elles font 20 (`docs/JUMEAUX.md` §3, section F) ;
   gardé pour un autre cycle ou module (user:moi, 2026-09-06) ; redemandé

@@ -43,10 +43,15 @@
     </p>
     <pre>popularité = naissances du prénom ÷ (naissances du fichier ÷ nombre de prénoms diffusés)</pre>
     <p>
+      Un « prénom » réunit ses orthographes qui ne diffèrent que par les accents ou la ponctuation (<a
+        href="#orthographes">voir plus bas</a
+      >) : on compte les naissances et les prénoms diffusés après ce regroupement.
+    </p>
+    <p>
       Lecture : <b>1 = le prénom moyen de l’année</b> ;
-      <b>100 = donné cent fois plus que le prénom moyen</b>. Louise en {MILLESIME} vaut 80 ; Marie en
-      1950, 106 ; Marie en {MILLESIME}, 13. Le numéro un de l’année reste autour de 100 de 1946 à {MILLESIME},
-      alors que sa part des naissances est divisée par six.
+      <b>100 = donné cent fois plus que le prénom moyen</b>. Louise en {MILLESIME} vaut 71 ; Marie en
+      1950, 103 ; Marie en {MILLESIME}, 12. Le numéro un de l’année reste entre 70 et 160 de 1946 à
+      {MILLESIME}, alors que sa part des naissances est divisée par six.
     </p>
     <p>Ses limites, à garder en tête :</p>
     <ul>
@@ -74,6 +79,45 @@
         Dans les <a href="/tendances">tendances</a>, la variation est le rapport de deux
         popularités. Sur une fenêtre courte c’est presque le rapport des parts de naissances ; sur
         une fenêtre longue, elle intègre aussi la multiplication des prénoms.
+      </li>
+    </ul>
+  </section>
+
+  <section id="orthographes">
+    <h2>Les orthographes</h2>
+    <p>
+      Le fichier de l’Insee écrit chaque orthographe à part, et une partie des différences vient de
+      la saisie, pas du choix des parents : la part des naissances écrites avec un accent tombe de
+      10 % en 2009 à 9 % en 2010, puis remonte à 17 % en 2012. Clément s’écrit Clement pendant deux
+      ans, Léa Lea ; Jérôme s’écrit surtout Jerome jusqu’aux années 2000.
+    </p>
+    <p>
+      Le site réunit donc partout les orthographes qui ne diffèrent que par <b
+        >les accents, un tiret, une espace ou une apostrophe</b
+      > (Jérôme et Jerome, Léo-Paul et Léopaul) : leurs naissances s’additionnent, sous l’orthographe
+      la plus donnée depuis 2012.
+    </p>
+    <p>
+      Sur les courbes, en France entière, le réglage <b>Orthographes : regroupées</b> va plus loin :
+      il réunit aussi les orthographes qui ne diffèrent que par
+      <b>un h muet, un y à la place d’un i ou une lettre doublée</b> (Mathéo, Mattéo, Matéo ; Kylian,
+      Killian, Kyllian ; Alya, Aliya, Aaliyah). La règle est mécanique : elle réunit aussi des prénoms
+      que l’usage distingue (Michèle et Michelle, Jean et Jehan), c’est pourquoi elle reste un choix et
+      non le défaut. Le bouton « 5 orthographes » de la légende montre la part de chacune dans le temps.
+    </p>
+    <ul>
+      <li>
+        Regrouper change le prénom moyen : il y a moins de prénoms diffusés, donc la popularité de
+        <b>tous</b> les prénoms baisse, même sans autre orthographe (Louise en {MILLESIME} : 71 avec les
+        orthographes séparées, 49 regroupées).
+      </li>
+      <li>
+        Les effectifs d’une famille additionnent des effectifs arrondis au multiple de 5, et une
+        orthographe donnée moins de 3 fois une année n’y figure pas : c’est un minimum.
+      </li>
+      <li>
+        Le rang d’une famille est calculé par le site (effectif, puis meilleur rang Insee de ses
+        orthographes) ; sans regroupement à faire, c’est le rang Insee.
       </li>
     </ul>
   </section>

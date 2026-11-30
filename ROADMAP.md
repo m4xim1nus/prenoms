@@ -55,7 +55,15 @@ le 30/11/2026.
    maquette avant le code si un nouvel écran apparaît.
    Maquette `docs/maquette/graphies.html` (30/11/2026, données réelles) :
    interrupteur sous le graphe, légende « 5 graphies › », trois formes de
-   panneau ; en attente des réponses de Max.
+   panneau. **Tranché le 30/11/2026** (Max : « réponds avec tes recos ») :
+   mot d'écran « orthographes » ; réglage « Orthographes : Séparées /
+   Regroupées » dans l'URL (`g=1`) ; panneau A + C (parts empilées puis
+   tableau), ouvrable même interrupteur éteint ; top et tendances par
+   famille renvoyés au backlog ; en département, réglage et boutons
+   masqués. **Fait le 30/11/2026** : `PanneauGraphies.svelte`,
+   `lib/graphies.ts` (résolution, remise à l'échelle F2, parts), section
+   « Les orthographes » de la page méthode ; 78 tests vitest, recette
+   automatisée sur téléphone simulé.
 4. **Recette téléphone, page méthode, `CHANGELOG.md`** — entrée au tag.
 
 **Hors scope assumé** : la sonorité comme notion de « similaire »

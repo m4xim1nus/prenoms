@@ -245,7 +245,7 @@
         autre: t.autre,
         naissances: p ? naissances(p[0]) : null,
         popularite: p ? popularite(p[2]) : null,
-        rang: p ? entier(p[1]) : null,
+        rang: p && p[1] > 0 ? entier(p[1]) : null, // 0 = rang inconnu (orthographes regroupées)
         pourDixMille: p && T ? pourDixMille(p[0], T) : null,
         faible: !!p && p[0] < seuilFaible
       };

@@ -132,7 +132,7 @@ Police **Bricolage Grotesque** (OFL) **auto-hébergée** dans
 
 | Route | Vue | Paramètres d'URL |
 |---|---|---|
-| `/` | Courbes | `p` prénoms (clés Insee en minuscules accentuées, séparées par des virgules, ordre = ordre des couleurs), `s` sexe `1`/`2`, `d` département (absent = France), `m` `popularite` (défaut) / `naissances`, `e` `log` (défaut) / `lin`, `o` prénoms avec l'autre sexe ajouté |
+| `/` | Courbes | `p` prénoms (clés Insee en minuscules accentuées, séparées par des virgules, ordre = ordre des couleurs), `s` sexe `1`/`2`, `d` département (absent = France), `m` `popularite` (défaut) / `naissances`, `e` `log` (défaut) / `lin`, `o` prénoms avec l'autre sexe ajouté, `g` `1` = orthographes regroupées (cycle Graphies, sans effet en département) ; un prénom inconnu (graphie fusionnée d'un lien ancien, `jerome`) est réécrit vers le libellé de sa famille |
 | `/top` | Top d'une année | `a` année (défaut : dernière du millésime), `s`, `d`, `n` |
 | `/tendances` | Tendances | `a1` (défaut 2015), `a2` (défaut 2025), `s`, `d`, `n`, `sens` `hausses` (défaut) / `baisses` |
 | `/global` | Vue globale | `d` |
@@ -189,6 +189,19 @@ indicative ». La série de l'autre sexe d'un même prénom (bouton sur la
 puce si elle existe) est en pointillé, même couleur. Pas d'étiquette sur
 les courbes : la légende suffit. Un bouton « voir en tableau » affiche les
 mêmes séries en tableau (accessibilité, copie).
+**Orthographes (cycle Graphies, Max, 30/11/2026)**, France entière
+seulement : réglage « Orthographes : Séparées / Regroupées » (`g=1`) ;
+regroupées, chaque courbe devient celle de sa famille K3 (`graphies/nat`),
+et un prénom sans famille garde ses effectifs mais sa popularité se
+recalcule contre le prénom moyen compté en familles K3
+(`valeur × N_K3 / T`, rang inconnu, masqué dans la bulle) ; la phrase dit
+« toutes orthographes confondues ». Sur la puce d'un prénom dont la famille
+a plusieurs orthographes, un bouton « N orthographes » (même éteint) ouvre
+sous la légende le panneau « Les orthographes de… » : phrase de la
+répartition de la dernière année, parts empilées depuis l'année où la
+famille atteint 5 % de son record (4 orthographes en couleur, les autres
+réunies), tableau (cumul, dernière année, pic) ; toucher une orthographe
+l'ajoute aux courbes et repasse en « séparées ».
 
 **Top.** Tableau rang, prénom, effectif, popularité, pour l'année, le sexe
 et la zone ; `n` ∈ {20 (défaut), 50, 200} en France, {10, 20, 100} en

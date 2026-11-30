@@ -3,18 +3,28 @@
   import { untrack } from 'svelte';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import { capitaliser } from '$lib/casse';
-  import { loadGlobal, loadPrenoms, resoudrePrenom } from '$lib/data';
+  import { loadFamilleK3, loadGlobal, loadGraphies, loadPrenoms, resoudrePrenom } from '$lib/data';
   import { assurerMeta, metaStore } from '$lib/data/meta.svelte';
   import { ANNEE_MAX, ANNEE_MIN, ANNEES } from '$lib/data/millesime';
-  import type { EntreeIndex, Sexe, SeriesPrenom, Zone } from '$lib/data/types';
+  import type {
+    EntreeIndex,
+    GraphiesSexe,
+    LigneGlobal,
+    Serie,
+    Sexe,
+    SeriesPrenom,
+    Zone
+  } from '$lib/data/types';
   import { entier, popularite } from '$lib/format';
   import { copierLien, naviguer, parametresCourants } from '$lib/navigation';
+  import { reechelonner } from '$lib/graphies';
   import { decouper } from '$lib/segments';
   import { attribuerCouleurs, autreSexe, type Trace } from '$lib/traces';
   import { ecrireCourbes, lireCourbes, MAX_PRENOMS, type EtatCourbes } from '$lib/url';
   import ChampPrenom from '$lib/components/ChampPrenom.svelte';
   import Courbes from '$lib/components/Courbes.svelte';
   import Legende from '$lib/components/Legende.svelte';
+  import PanneauGraphies from '$lib/components/PanneauGraphies.svelte';
   import Phrase from '$lib/components/Phrase.svelte';
   import Segment from '$lib/components/Segment.svelte';
   import SelecteurZone from '$lib/components/SelecteurZone.svelte';
@@ -65,8 +75,9 @@
     });
   }
 
-  // --- totaux T par sexe et année (« pour 10 000 »)
+  // --- totaux T par sexe et année (« pour 10 000 »), et T, N en familles K3
   let totaux = $state.raw<Partial<Record<Sexe, Map<number, number>>>>({});
+  let globalK3 = $state.raw<Partial<Record<Sexe, LigneGlobal[]>>>({});
   $effect(() => {
     const zone = etat.dpt;
     loadGlobal(zone).then((g) => {
@@ -75,8 +86,62 @@
         '1': new Map(g['1'].map(([a, T]) => [a, T])),
         '2': new Map(g['2'].map(([a, T]) => [a, T]))
       };
+      if (g.graphies_regroupees) globalK3 = g.graphies_regroupees;
     });
   });
+
+  // --- orthographes (cycle Graphies) : famille K3 de chaque prénom et ses
+  // données, France entière seulement ; « regroupé » remplace chaque courbe
+  // par celle de sa famille, et la popularité se lit contre le prénom moyen
+  // compté en familles K3 (docs/GRAPHIES.md §4, « F2 partout »).
+  const national = $derived(etat.dpt === null);
+  const regroupe = $derived(etat.regroupe && national);
+  const familles = new SvelteMap<string, string | null>();
+  const graphies = new SvelteMap<string, Partial<Record<Sexe, GraphiesSexe>>>();
+  $effect(() => {
+    if (!national) return;
+    for (const p of etat.prenoms) {
+      if (untrack(() => familles.has(p))) continue;
+      familles.set(p, null);
+      loadFamilleK3(p).then((f) => {
+        familles.set(p, f);
+        if (f && !graphies.has(f)) loadGraphies(f).then((g) => graphies.set(f, g));
+      });
+    }
+  });
+  function familleDe(prenom: string, sexe: Sexe): GraphiesSexe | undefined {
+    const f = familles.get(prenom);
+    return f ? graphies.get(f)?.[sexe] : undefined;
+  }
+  function serieAffichee(prenom: string, sexe: Sexe, k2: Serie): Serie {
+    if (!regroupe) return k2;
+    const fam = familleDe(prenom, sexe);
+    if (fam) return fam.serie;
+    const g = globalK3[sexe];
+    return g ? reechelonner(k2, g) : k2;
+  }
+  const orthographes = $derived.by(() => {
+    const out = new Map<string, number>();
+    if (!national || !etat.sexe) return out;
+    for (const p of etat.prenoms) {
+      const n = familleDe(p, etat.sexe)?.graphies.length ?? 0;
+      if (n > 1) out.set(p, n);
+    }
+    return out;
+  });
+  let panneau = $state<string | null>(null);
+  const donneesPanneau = $derived(
+    panneau && etat.sexe && national && etat.prenoms.includes(panneau)
+      ? familleDe(panneau, etat.sexe)
+      : undefined
+  );
+  function ajouterOrthographe(prenom: string) {
+    if (etat.prenoms.includes(prenom)) return;
+    let prenoms = [...etat.prenoms, prenom];
+    if (prenoms.length > MAX_PRENOMS) prenoms = prenoms.slice(prenoms.length - MAX_PRENOMS);
+    // Comparer deux orthographes n'a de sens que séparées.
+    modifier({ prenoms, regroupe: false });
+  }
 
   // --- couleurs (stables tant qu'un prénom reste), masquage local
   let couleurs = $state.raw(new Map<string, number>());
@@ -98,7 +163,7 @@
       const sp = series.get(cle(etat.dpt, prenom));
       if (!sp) continue;
       const couleur = couleurs.get(prenom) ?? 1;
-      const serie = sp[sexe] ?? VIDE;
+      const serie = serieAffichee(prenom, sexe, sp[sexe] ?? VIDE);
       out.push({
         cle: `${prenom}/${sexe}`,
         prenom,
@@ -108,7 +173,8 @@
         serie,
         decoupage: decouper(serie, seuilFaible)
       });
-      const sa = etat.autres.includes(prenom) ? sp[autreSexe(sexe)] : undefined;
+      const saK2 = etat.autres.includes(prenom) ? sp[autreSexe(sexe)] : undefined;
+      const sa = saK2 ? serieAffichee(prenom, autreSexe(sexe), saK2) : undefined;
       if (sa) {
         out.push({
           cle: `${prenom}/${autreSexe(sexe)}`,
@@ -274,7 +340,9 @@
       />
       <p class="legende-axe">
         {#if etat.mesure === 'popularite'}
-          Popularité : 1 = le prénom moyen {etat.dpt === null ? 'de l’année' : 'du département'}.
+          Popularité : 1 = le prénom moyen {etat.dpt === null
+            ? 'de l’année'
+            : 'du département'}{regroupe ? ', orthographes regroupées' : ''}.
         {:else}
           Naissances par an dans le fichier{etat.dpt === null ? '' : ', dans le département'}.
         {/if}
@@ -296,7 +364,21 @@
       onmasquer={basculerMasque}
       onretirer={retirer}
       onautre={basculerAutre}
+      {orthographes}
+      ouvert={panneau}
+      onorthographes={(p) => (panneau = panneau === p ? null : p)}
     />
+
+    {#if panneau && donneesPanneau && etat.sexe}
+      <PanneauGraphies
+        prenom={panneau}
+        sexe={etat.sexe}
+        donnees={donneesPanneau}
+        traces={etat.prenoms}
+        onajouter={ajouterOrthographe}
+        onfermer={() => (panneau = null)}
+      />
+    {/if}
 
     {#if sujet}
       <Phrase
@@ -305,6 +387,7 @@
         annee={sujet.annee}
         point={sujet.point}
         zone={etat.dpt}
+        {regroupe}
       />
     {/if}
     {#if erreur}
@@ -345,6 +428,20 @@
           onchange={(e) => modifier({ echelle: e })}
         />
       </div>
+      {#if national}
+        <div class="ligne">
+          <span>Orthographes</span>
+          <Segment
+            nom="Orthographes"
+            options={[
+              { valeur: 'separees', nom: 'Séparées' },
+              { valeur: 'regroupees', nom: 'Regroupées' }
+            ]}
+            valeur={etat.regroupe ? 'regroupees' : 'separees'}
+            onchange={(v) => modifier({ regroupe: v === 'regroupees' })}
+          />
+        </div>
+      {/if}
       <div class="ligne">
         <label for="zone">Zone</label>
         <SelecteurZone zone={etat.dpt} onchange={(d) => modifier({ dpt: d })} />
