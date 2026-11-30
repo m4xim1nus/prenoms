@@ -85,15 +85,16 @@ données réelles** et un livrable court validé par Max avant tout code
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
   chaque push sur `main`, GitHub Actions ne fait que les tests. 16 613 JSON
-  en ligne (16 869 avec le cycle Graphies, 60 Mo gz) ; 89 tests pytest, 64
+  en ligne (16 869 avec le cycle Graphies, 60 Mo gz) ; 89 tests pytest, 78
   tests vitest. Le détail des phases 0-5 (04-05/09/2026) est dans
   `ROADMAP.md` *Historique pré-1.0*, celui du cycle Jumeaux (06-07/09/2026, vue **Similaires**, menu téléphone, 8
   voisins affichés sur 10 stockés) dans *Cycles livrés*.
 - **Cycle en cours : Graphies** (ouvert le 30/11/2026) : regrouper les
   orthographes d'un même prénom. Étape 1 (banc d'essai `docs/GRAPHIES.md`,
-  tranché par Max) et étape 2 (pipeline : fusion K2, popularité F2,
-  `graphies/nat`) faites ; étape 3, la vue, à venir. Les commits du cycle
-  restent locaux jusqu'à la recette.
+  tranché par Max), étape 2 (pipeline : fusion K2, popularité F2,
+  `graphies/nat`) et étape 3 (réglage « Orthographes », panneau, page
+  méthode) faites ; étape 4 : recette de Max sur téléphone, puis
+  CHANGELOG et tag. Les commits du cycle restent locaux jusqu'à la recette.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV), cycles Jumeaux et Graphies (`jumeaux_candidats.py`,
   `graphies_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.
@@ -133,11 +134,11 @@ numpy, pandas 3, pyarrow 25.
 
 Site `site/src/` : `lib/data/` (`millesime.ts` constantes du millésime,
 `types.ts`, `index.ts` chargement avec cache, `meta.svelte.ts`) ; fonctions
-pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces,jumeaux,departements}.ts` ;
+pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces,jumeaux,departements,graphies}.ts` ;
 `lib/navigation.ts` (garde `browser` : `url.searchParams` est interdit au
 prerender) ; `lib/memoire.svelte.ts` (derniers paramètres de chaque vue,
 `sessionStorage`, lus par les onglets) ; `lib/components/` (`Courbes`, `Legende`, `Phrase`, `InfoBulle`,
-`ChampPrenom`, `Segment`, `SelecteurZone`, `SelecteurAnnee`, `Selecteurs`,
+`PanneauGraphies`, `ChampPrenom`, `Segment`, `SelecteurZone`, `SelecteurAnnee`, `Selecteurs`,
 `EnTetePopularite`, `PanneauGlobal`, `GrapheVoisins`, `ListeVoisins`,
 `Onglets` (barre en ligne sur grand écran, bouton de menu sur téléphone),
 `Bandeau`) ; `lib/jumeaux.ts` (sexe dominant, voisins à dessiner) ;
