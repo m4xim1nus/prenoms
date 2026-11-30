@@ -38,9 +38,10 @@
   const nes = $derived(sexe === '2' ? 'filles sont nées' : 'garçons sont nés');
 
   // --- parts empilées (100 %)
-  const L = 340;
-  const H = 150;
-  const m = { g: 34, d: 6, h: 6, b: 18 };
+  // Dessiné à sa largeur réelle (graduations lisibles sur grand écran comme sur téléphone).
+  let L = $state(340);
+  const H = 160;
+  const m = { g: 40, d: 6, h: 6, b: 18 };
   const a0 = $derived(ANNEE_MIN + parts.debut);
   const x = $derived(
     scaleLinear()
@@ -116,18 +117,26 @@
     {/if}
   </p>
 
-  <svg viewBox="0 0 {L} {H}" role="img" aria-label="Part de chaque orthographe, {a0}–{ANNEE_MAX}">
-    {#each [0, 0.5, 1] as t (t)}
-      <line x1={m.g} x2={L - m.d} y1={y(t)} y2={y(t)} class="grille" />
-      <text x={m.g - 4} y={y(t) + 3} text-anchor="end">{t * 100} %</text>
-    {/each}
-    {#each couches as c, i (i)}
-      <path d={c.d} fill={c.c} opacity="0.85" />
-    {/each}
-    {#each graduations as a (a)}
-      <text x={x(a)} y={H - 4} text-anchor="middle">{a}</text>
-    {/each}
-  </svg>
+  <div class="cadre" bind:clientWidth={L}>
+    <svg
+      width={L}
+      height={H}
+      viewBox="0 0 {L} {H}"
+      role="img"
+      aria-label="Part de chaque orthographe, {a0}–{ANNEE_MAX}"
+    >
+      {#each [0, 0.5, 1] as t (t)}
+        <line x1={m.g} x2={L - m.d} y1={y(t)} y2={y(t)} class="grille" />
+        <text x={m.g - 4} y={y(t) + 3} text-anchor="end">{t * 100} %</text>
+      {/each}
+      {#each couches as c, i (i)}
+        <path d={c.d} fill={c.c} opacity="0.85" />
+      {/each}
+      {#each graduations as a (a)}
+        <text x={x(a)} y={H - 4} text-anchor="middle">{a}</text>
+      {/each}
+    </svg>
+  </div>
   <ul class="cles">
     {#each parts.lignes as l, i (l.prenom ?? '…')}
       <li>
@@ -213,9 +222,10 @@
     color: var(--ink);
     font-weight: 600;
   }
+  .cadre {
+    min-width: 0;
+  }
   svg {
-    width: 100%;
-    height: auto;
     display: block;
   }
   svg text {

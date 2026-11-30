@@ -3,6 +3,44 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Les tags `v*` du dépôt suivent ces versions.
 
+## [1.2.0] — 2026-11-30
+
+Cycle **Graphies** : les orthographes d'un même prénom (`docs/GRAPHIES.md`).
+
+### Ajouté
+
+- Réglage « Orthographes : Séparées / Regroupées » de la vue Courbes
+  (France entière, `g=1` dans le lien) : regroupées, chaque courbe devient
+  celle de sa famille d'orthographes (h muet, y à la place d'un i, lettre
+  doublée : Mathéo, Mattéo, Matéo ; Kylian, Killian, Kyllian), et la
+  popularité se lit contre le prénom moyen compté en familles.
+- Bouton « N orthographes » sur la puce d'un prénom et panneau « Les
+  orthographes de… » : répartition de la dernière année, parts de chaque
+  orthographe dans le temps, tableau (cumul, dernière année, pic) ; toucher
+  une orthographe l'ajoute aux courbes.
+- Familles d'orthographes précalculées par le pipeline
+  (`prenoms_pipeline/graphies.py`, `graphies/nat/{seau}.json`, 256 fichiers
+  ≤ 14 ko gz ; 16 869 JSON au total) ; banc d'essai des règles de
+  regroupement dans `docs/GRAPHIES.md`.
+- Section « Les orthographes » de la page méthode.
+
+### Modifié
+
+- Les orthographes qui ne diffèrent que par les accents, un tiret, une
+  espace ou une apostrophe sont réunies partout (Jérôme et Jerome, Léo-Paul
+  et Léopaul), sous l'orthographe la plus donnée depuis 2012 : la source
+  écrit une partie des prénoms sans accent selon les années (8,9 % des
+  naissances accentuées en 2010, 16,9 % en 2012). Courbes, tops, tendances,
+  vue globale et prénoms similaires portent sur ces familles ; les anciens
+  liens (`?p=jerome`) mènent au prénom réuni.
+- La popularité se calcule sur ces familles. Les doublons sans accents
+  gonflaient le nombre de prénoms diffusés après 2010, et donc la
+  popularité de tous les prénoms, de 11 % (garçons) à 15 % (filles) :
+  Gabriel 2025 passe de 103 à 93, Louise 2025 de 80 à 71.
+- Le rang d'un prénom réuni est calculé par le site (effectif, puis
+  meilleur rang Insee de ses orthographes) ; sans regroupement, c'est le
+  rang Insee.
+
 ## [1.1.0] — 2026-09-07
 
 Cycle **Jumeaux** : prénoms similaires, navigation à cinq vues, retours de

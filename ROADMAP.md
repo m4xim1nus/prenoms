@@ -65,6 +65,12 @@ le 30/11/2026.
    « Les orthographes » de la page méthode ; 78 tests vitest, recette
    automatisée sur téléphone simulé.
 4. **Recette téléphone, page méthode, `CHANGELOG.md`** — entrée au tag.
+   **Fait le 30/11/2026** : recette automatisée par Claude à la demande de
+   Max (« fais le test toi-même ») : `build.sh` complet, 89 tests pytest
+   dont le rejeu déterministe, 78 tests vitest, 30 contrôles Chromium sur
+   téléphone simulé et grand écran sombre (cinq vues, menu, mémoire des
+   vues, anciens liens, département) ; tag `v1.2.0`. Reste la rotation du
+   cycle, quand Max le fermera.
 
 **Hors scope assumé** : la sonorité comme notion de « similaire »
 (troisième liste de la vue Similaires, `[creuser]`) ; la carte d'identité

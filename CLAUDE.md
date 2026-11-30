@@ -81,7 +81,8 @@ données réelles** et un livrable court validé par Max avant tout code
 
 ## État du projet
 
-- **v1.1.0 en ligne depuis le 07/09/2026** (v1 `1.0.0` le 05/09/2026) sur
+- **v1.2.0 (cycle Graphies) poussée le 30/11/2026** ; v1.1.0 le 07/09/2026,
+  v1 `1.0.0` le 05/09/2026, sur
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
   chaque push sur `main`, GitHub Actions ne fait que les tests. 16 613 JSON
@@ -92,9 +93,9 @@ données réelles** et un livrable court validé par Max avant tout code
 - **Cycle en cours : Graphies** (ouvert le 30/11/2026) : regrouper les
   orthographes d'un même prénom. Étape 1 (banc d'essai `docs/GRAPHIES.md`,
   tranché par Max), étape 2 (pipeline : fusion K2, popularité F2,
-  `graphies/nat`) et étape 3 (réglage « Orthographes », panneau, page
-  méthode) faites ; étape 4 : recette de Max sur téléphone, puis
-  CHANGELOG et tag. Les commits du cycle restent locaux jusqu'à la recette.
+  `graphies/nat`), étape 3 (réglage « Orthographes », panneau, page
+  méthode) et étape 4 (recette automatisée, tag `v1.2.0`) faites ; reste
+  la rotation du cycle quand Max le fermera.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV), cycles Jumeaux et Graphies (`jumeaux_candidats.py`,
   `graphies_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.

@@ -107,7 +107,7 @@
       <PanneauGlobal
         titre="Prénoms diffusés"
         sousTitre={etat.dpt === null
-          ? 'Nombre de prénoms distincts d’au moins 3 naissances'
+          ? 'Nombre de prénoms distincts d’au moins 3 naissances, orthographes à l’accent près réunies'
           : 'Prénoms distincts d’au moins 3 naissances dans le département : dépend du seuil local'}
         series={prenoms}
         bind:survol
