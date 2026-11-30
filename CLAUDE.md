@@ -96,7 +96,7 @@ données réelles** et un livrable court validé par Max avant tout code
   `graphies/nat`), étape 3 (réglage « Orthographes », panneau, page
   méthode) et étape 4 (recette automatisée, tag `v1.2.0`) faites ; étape 5
   (règles K3 affinées, Top/Tendances/Globale regroupées) faite en local,
-  tag `v1.3.0` à poser ; reste la rotation du cycle quand Max le fermera.
+  tag `v1.3.0` ; reste la rotation du cycle quand Max le fermera.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV), cycles Jumeaux et Graphies (`jumeaux_candidats.py`,
   `graphies_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.

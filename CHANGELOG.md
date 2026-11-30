@@ -3,6 +3,34 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Les tags `v*` du dépôt suivent ces versions.
 
+## [1.3.0] — 2026-11-30
+
+Cycle **Graphies**, suite : règles de regroupement affinées, orthographes
+regroupées dans Top, Tendances et la vue globale.
+
+### Ajouté
+
+- Réglage « Orthographes : Séparées / Regroupées » dans Top et Tendances
+  (France entière, `g=1` dans le lien) : regroupées, la liste porte sur les
+  familles d'orthographes (rang calculé, popularité contre le prénom moyen
+  compté en familles), avec le nombre d'orthographes sous chaque nom ; 126
+  fichiers `graphies/annees/{annee}.json` (16 995 JSON au total).
+- Vue globale : le même réglage sur *Prénoms diffusés* et *Le prénom
+  moyen*, et deux panneaux, *Orthographes en plus* (pour 100 prénoms, 10
+  orthographes de plus en 1900, 45 en 2025 chez les garçons) et *Une autre
+  orthographe que la principale* (part des naissances : 12,9 % des garçons
+  et 16,0 % des filles en 2025, moins de 1 % en 1900).
+
+### Modifié
+
+- Les orthographes regroupées sont celles qui se prononcent pareil : en
+  plus du h muet, de y pour i et des lettres doublées, le h initial (Anna,
+  Hanna ; Hugo, Ugo), ph pour f (Raphaël, Rafael), c, ck ou qu pour k
+  (Karine, Carine ; Mickaël, Michael), au pour o (Laura, Lora) et le e
+  final muet (Aurèle, Aurel, Orel). Le « ch » chuintant reste distinct
+  (Shana et Sana séparées, Sacha et Sasha réunies). 29 317 familles au lieu
+  de 32 448 (`docs/GRAPHIES.md` §6).
+
 ## [1.2.0] — 2026-11-30
 
 Cycle **Graphies** : les orthographes d'un même prénom (`docs/GRAPHIES.md`).

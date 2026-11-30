@@ -82,8 +82,8 @@ le 30/11/2026.
      principale* (`docs/GRAPHIES.md`, « Vue globale ») ;
    - 113 tests pytest, 87 tests vitest, recettes Chromium vertes.
 
-   Reste le tag `v1.3.0` et le push sur le go de Max, puis la rotation du
-   cycle quand il le fermera.
+   Tag `v1.3.0`. Reste la rotation du
+   cycle quand Max le fermera.
 
 **Hors scope assumé** : la sonorité comme notion de « similaire »
 (troisième liste de la vue Similaires, `[creuser]`) ; la carte d'identité
