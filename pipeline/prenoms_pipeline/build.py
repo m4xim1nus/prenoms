@@ -237,7 +237,7 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
         ecrire(out, f"jumeaux/nat/{s}.json", obj)
     _log("prénoms jumeaux nationaux", t0)
     libelle_k3 = libelles(nat, cle_k3)
-    graphies, membre_de, _ = construire_graphies(nat, libelle_k3, SEAUX_NAT, ans)
+    graphies, membre_de, k3 = construire_graphies(nat, libelle_k3, SEAUX_NAT, ans)
     for s, obj in graphies.items():
         ecrire(out, f"graphies/nat/{s}.json", obj)
     for a, obj in construire_annees_k3(k3, membre_de, PLANCHER_ANNEES_NAT).items():

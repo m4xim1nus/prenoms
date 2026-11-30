@@ -907,8 +907,8 @@ Familles K3 v1.2.0 : 32 448 ; K3 actuelle : 29 317
 > qui relève de la graphie) ? Mesures de
 > `pipeline/explo/global_graphies.py`, qui passe par `graphies.py` (`cle_k2`,
 > `cle_k3`, `libelles`, `fusionner`) : si les clés changent (la clé K3 est
-> retouchée en parallèle), rejouer le script ; **les chiffres de cette section
-> sont ceux de la clé K3 du 30/11/2026, avant ces retouches**.
+> retouchée), rejouer le script. Les chiffres de cette section sont ceux de la
+> clé K3 affinée (§6), rejoués après la fusion.
 
 ```
 cd pipeline && uv run python explo/global_graphies.py data/raw/prenoms-2025.parquet
@@ -922,30 +922,31 @@ cd pipeline && uv run python explo/global_graphies.py data/raw/prenoms-2025.parq
   `T` (naissances) est identique aux deux niveaux (les effectifs s'additionnent
   sans perte) et la couverture de l'état civil ne dépend pas des prénoms : pas
   de toggle. Aucune donnée nouvelle : `graphies_regroupees` portait déjà `T` et
-  `N_K3`. En K3 le nombre de prénoms diffusés passe de 6 043 à 4 518 chez les
-  garçons en 2025 (6 584 à 4 554 chez les filles), le prénom moyen de 50 à 67
+  `N_K3`. En K3 le nombre de prénoms diffusés passe de 6 043 à 4 170 chez les
+  garçons en 2025 (6 584 à 4 248 chez les filles), le prénom moyen de 50 à 73
   naissances (garçons).
 - **Panneau « Orthographes en plus »** : `100 × (N_K2 − N_K3) / N_K3`, soit
-  pour 100 prénoms le nombre d'orthographes diffusées qui s'y ajoutent. De 7
-  (garçons) et 8 (filles) en 1900 à 34 et 45 en 2025. Il se lit sans toggle :
+  pour 100 prénoms le nombre d'orthographes diffusées qui s'y ajoutent. De 10
+  (garçons) et 11 (filles) en 1900 à 45 et 55 en 2025. Il se lit sans toggle :
   c'est la différence entre les deux niveaux de *Prénoms diffusés*. Aucune
   donnée nouvelle.
 - **Panneau « Une autre orthographe que la principale »** : `100 × H / T`, `H`
   = naissances n'ayant pas l'orthographe la plus donnée (l'année même) de leur
-  famille K3. Garçons 0,4 % en 1900, 5,8 % en 2000, 10,3 % en 2025 ; filles
-  0,6 %, 5,0 %, 13,4 %. **Seule donnée ajoutée** : un entier `H` par sexe et par
+  famille K3. Garçons 0,5 % en 1900, 7,5 % en 2000, 12,9 % en 2025 ; filles
+  0,7 %, 7,1 %, 16,0 %. **Seule donnée ajoutée** : un entier `H` par sexe et par
   année dans `graphies_regroupees` (4ᵉ élément), `global/nat.json` passe de
   4,7 à 5,4 ko gz (budget de 8 ko inchangé).
 - **Phrase sur la décomposition** de la hausse du nombre d'orthographes (section
-  B) : de 1900 à 2025, environ un tiers (32 %) vient d'orthographes nouvelles de
-  prénoms déjà présents, deux tiers de prénoms nouveaux. Calculée dans le
+  B) : de 1900 à 2025, 37 % vient d'orthographes nouvelles de prénoms déjà
+  présents (34 % chez les garçons, 40 % chez les filles), le reste de prénoms
+  nouveaux ; 44 % et 53 % sur 2000-2012. Calculée dans le
   navigateur depuis `N_K2` et `N_K3`, sans donnée de plus.
 
 ## Ce qui est écarté, et pourquoi
 
 - **Le nombre effectif d'orthographes** (`1 / Σp²`, pondéré par les naissances,
-  section D) : il dit la même chose que la part hors dominante (1,30 contre
-  10,3 % chez les garçons en 2025) avec une unité que personne ne lit
+  section D) : il dit la même chose que la part hors dominante (1,38 contre
+  12,9 % chez les garçons en 2025) avec une unité que personne ne lit
   spontanément. On garde la part hors dominante.
 - **Un panneau de décomposition empilée** (nouveaux prénoms / nouvelles
   orthographes) : le composant des panneaux ne trace que des courbes ; la
@@ -953,8 +954,8 @@ cd pipeline && uv run python explo/global_graphies.py data/raw/prenoms-2025.parq
   panneau *Prénoms diffusés*, et la phrase en donne le résumé. Après 2012 la
   hausse s'inverse (N baisse), la « part venue des orthographes » n'a plus de
   sens et la phrase ne parle que de la période entière.
-- **Les familles les plus dispersées** (section F : MILAN 68 %, MATHÉO 60 %,
-  ALYA 56 %…) : parlant, mais c'est le rôle du panneau des graphies de la vue
+- **Les familles les plus dispersées** (section F : MILAN 69 %, TÉLIO 61 %,
+  MATHÉO 60 % ; TALIA 68 %, ELIANA 59 %, ALYA 56 %…) : parlant, mais c'est le rôle du panneau des graphies de la vue
   Courbes (« 5 orthographes »). Idée possible pour une vue « Orthographes » :
   hors périmètre de ce cycle.
 - **La même mesure en département** : K3 est national seulement.
@@ -964,21 +965,21 @@ cd pipeline && uv run python explo/global_graphies.py data/raw/prenoms-2025.parq
 - **Seuil et arrondi.** Une orthographe donnée moins de 3 fois est absente, et
   les effectifs sont arrondis à 5 : `N_K2 − N_K3` et `H` sont des minimums.
   Section E : si l'on ignore les orthographes sous 20 naissances, la hausse
-  reste, un peu plus faible (orthographes en plus : 22 pour 100 prénoms chez
-  les garçons en 2025 contre 34 ; part hors dominante 8,4 % contre 10,3 %).
+  reste, un peu plus faible (orthographes en plus : 30 pour 100 prénoms chez
+  les garçons en 2025 contre 45 ; part hors dominante 10,6 % contre 12,9 %).
   Elle ne vient donc pas surtout d'orthographes de 3 à 15 naissances.
 - **L'artefact des accents (2010-2012)** est neutralisé en amont : `N_K2` et
   `N_K3` sont déjà calculés après la fusion K2, et la part hors dominante est
-  stable de 2007 à 2014 (10,2 % à 10,4 %, section G) alors que le `N` brut de
+  stable de 2007 à 2014 (12,7 % à 13,0 %, section G) alors que le `N` brut de
   l'Insee saute de 5 963 à 6 823 (garçons, 2009-2012).
 - **K3 est une règle mécanique** : une partie des « autres orthographes » de
   1950 est faite de variantes qui existaient (MICHÈLE/MICHELLE,
-  DANIELLE/DANIÈLE, EVELYNE/EVELINE : 3,7 % des filles). C'est de la dispersion
+  DANIELLE/DANIÈLE, EVELYNE/EVELINE : 4,0 % des filles). C'est de la dispersion
   réelle, mais pas un phénomène de mode des années 2000 ; les deux phrases du
   site ne l'attribuent pas.
 - **Depuis 2012** : `N` baisse (6 144 à 6 043 chez les
   garçons, 6 955 à 6 584 chez les filles) mais la part hors dominante des filles
-  continue de monter (12,1 % à 13,4 %) : la dispersion des orthographes
+  continue de monter (14,6 % à 16,0 %) : la dispersion des orthographes
   progresse quand le nombre de prénoms recule.
 
 ## Autres idées non faites
@@ -994,7 +995,7 @@ cd pipeline && uv run python explo/global_graphies.py data/raw/prenoms-2025.parq
 
 ## Sortie du script
 
-724645 lignes nationales ; 42977 orthographes K2, 29787 familles K3.
+724645 lignes nationales ; 42977 orthographes K2, 26575 familles K3.
 
 ### A. Nombre de prénoms, trois niveaux — garçons
 
@@ -1002,14 +1003,14 @@ cd pipeline && uv run python explo/global_graphies.py data/raw/prenoms-2025.parq
 
 | annee | N0 | N2 | N3 | N2−N3 | N2/N3 |
 |---|---|---|---|---|---|
-| 1900 | 734 | 734 | 689 | 45 | 1,07 |
-| 1925 | 1 091 | 1 082 | 1 022 | 60 | 1,06 |
-| 1950 | 1 230 | 1 214 | 1 128 | 86 | 1,08 |
-| 1975 | 2 481 | 2 403 | 2 131 | 272 | 1,13 |
-| 2000 | 4 437 | 4 377 | 3 578 | 799 | 1,22 |
-| 2010 | 6 377 | 5 973 | 4 560 | 1 413 | 1,31 |
-| 2012 | 6 823 | 6 144 | 4 657 | 1 487 | 1,32 |
-| 2025 | 6 740 | 6 043 | 4 518 | 1 525 | 1,34 |
+| 1900 | 734 | 734 | 666 | 68 | 1,10 |
+| 1925 | 1 091 | 1 082 | 993 | 89 | 1,09 |
+| 1950 | 1 230 | 1 214 | 1 080 | 134 | 1,12 |
+| 1975 | 2 481 | 2 403 | 1 979 | 424 | 1,21 |
+| 2000 | 4 437 | 4 377 | 3 254 | 1 123 | 1,35 |
+| 2010 | 6 377 | 5 973 | 4 157 | 1 816 | 1,44 |
+| 2012 | 6 823 | 6 144 | 4 241 | 1 903 | 1,45 |
+| 2025 | 6 740 | 6 043 | 4 170 | 1 873 | 1,45 |
 
 ### A. Nombre de prénoms, trois niveaux — filles
 
@@ -1017,36 +1018,36 @@ cd pipeline && uv run python explo/global_graphies.py data/raw/prenoms-2025.parq
 
 | annee | N0 | N2 | N3 | N2−N3 | N2/N3 |
 |---|---|---|---|---|---|
-| 1900 | 999 | 999 | 923 | 76 | 1,08 |
-| 1925 | 1 468 | 1 448 | 1 303 | 145 | 1,11 |
-| 1950 | 1 628 | 1 585 | 1 370 | 215 | 1,16 |
-| 1975 | 2 809 | 2 669 | 2 278 | 391 | 1,17 |
-| 2000 | 5 103 | 5 031 | 3 893 | 1 138 | 1,29 |
-| 2010 | 7 455 | 6 728 | 4 717 | 2 011 | 1,43 |
-| 2012 | 8 019 | 6 955 | 4 843 | 2 112 | 1,44 |
-| 2025 | 7 482 | 6 584 | 4 554 | 2 030 | 1,45 |
+| 1900 | 999 | 999 | 903 | 96 | 1,11 |
+| 1925 | 1 468 | 1 448 | 1 249 | 199 | 1,16 |
+| 1950 | 1 628 | 1 585 | 1 305 | 280 | 1,21 |
+| 1975 | 2 809 | 2 669 | 2 117 | 552 | 1,26 |
+| 2000 | 5 103 | 5 031 | 3 516 | 1 515 | 1,43 |
+| 2010 | 7 455 | 6 728 | 4 306 | 2 422 | 1,56 |
+| 2012 | 8 019 | 6 955 | 4 415 | 2 540 | 1,58 |
+| 2025 | 7 482 | 6 584 | 4 248 | 2 336 | 1,55 |
 
 ### B. Décomposition de la hausse de N (orthographes = N2)
 
 `ΔN2 = ΔN3 + Δ(N2−N3)` : la hausse du nombre d'orthographes, partagée entre nouvelles familles (`ΔN3`) et nouvelles orthographes de familles qui existent déjà (`Δextra`).
 
-#### garçons
+### garçons
 
 | période | ΔN2 | ΔN3 (familles) | Δextra (orthographes) | part orthographes (%) |
 |---|---|---|---|---|
-| 1950-1975 | 1 189 | 1 003 | 186 | 15,6 |
-| 1975-2000 | 1 974 | 1 447 | 527 | 26,7 |
-| 2000-2012 | 1 767 | 1 079 | 688 | 38,9 |
-| 2012-2025 | -101 | -139 | 38 | -37,6 |
+| 1950-1975 | 1 189 | 899 | 290 | 24,4 |
+| 1975-2000 | 1 974 | 1 275 | 699 | 35,4 |
+| 2000-2012 | 1 767 | 987 | 780 | 44,1 |
+| 2012-2025 | -101 | -71 | -30 | 29,7 |
 
-#### filles
+### filles
 
 | période | ΔN2 | ΔN3 (familles) | Δextra (orthographes) | part orthographes (%) |
 |---|---|---|---|---|
-| 1950-1975 | 1 084 | 908 | 176 | 16,2 |
-| 1975-2000 | 2 362 | 1 615 | 747 | 31,6 |
-| 2000-2012 | 1 924 | 950 | 974 | 50,6 |
-| 2012-2025 | -371 | -289 | -82 | 22,1 |
+| 1950-1975 | 1 084 | 812 | 272 | 25,1 |
+| 1975-2000 | 2 362 | 1 399 | 963 | 40,8 |
+| 2000-2012 | 1 924 | 899 | 1 025 | 53,3 |
+| 2012-2025 | -371 | -167 | -204 | 55,0 |
 
 ### C. Part des naissances hors de l'orthographe dominante de sa famille (%)
 
@@ -1054,14 +1055,14 @@ Orthographe dominante = la plus donnée l'année même dans la famille K3 ; nais
 
 | annee | garçons | filles |
 |---|---|---|
-| 1900 | 0,4 | 0,6 |
-| 1925 | 0,4 | 2,1 |
-| 1950 | 0,4 | 3,7 |
-| 1975 | 1,7 | 2,2 |
-| 2000 | 5,8 | 5,0 |
-| 2010 | 10,4 | 11,2 |
-| 2012 | 10,2 | 12,1 |
-| 2025 | 10,3 | 13,4 |
+| 1900 | 0,5 | 0,7 |
+| 1925 | 0,5 | 2,3 |
+| 1950 | 0,6 | 4,0 |
+| 1975 | 4,1 | 4,4 |
+| 2000 | 7,5 | 7,1 |
+| 2010 | 13,0 | 13,6 |
+| 2012 | 13,0 | 14,6 |
+| 2025 | 12,9 | 16,0 |
 
 ### D. Nombre effectif d'orthographes (1 / Σp², pondéré par les naissances)
 
@@ -1069,94 +1070,94 @@ Orthographe dominante = la plus donnée l'année même dans la famille K3 ; nais
 
 | annee | garçons | filles |
 |---|---|---|
-| 1900 | 1,009 | 1,014 |
-| 1925 | 1,009 | 1,049 |
-| 1950 | 1,009 | 1,089 |
-| 1975 | 1,042 | 1,051 |
-| 2000 | 1,165 | 1,128 |
-| 2010 | 1,305 | 1,322 |
-| 2012 | 1,294 | 1,349 |
-| 2025 | 1,295 | 1,404 |
+| 1900 | 1,011 | 1,016 |
+| 1925 | 1,012 | 1,052 |
+| 1950 | 1,013 | 1,095 |
+| 1975 | 1,104 | 1,115 |
+| 2000 | 1,209 | 1,199 |
+| 2010 | 1,384 | 1,410 |
+| 2012 | 1,376 | 1,437 |
+| 2025 | 1,376 | 1,490 |
 
 ### E. Sensibilité au seuil : on ignore les orthographes sous 20 naissances
 
 Si la hausse venait surtout d'orthographes de 3 à 15 naissances, elle disparaîtrait ici.
 
-#### garçons
+### garçons
 
 | annee | N2 | N3 | N2−N3 | hors dominante (%) | neff pondéré |
 |---|---|---|---|---|---|
-| 1900 | 294 | 284 | 10 | 0,29 | 1,01 |
-| 1925 | 360 | 348 | 12 | 0,31 | 1,01 |
-| 1950 | 380 | 365 | 15 | 0,32 | 1,01 |
-| 1975 | 674 | 638 | 36 | 1,31 | 1,03 |
-| 2000 | 1 222 | 1 064 | 158 | 5,07 | 1,14 |
-| 2010 | 1 631 | 1 338 | 293 | 9,20 | 1,27 |
-| 2012 | 1 695 | 1 394 | 301 | 8,89 | 1,25 |
-| 2025 | 1 667 | 1 365 | 302 | 8,42 | 1,23 |
+| 1900 | 294 | 283 | 11 | 0,31 | 1,01 |
+| 1925 | 360 | 344 | 16 | 0,37 | 1,01 |
+| 1950 | 380 | 354 | 26 | 0,43 | 1,01 |
+| 1975 | 674 | 607 | 67 | 3,62 | 1,09 |
+| 2000 | 1 222 | 1 002 | 220 | 6,32 | 1,17 |
+| 2010 | 1 631 | 1 248 | 383 | 11,46 | 1,33 |
+| 2012 | 1 695 | 1 300 | 395 | 11,24 | 1,31 |
+| 2025 | 1 667 | 1 284 | 383 | 10,64 | 1,29 |
 
-#### filles
+### filles
 
 | annee | N2 | N3 | N2−N3 | hors dominante (%) | neff pondéré |
 |---|---|---|---|---|---|
-| 1900 | 373 | 364 | 9 | 0,41 | 1,01 |
-| 1925 | 471 | 441 | 30 | 1,92 | 1,04 |
-| 1950 | 535 | 480 | 55 | 3,52 | 1,08 |
-| 1975 | 813 | 744 | 69 | 1,66 | 1,04 |
-| 2000 | 1 368 | 1 158 | 210 | 3,60 | 1,09 |
-| 2010 | 1 906 | 1 473 | 433 | 9,25 | 1,25 |
-| 2012 | 1 928 | 1 473 | 455 | 10,09 | 1,27 |
-| 2025 | 1 737 | 1 357 | 380 | 10,74 | 1,30 |
+| 1900 | 373 | 361 | 12 | 0,47 | 1,01 |
+| 1925 | 471 | 434 | 37 | 1,98 | 1,05 |
+| 1950 | 535 | 469 | 66 | 3,70 | 1,09 |
+| 1975 | 813 | 709 | 104 | 3,76 | 1,10 |
+| 2000 | 1 368 | 1 089 | 279 | 5,25 | 1,14 |
+| 2010 | 1 906 | 1 373 | 533 | 11,24 | 1,32 |
+| 2012 | 1 928 | 1 379 | 549 | 12,06 | 1,34 |
+| 2025 | 1 737 | 1 298 | 439 | 12,94 | 1,37 |
 
 ### F. Concentration : où se joue la dispersion en 2025 ?
 
-#### garçons
+### garçons
 
-4518 familles, 941 à plusieurs orthographes ; 10.3 % des naissances hors dominante ; les 20 familles les plus dispersées (en naissances hors dominante) en portent 38 % ; les 100 plus : 67 %.
+4170 familles, 1049 à plusieurs orthographes ; 12.9 % des naissances hors dominante ; les 20 familles les plus dispersées (en naissances hors dominante) en portent 35 % ; les 100 plus : 64 %.
 
 | famille | naissances | orthogr. | hors dominante (%) | n effectif | orthographes |
 |---|---|---|---|---|---|
-| MILAN | 2 020 | 9 | 68,3 | 4,5 | MILAN, MYLAN, MILANN, MYLANN |
-| TÉLIO | 585 | 4 | 60,7 | 3,4 | THÉLIO, TÉLIO, THÉLYO, TÉLYO |
+| MILAN | 2 055 | 12 | 68,9 | 4,7 | MILAN, MYLAN, MILANN, MYLANN |
+| TÉLIO | 590 | 5 | 61,0 | 3,5 | THÉLIO, TÉLIO, THÉLYO, TÉLYO |
 | MATHÉO | 2 035 | 4 | 59,5 | 2,9 | MATTÉO, MATHÉO, MATÉO, MATTHÉO |
 | NAHIL | 1 025 | 5 | 55,1 | 3,0 | NAHIL, NAHYL, NAÏL, NAYL |
-| SOHAN | 1 845 | 5 | 52,3 | 2,4 | SOHAN, SOAN, SOANN, SOHANN |
-| AYAN | 580 | 7 | 45,7 | 2,5 | AYAN, AYAAN, AYANN, AYHAN |
+| SOHAN | 1 870 | 7 | 52,9 | 2,5 | SOHAN, SOAN, SOANN, SOHANN |
+| AYAN | 655 | 12 | 51,9 | 3,1 | AYAN, AYAAN, AYANE, AYANN |
+| SOULEYMANE | 815 | 4 | 48,5 | 2,0 | SOULEYMANE, SOULEYMAN, SOULEIMANE, SOULEIMAN |
+| MAYLONE | 530 | 7 | 47,2 | 2,7 | MAYLONE, MAYLON, MAYLONN, MAYLONNE |
 | MAÉ | 1 625 | 2 | 45,5 | 2,0 | MAHÉ, MAÉ |
-| ZAKARIA | 785 | 6 | 40,8 | 2,3 | ZAKARIA, ZAKARIYA, ZAKARYA, ZAKARIYYA |
+| ZAKARIA | 825 | 10 | 43,6 | 2,6 | ZAKARIA, ZAKARIYA, ZAKARYA, ZACKARIA |
+| LUCA | 555 | 4 | 38,7 | 2,1 | LUCA, LUKA, LUCCA, LUCKA |
 | LOAN | 860 | 4 | 37,8 | 2,2 | LOAN, LOANN, LOHAN, LOHANN |
-| NOAM | 1 040 | 2 | 35,1 | 1,8 | NOAM, NOHAM |
-| LIAM | 3 640 | 8 | 35,0 | 2,0 | LIAM, LYAM, LIHAM, LYHAM |
-| ELIOTT | 2 095 | 7 | 31,3 | 2,0 | ELIOTT, ELIOT, ELLIOT, ELLIOTT |
 
-#### filles
+### filles
 
-4554 familles, 1151 à plusieurs orthographes ; 13.4 % des naissances hors dominante ; les 20 familles les plus dispersées (en naissances hors dominante) en portent 31 % ; les 100 plus : 62 %.
+4248 familles, 1239 à plusieurs orthographes ; 16.0 % des naissances hors dominante ; les 20 familles les plus dispersées (en naissances hors dominante) en portent 30 % ; les 100 plus : 61 %.
 
 | famille | naissances | orthogr. | hors dominante (%) | n effectif | orthographes |
 |---|---|---|---|---|---|
 | TALIA | 940 | 11 | 67,6 | 4,0 | TALIA, THALIA, TALYA, THALYA |
-| ELIANA | 765 | 11 | 57,5 | 2,8 | ELYANA, ELIANA, ELYANNA, ELIANNA |
+| ELIANA | 790 | 13 | 58,9 | 3,0 | ELYANA, ELIANA, ELYANNA, ELIANNA |
+| ALYA | 2 990 | 22 | 56,0 | 4,0 | ALYA, ALIYAH, ALIYA, AALIYAH |
 | MALIA | 670 | 12 | 56,0 | 2,7 | MALYA, MALIA, MALIYA, MALYAH |
-| ALYA | 2 970 | 19 | 55,7 | 4,0 | ALYA, ALIYAH, ALIYA, AALIYAH |
-| HANNA | 985 | 4 | 54,3 | 2,9 | HANNA, HANA, HANNAH, HANAA |
+| MARYAM | 1 345 | 5 | 55,0 | 2,5 | MARYAM, MARIAM, MARIAME, MARIYAM |
 | NAYA | 635 | 8 | 53,5 | 3,0 | NAYA, NAÏA, NAYAH, NAHIA |
 | LILIA | 655 | 5 | 53,4 | 2,6 | LILIA, LILYA, LYLIA, LILYAH |
 | ASSIA | 1 000 | 10 | 53,0 | 3,4 | ASSIA, ASSYA, ASSIYA, ASYA |
 | NAÏLA | 665 | 8 | 51,1 | 2,3 | NAYLA, NAÏLA, NAÏLAH, NAYLAH |
-| ARIA | 1 510 | 7 | 50,7 | 2,1 | ARIA, ARYA, AARYA, ARYAH |
-| ANAYA | 575 | 7 | 49,6 | 3,0 | ANAYA, ANAYAH, ANAÏA, ANAÏAH |
-| MARYAM | 1 185 | 3 | 48,9 | 2,0 | MARYAM, MARIAM, MARIYAM |
+| ARIA | 1 515 | 8 | 50,8 | 2,1 | ARIA, ARYA, AARYA, ARYAH |
+| ANAYA | 585 | 9 | 50,4 | 3,1 | ANAYA, ANAYAH, ANAÏA, ANAÏAH |
+| ELOÏSE | 1 105 | 3 | 48,4 | 2,0 | HÉLOÏSE, ELOÏSE, ELOYSE |
 
 ### G. Accents 2010-2012 : N0, N2, N3 et dispersion autour de l'artefact (garçons)
 
 | annee | N0 | N2 | N3 | hors_dom |
 |---|---|---|---|---|
-| 2007 | 5 760 | 5 698 | 4 403 | 10,17 |
-| 2008 | 5 925 | 5 844 | 4 498 | 10,32 |
-| 2009 | 5 963 | 5 881 | 4 500 | 10,29 |
-| 2010 | 6 377 | 5 973 | 4 560 | 10,36 |
-| 2011 | 6 601 | 5 974 | 4 578 | 10,19 |
-| 2012 | 6 823 | 6 144 | 4 657 | 10,24 |
-| 2013 | 6 867 | 6 186 | 4 687 | 10,20 |
-| 2014 | 6 957 | 6 276 | 4 741 | 10,14 |
+| 2007 | 5 760 | 5 698 | 3 986 | 12,72 |
+| 2008 | 5 925 | 5 844 | 4 072 | 12,96 |
+| 2009 | 5 963 | 5 881 | 4 077 | 12,93 |
+| 2010 | 6 377 | 5 973 | 4 157 | 13,01 |
+| 2011 | 6 601 | 5 974 | 4 155 | 12,90 |
+| 2012 | 6 823 | 6 144 | 4 241 | 12,98 |
+| 2013 | 6 867 | 6 186 | 4 253 | 13,00 |
+| 2014 | 6 957 | 6 276 | 4 318 | 12,98 |

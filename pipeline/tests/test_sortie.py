@@ -367,7 +367,7 @@ def test_graphies_annees(sortie, lire):
         fichier = lire(f"graphies/annees/{a}.json")
         for x in ("1", "2"):
             lignes = fichier[x]
-            t, n = next((t, n) for an, t, n in g[x] if an == a)
+            t, n = next((t, n) for an, t, n, *_ in g[x] if an == a)
             assert [l[2] for l in lignes] == list(range(1, len(lignes) + 1)), (a, x)
             assert all(lignes[i][1] >= lignes[i + 1][1] for i in range(len(lignes) - 1))
             assert lignes[-1][1] >= 20

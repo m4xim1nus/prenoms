@@ -69,8 +69,21 @@ le 30/11/2026.
    Max (« fais le test toi-même ») : `build.sh` complet, 89 tests pytest
    dont le rejeu déterministe, 78 tests vitest, 30 contrôles Chromium sur
    téléphone simulé et grand écran sombre (cinq vues, menu, mémoire des
-   vues, anciens liens, département) ; tag `v1.2.0`. Reste la rotation du
-   cycle, quand Max le fermera.
+   vues, anciens liens, département) ; tag `v1.2.0`.
+5. **Règles K3 affinées, Top/Tendances et Globale regroupées** (Max,
+   30/11/2026, après la v1.2.0). **Fait le 30/11/2026, en local** :
+   - règles K3 « se prononce pareil » (h initial, ph → f, c dur → k, au → o,
+     e final muet, « ch » chuintant protégé ; 32 448 → 29 317 familles,
+     `docs/GRAPHIES.md` §6) ;
+   - réglage « Orthographes » dans Top et Tendances, avec 126 fichiers
+     `graphies/annees/{annee}.json` (16 995 fichiers en tout) ;
+   - Globale : réglage sur *Prénoms diffusés* et *Le prénom moyen*, et
+     deux panneaux, *Orthographes en plus* et *Une autre orthographe que la
+     principale* (`docs/GRAPHIES.md`, « Vue globale ») ;
+   - 113 tests pytest, 87 tests vitest, recettes Chromium vertes.
+
+   Reste le tag `v1.3.0` et le push sur le go de Max, puis la rotation du
+   cycle quand il le fermera.
 
 **Hors scope assumé** : la sonorité comme notion de « similaire »
 (troisième liste de la vue Similaires, `[creuser]`) ; la carte d'identité

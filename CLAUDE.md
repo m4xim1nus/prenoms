@@ -86,7 +86,7 @@ données réelles** et un livrable court validé par Max avant tout code
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
   chaque push sur `main`, GitHub Actions ne fait que les tests. 16 613 JSON
-  en ligne (16 869 avec le cycle Graphies, 60 Mo gz) ; 89 tests pytest, 78
+  en ligne (16 995 avec le cycle Graphies, 62 Mo gz) ; 113 tests pytest, 87
   tests vitest. Le détail des phases 0-5 (04-05/09/2026) est dans
   `ROADMAP.md` *Historique pré-1.0*, celui du cycle Jumeaux (06-07/09/2026, vue **Similaires**, menu téléphone, 8
   voisins affichés sur 10 stockés) dans *Cycles livrés*.
@@ -94,8 +94,9 @@ données réelles** et un livrable court validé par Max avant tout code
   orthographes d'un même prénom. Étape 1 (banc d'essai `docs/GRAPHIES.md`,
   tranché par Max), étape 2 (pipeline : fusion K2, popularité F2,
   `graphies/nat`), étape 3 (réglage « Orthographes », panneau, page
-  méthode) et étape 4 (recette automatisée, tag `v1.2.0`) faites ; reste
-  la rotation du cycle quand Max le fermera.
+  méthode) et étape 4 (recette automatisée, tag `v1.2.0`) faites ; étape 5
+  (règles K3 affinées, Top/Tendances/Globale regroupées) faite en local,
+  tag `v1.3.0` à poser ; reste la rotation du cycle quand Max le fermera.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV), cycles Jumeaux et Graphies (`jumeaux_candidats.py`,
   `graphies_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.

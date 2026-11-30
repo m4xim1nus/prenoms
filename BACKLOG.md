@@ -49,8 +49,9 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 - [→Graphies] Vue globale, orthographes : interrupteur « regroupées » pour le
   nombre de prénoms et les naissances par prénom (`graphies_regroupees`
   déjà dans `global/nat.json`), et part des naissances hors orthographe
-  dominante de leur famille K3 (garçons 0,4 % en 1950, 5,8 % en 2000,
-  10,3 % en 2025 ; filles 3,7 %, 5,0 %, 13,4 %) (user:moi, 2026-11-30)
+  dominante de leur famille K3 (garçons 0,6 % en 1950, 7,5 % en 2000,
+  12,9 % en 2025 ; filles 4,0 %, 7,1 %, 16,0 %, règles du §6) (user:moi,
+  2026-11-30)
 - [→Graphies] Règles K3 affinées : « se prononce pareil » (EDDY/HÉDI,
   ANNA/HANNA, AURÈLE/AUREL/OREL sont un même prénom) ; h initial, ph, c
   dur, au, e final muet (`docs/GRAPHIES.md` §6) (user:moi, 2026-11-30)

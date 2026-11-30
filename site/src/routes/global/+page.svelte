@@ -178,7 +178,7 @@
         sousTitre={etat.dpt !== null
           ? 'Prénoms distincts d’au moins 3 naissances dans le département : dépend du seuil local'
           : regroupe
-            ? 'Prénoms distincts d’au moins 3 naissances, orthographes regroupées (accents, h muet, y et i, lettres doublées)'
+            ? 'Prénoms distincts d’au moins 3 naissances, en regroupant les orthographes qui se prononcent pareil'
             : 'Nombre de prénoms distincts d’au moins 3 naissances, orthographes à l’accent près réunies'}
         series={prenoms}
         bind:survol
