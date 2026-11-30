@@ -122,6 +122,21 @@ def construire_global(df: pd.DataFrame) -> dict[str, list]:
             for x, gg in g.groupby("sexe") if x in SEXES}
 
 
+def construire_global_k3(nat: pd.DataFrame, libelle_k3: dict[str, str]) -> dict[str, list]:
+    """{sexe: [[annee, T, N_K3, H], …]} sur les familles K3 (`nat` = orthographes K2).
+
+    `N_K3` = familles diffusées ; `H` = naissances données sous une autre orthographe que la plus
+    donnée de leur famille l'année même (T − Σ des dominantes), entier arrondi comme les effectifs.
+    La part hors dominante est 100 × H / T ; `N_K2 − N_K3` = orthographes en plus dans les familles.
+    """
+    d = nat.assign(famille=nat["prenom"].map(libelle_k3).fillna(nat["prenom"]))
+    f = d.groupby(["sexe", "annee", "famille"], sort=False)["valeur"].agg(["sum", "max"]).reset_index()
+    g = f.groupby(["sexe", "annee"]).agg(T=("sum", "sum"), dom=("max", "sum"), N=("sum", "size")).reset_index()
+    return {x: [[int(a), int(t), int(n), int(t - m)] for a, t, n, m in
+                zip(gg["annee"], gg["T"], gg["N"], gg["dom"])]
+            for x, gg in g.groupby("sexe") if x in SEXES}
+
+
 def construire_graphies(nat: pd.DataFrame, libelle_k3: dict[str, str], n_seaux: int,
                         annees_: list[int]) -> tuple[dict[str, dict], dict[str, str], pd.DataFrame]:
     """Familles K3 d'au moins deux membres, national (`nat` = familles K2 avec indice).
@@ -221,7 +236,8 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     for s, obj in construire_jumeaux(nat, SEAUX_NAT, ans).items():
         ecrire(out, f"jumeaux/nat/{s}.json", obj)
     _log("prénoms jumeaux nationaux", t0)
-    graphies, membre_de, k3 = construire_graphies(nat, libelles(nat, cle_k3), SEAUX_NAT, ans)
+    libelle_k3 = libelles(nat, cle_k3)
+    graphies, membre_de, _ = construire_graphies(nat, libelle_k3, SEAUX_NAT, ans)
     for s, obj in graphies.items():
         ecrire(out, f"graphies/nat/{s}.json", obj)
     for a, obj in construire_annees_k3(k3, membre_de, PLANCHER_ANNEES_NAT).items():
@@ -233,7 +249,7 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
         ecrire(out, f"index/{lettre}.json", obj)
     g = construire_global(nat)
     g["etat_civil"] = construire_etat_civil(t35)
-    g["graphies_regroupees"] = construire_global(k3)
+    g["graphies_regroupees"] = construire_global_k3(nat, libelle_k3)
     ecrire(out, "global/nat.json", g)
     _log("années, index et global nationaux", t0)
 

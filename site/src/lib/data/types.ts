@@ -50,14 +50,18 @@ export type GraphiesSexe = {
 /** Un fichier `graphies/nat/{seau}.json`, seau = crc32(libellé K3) mod 256. */
 export type SeauGraphies = Record<string, Partial<Record<Sexe, GraphiesSexe>>>;
 
-/** Une ligne des agrégats : année, T (naissances du fichier), N (prénoms diffusés). */
-export type LigneGlobal = [annee: number, T: number, N: number];
+/**
+ * Une ligne des agrégats : année, T (naissances du fichier), N (prénoms diffusés) ; dans
+ * `graphies_regroupees` seulement, H (naissances données sous une autre orthographe que la
+ * plus donnée de leur famille K3, l'année même).
+ */
+export type LigneGlobal = [annee: number, T: number, N: number, H?: number];
 export interface Global {
   '1': LigneGlobal[];
   '2': LigneGlobal[];
   /** France seulement : naissances de l'état civil (T35, champ FM), 1901-2024. */
   etat_civil?: Record<Sexe, [annee: number, naissances: number][]>;
-  /** France seulement : T et N comptés en familles K3 (graphies regroupées). */
+  /** France seulement : T, N et H comptés en familles K3 (graphies regroupées). */
   graphies_regroupees?: Record<Sexe, LigneGlobal[]>;
 }
 

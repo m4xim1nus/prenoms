@@ -107,6 +107,18 @@
       deux séparés (Céline, Séline), c’est pourquoi elle reste un choix et non le défaut. Le bouton «
       5 orthographes » de la légende montre la part de chacune dans le temps.
     </p>
+    <p>
+      La vue <a href="/global">Globale</a> reprend ce réglage et ajoute, en France entière, deux
+      mesures. <b>Orthographes en plus</b> : pour 100 prénoms (orthographes regroupées), combien
+      d’orthographes diffusées s’y ajoutent, c’est-à-dire le nombre d’orthographes diffusées moins
+      le nombre de prénoms, rapporté au nombre de prénoms.
+      <b>Une autre orthographe que la principale</b>
+      : parmi les naissances d’une année, la part de celles qui n’ont pas l’orthographe la plus donnée
+      <em>cette année-là</em> dans leur prénom ; une orthographe peut donc être « principale » une année
+      et plus la suivante. Ces deux mesures sont des minimums : une orthographe donnée moins de 3 fois
+      n’y figure pas, et la hausse reste visible (un peu plus faible) quand on ignore les orthographes
+      sous 20 naissances.
+    </p>
     <ul>
       <li>
         Regrouper change le prénom moyen : il y a moins de prénoms diffusés, donc la popularité de

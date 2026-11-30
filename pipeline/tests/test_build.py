@@ -1,6 +1,6 @@
 import json
 
-from prenoms_pipeline.build import (construire_annees, construire_global, construire_index,
+from prenoms_pipeline.build import (construire_annees, construire_global, construire_global_k3, construire_index,
                                     construire_meta, construire_series)
 from prenoms_pipeline.hashing import nom_seau, seau
 from prenoms_pipeline.indice import ajouter_indice
@@ -62,6 +62,18 @@ def test_global(mini_nat):
     g = construire_global(_nat(mini_nat))
     assert g["1"] == [[2024, 125, 3], [2025, 135, 2]]
     assert g["2"] == [[2024, 70, 2], [2025, 80, 2]]
+
+
+def test_global_k3(mini_nat):
+    """Famille explicite (la clé K3 n'est pas en jeu) : GABRIEL et MAX réunis, LÉA seule."""
+    nat = _nat(mini_nat)
+    g = construire_global_k3(nat, {"MAX": "GABRIEL"})
+    assert g["1"] == [[2024, 125, 2, 20], [2025, 135, 2, 0]]    # T, N_K3, naissances hors dominante (MAX absent en 2025)
+    assert g["2"] == [[2024, 70, 2, 0], [2025, 80, 2, 0]]       # rien à réunir : H = 0, N inchangé
+    n2 = {x: [l[2] for l in lignes] for x, lignes in construire_global(nat).items()}
+    for x, lignes in g.items():
+        assert all(l[2] <= n for l, n in zip(lignes, n2[x]))
+        assert all(0 <= l[3] <= l[1] for l in lignes)
 
 
 def test_jumeaux_forme(mini_nat):
