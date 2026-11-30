@@ -92,6 +92,24 @@ def libelles(df: pd.DataFrame, cle) -> dict[str, str]:
     return dict(zip(t["prenom"], t["cle"].map(tete)))
 
 
+def noms_par_sexe(df: pd.DataFrame, libelle: dict[str, str]) -> dict[tuple[str, str], str]:
+    """{(sexe, libellé): nom de la famille pour ce sexe}, sur un tableau national de familles K2.
+
+    Le libellé est choisi deux sexes confondus (même clé pour JEAN et JEANNE) ; le nom affiché
+    pour un sexe est sa graphie la plus donnée depuis ANNEE_LIBELLE **chez ce sexe** (à défaut sur
+    toute la période ; à égalité, l'ordre alphabétique) : JEAN chez les garçons, JEANNE chez les
+    filles (cycle Aide au choix, docs/CHOIX.md §2, question 1).
+    """
+    d = df.assign(famille=df["prenom"].map(libelle).fillna(df["prenom"]))
+    cles = ["sexe", "famille", "prenom"]
+    cum = d.groupby(cles)["valeur"].sum().rename("cum")
+    rec = d[d["annee"] >= ANNEE_LIBELLE].groupby(cles)["valeur"].sum().rename("rec")
+    t = pd.concat([cum, rec], axis=1).fillna(0).reset_index()
+    t = t.sort_values(["sexe", "famille", "rec", "cum", "prenom"], ascending=[True, True, False, False, True],
+                      kind="stable").drop_duplicates(["sexe", "famille"])
+    return {(x, f): p for x, f, p in zip(t["sexe"], t["famille"], t["prenom"])}
+
+
 def fusionner(df: pd.DataFrame, libelle: dict[str, str], zone: list[str]) -> pd.DataFrame:
     """Somme les graphies d'une même famille ; `zone` = ["sexe", "annee"] (+ ["dpt"]).
 

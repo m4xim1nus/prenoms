@@ -15,6 +15,11 @@ département, et la popularité se calcule sur ces familles ; « prénom » dés
 partout le libellé de la famille. Les familles K3 (interrupteur « regrouper
 les graphies ») sont précalculées en national dans `graphies/nat/{seau}.json`, et leurs fichiers « année » (top, tendances) dans
 `graphies/annees/{annee}.json`.
+
+Cycle Aide au choix (docs/CHOIX.md) : une famille K3 porte un nom par sexe
+(`graphies.noms_par_sexe`, JEAN et JEANNE pour une même famille), repris
+dans `graphies/annees` ; le catalogue de la vue Idées est `choix/{sexe}.json`
+(`choix.py`).
 """
 
 import json
@@ -25,8 +30,9 @@ from pathlib import Path
 
 import pandas as pd
 
+from . import choix
 from .departements import DEPARTEMENTS
-from .graphies import ANNEE_LIBELLE, cle_k2, cle_k3, familles, fusionner, libelles
+from .graphies import ANNEE_LIBELLE, cle_k2, cle_k3, familles, fusionner, libelles, noms_par_sexe
 from .hashing import SEAUX_DPT, SEAUX_NAT, nom_seau, seau
 from .indice import ajouter_indice
 from .jumeaux import EFFECTIF_ABSENT, LISTES as LISTES_JUMEAUX, NB_VOISINS, construire_jumeaux
@@ -101,13 +107,21 @@ def ajouter_orthographes(annees: dict[int, dict], nb: dict[tuple[str, str], int]
     return annees
 
 
-def construire_annees_k3(k3: pd.DataFrame, nb: dict[tuple[str, str], int], plancher: int = 0) -> dict[int, dict]:
+def construire_annees_k3(k3: pd.DataFrame, nb: dict[tuple[str, str], int], plancher: int = 0,
+                         noms: dict[tuple[str, str], str] | None = None) -> dict[int, dict]:
     """Comme `construire_annees`, sur les familles K3 (`k3` de `construire_graphies`, rang et popularité F2).
 
     Une ligne dont la famille réunit au moins deux orthographes chez ce sexe porte ce nombre en
-    5ᵉ élément (`nombre_orthographes`, comme le panneau des orthographes).
+    5ᵉ élément (`nombre_orthographes`, comme le panneau des orthographes). Le 1er élément est le nom de
+    la famille pour ce sexe (`noms`, cycle Aide au choix : GABRIELLE chez les filles, pas le libellé
+    GABRIEL) ; à défaut, le libellé.
     """
-    return ajouter_orthographes(construire_annees(k3, plancher), nb)
+    annees = ajouter_orthographes(construire_annees(k3, plancher), nb)
+    for sexes in annees.values():
+        for x, lignes in sexes.items():
+            for ligne in lignes:
+                ligne[0] = (noms or {}).get((x, ligne[0]), ligne[0])
+    return annees
 
 
 def construire_index(nat: pd.DataFrame, famille_k3: dict[str, str] | None = None) -> dict[str, list]:
@@ -210,6 +224,9 @@ def construire_meta(millesime: int) -> dict:
                     "effectif_absent": EFFECTIF_ABSENT},
         "graphies": {"defaut": "accents et ponctuation (K2)", "regroupees": "graphie (K3), national",
                      "annee_libelle": ANNEE_LIBELLE},
+        "choix": {"plancher_catalogue": choix.PLANCHER_CATALOGUE, "plancher_tendance": choix.PLANCHER_TENDANCE,
+                  "pas": choix.PAS, "top_decennie": choix.TOP_DECENNIE, "annee_dpt": choix.ANNEE_DPT,
+                  "q_min": choix.Q_MIN, "v_dpt_min": choix.V_DPT_MIN, "annee_nouveau": choix.ANNEE_NOUVEAU},
     }
 
 
@@ -259,9 +276,13 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     for s, obj in graphies.items():
         ecrire(out, f"graphies/nat/{s}.json", obj)
     nb = nombre_orthographes(graphies)
-    for a, obj in construire_annees_k3(k3, nb, PLANCHER_ANNEES_NAT).items():
+    noms = noms_par_sexe(nat, libelle_k3)
+    for a, obj in construire_annees_k3(k3, nb, PLANCHER_ANNEES_NAT, noms).items():
         ecrire(out, f"graphies/annees/{a}.json", obj)
     _log("familles de graphies (K3) nationales", t0)
+    for x, obj in choix.construire_choix(k3, dpt, libelle_k3, noms, ans, nb).items():
+        ecrire(out, f"choix/{x}.json", obj)
+    _log("catalogue de la vue Idées", t0)
     for a, obj in ajouter_orthographes(construire_annees(nat, PLANCHER_ANNEES_NAT), nb, membre_de.get).items():
         ecrire(out, f"annees/nat/{a}.json", obj)
     for lettre, obj in construire_index(nat, membre_de).items():

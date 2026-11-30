@@ -57,6 +57,7 @@ def test_compte_de_fichiers(sortie):
     assert len(list((sortie / "graphies/nat").glob("*.json"))) == SEAUX_NAT
     assert len(list((sortie / "annees/nat").glob("*.json"))) == NB_ANNEES
     assert len(list((sortie / "graphies/annees").glob("*.json"))) == NB_ANNEES
+    assert sorted(p.name for p in (sortie / "choix").glob("*.json")) == ["1.json", "2.json"]
     assert len(list((sortie / "global/dpt").glob("*.json"))) == 101
     assert sorted(p.stem for p in (sortie / "index").glob("*.json")) == list("abcdefghijklmnopqrstuvwxyz")
 
@@ -356,7 +357,9 @@ def test_graphies_regroupees(sortie, lire):
 
 def test_graphies_annees(sortie, lire):
     """Fichiers « année » des familles K3 : classés par rang calculé, plancher, popularité F2 = valeur × N_K3 / T,
-    cohérents avec `graphies/nat` (famille) et `series/nat` (prénom seul), nombre d'orthographes cohérent avec l'index."""
+    cohérents avec `graphies/nat` (famille) et `series/nat` (prénom seul), nombre d'orthographes cohérent avec l'index.
+    Chaque ligne porte le nom de la famille **pour ce sexe** (cycle Aide au choix) : une graphie du même sexe,
+    la clé K3 se retrouve par l'index."""
     g = lire("global/nat.json")["graphies_regroupees"]
     index = {r[0]: r for c in (sortie / "index").glob("*.json") for r in json.loads(c.read_text(encoding="utf-8"))}
     familles = {r[3] for r in index.values() if len(r) == 4}
@@ -373,17 +376,53 @@ def test_graphies_annees(sortie, lire):
             assert [l[2] for l in lignes] == list(range(1, len(lignes) + 1)), (a, x)
             assert all(lignes[i][1] >= lignes[i + 1][1] for i in range(len(lignes) - 1))
             assert lignes[-1][1] >= 20
-            for lib, valeur, rang, indice, *_ in lignes:
-                assert abs(indice - valeur * n / t) <= 0.005 + 1e-9, (a, x, lib)
-            for lib, valeur, rang, indice, *reste in lignes[:60:7] + lignes[-10:]:
+            for nom, valeur, rang, indice, *_ in lignes:
+                assert abs(indice - valeur * n / t) <= 0.005 + 1e-9, (a, x, nom)
+            for nom, valeur, rang, indice, *reste in lignes[:60:7] + lignes[-10:]:
+                lib = index[nom][3] if len(index[nom]) == 4 else nom
                 k = nb_orthographes(lib, x) if lib in familles else 1
-                assert reste == ([k] if k > 1 else []), (a, x, lib)
+                assert reste == ([k] if k > 1 else []), (a, x, nom)
                 if lib in familles:
                     obj = lire(f"graphies/nat/{nom_seau(seau(lib, SEAUX_NAT), SEAUX_NAT)}.json")
-                    assert obj[lib][x]["serie"][a - 1900] == [valeur, rang, indice], (a, x, lib)
+                    assert obj[lib][x]["serie"][a - 1900] == [valeur, rang, indice], (a, x, nom)
+                    assert nom in [m for m, _ in obj[lib][x]["graphies"]], (a, x, nom)   # une graphie du sexe
                 else:                                   # famille d'un seul membre : mêmes effectifs qu'en séparé
-                    assert serie(lire, lib, x)[a - 1900][0] == valeur, (a, x, lib)
+                    assert serie(lire, nom, x)[a - 1900][0] == valeur, (a, x, nom)
     assert sum(1 for l in lire("graphies/annees/2025.json")["1"] if len(l) == 5) > 20
+    noms_2025 = {x: {l[0] for l in lire("graphies/annees/2025.json")[x]} for x in ("1", "2")}
+    assert {"GABRIELLE", "VALENTINE", "MAËLLE"} <= noms_2025["2"] and "GABRIEL" not in noms_2025["2"]
+    assert "JEAN" in noms_2025["1"] and "JEANNE" not in noms_2025["1"]
+
+
+# ---- catalogue de la vue Idées (docs/CHOIX.md) ------------------------------
+
+def test_choix(sortie, lire):
+    """Forme, tri, catalogue, cohérence avec `graphies/nat` et `series/nat`, points de contrôle du banc d'essai."""
+    for x in ("1", "2"):
+        c = lire(f"choix/{x}.json")
+        assert c["debut"] == 1901 and c["pas"] == 5
+        lignes = c["lignes"]
+        assert 4500 < len(lignes) < 5500
+        assert [(-l[1], l[0]) for l in lignes] == sorted((-l[1], l[0]) for l in lignes)
+        assert len({l[0] for l in lignes}) == len(lignes)
+        for cle, v, t, prof, bits, dpt, nb, W, *nom in lignes:
+            assert len(W) == 25 and all(isinstance(w, int) for w in W)
+            assert (t is None) == (v < 20) and set(prof) <= set("irn") and (v >= 20 or prof == "")
+            assert 0 <= bits < 1 << 13 and (dpt == "" or dpt in lire("meta.json")["departements"])
+            assert len(nom) <= 1 and nom != [cle] and nb >= 1
+        for cle, v, *_ in lignes[:400:23]:              # naissances 2025 = celles de la famille (ou du prénom seul)
+            par = lire(f"graphies/nat/{nom_seau(seau(cle, SEAUX_NAT), SEAUX_NAT)}.json").get(cle)
+            pt = par[x]["serie"][-1] if par else serie(lire, cle, x)[-1]
+            assert (pt[0] if pt else 0) == v, (x, cle)
+    g = {l[0]: l for l in lire("choix/1.json")["lignes"]}
+    f = {l[0]: l for l in lire("choix/2.json")["lignes"]}
+    assert g["JEANNE"][8:] == ["JEAN"] and "i" in g["JEANNE"][3]   # JEAN, intemporel
+    assert f["GABRIEL"][8:] == ["GABRIELLE"] and g["MATHÉO"][6] >= 5
+    assert "i" in g["PAUL"][3] and "r" in g["JULES"][3] and "r" in f["LOUISE"][3] and "n" in g["NOAH"][3]
+    assert f["NOLWENN"][5] == "29" and g["GUILHEM"][5] == "66" and g["ENEKO"][5] == "64"
+    assert g["LOUIS"][5] == "" and g["GABRIEL"][3] == ""
+    assert g["GABRIEL"][4] >> 9 & 1 and not g["NOAH"][4] >> 9 & 1      # top 100 des années 1990 : oui, non
+    assert g["MATHÉO"][1] > 1500                                       # famille : MATHÉO + MATTÉO + MATÉO…
 
 
 def test_annees_nat_orthographes(lire):
@@ -414,6 +453,7 @@ def test_meta(meta):
     assert meta["sources"]["parquet"]["sha256"] and meta["sources"]["t35"]["sha256"]
     assert meta["planchers"]["tendances"] == {"nat": [20, 50], "dpt": [10, 20]}
     assert meta["jumeaux"] == {"voisins": 10, "listes": ["courbe", "rythme"], "effectif_absent": 2}
+    assert meta["choix"]["plancher_catalogue"] == 20 and meta["choix"]["q_min"] == 3
     assert "Insee" in meta["attribution"] and "Licence Ouverte" in meta["licence"]
 
 

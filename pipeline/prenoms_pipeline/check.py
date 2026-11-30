@@ -21,6 +21,7 @@ BUDGETS: list[tuple[str, str, float]] = [
     ("jumeaux/nat", r"^jumeaux/nat/[0-9a-f]{2}\.json$", 25),
     ("graphies/nat", r"^graphies/nat/[0-9a-f]{2}\.json$", 35),
     ("graphies/annees", r"^graphies/annees/\d{4}\.json$", 35),
+    ("choix", r"^choix/[12]\.json$", 100),
     ("annees/nat", r"^annees/nat/\d{4}\.json$", 35),
     ("annees/dpt", r"^annees/dpt/[0-9AB]+/\d{4}\.json$", 20),
     ("index", r"^index/[a-z_]\.json$", 35),
@@ -41,6 +42,7 @@ REQUETES = [
     ("vue globale", "global/nat", 1, 8),
     ("jumeaux d'un prénom (1 fichier)", "jumeaux/nat", 1, 25),
     ("graphies regroupées d'un prénom (1 fichier)", "graphies/nat", 1, 35),
+    ("idées (catalogue d'un sexe)", "choix", 1, 100),
 ]
 
 
