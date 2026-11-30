@@ -53,6 +53,9 @@ le 30/11/2026.
 3. **Vue** — regroupement sur les courbes (et top, tendances, similaires
    si retenu), panneau « graphies de ce prénom », phrase en clair,
    maquette avant le code si un nouvel écran apparaît.
+   Maquette `docs/maquette/graphies.html` (30/11/2026, données réelles) :
+   interrupteur sous le graphe, légende « 5 graphies › », trois formes de
+   panneau ; en attente des réponses de Max.
 4. **Recette téléphone, page méthode, `CHANGELOG.md`** — entrée au tag.
 
 **Hors scope assumé** : la sonorité comme notion de « similaire »
