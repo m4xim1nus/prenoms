@@ -1,6 +1,6 @@
 [project]
 name = "prenoms-pipeline"
-version = "1.3.0"
+version = "1.3.1"
 description = "Pipeline Prénoms : du fichier des prénoms Insee (Parquet) aux JSON du site"
 requires-python = ">=3.12"
 license = "MIT"

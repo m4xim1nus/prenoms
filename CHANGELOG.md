@@ -3,6 +3,29 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 Les tags `v*` du dépôt suivent ces versions.
 
+## [1.3.1] — 2026-11-30
+
+Retours de Max sur la 1.3.0.
+
+### Ajouté
+
+- Top et Tendances : le bouton « N orthographes » d'un prénom déplie sous
+  sa ligne le panneau « Les orthographes de… » de la vue Courbes, en
+  orthographes séparées comme regroupées (France entière) ; toucher une
+  orthographe ouvre sa courbe.
+
+### Corrigé
+
+- Les données d'une nouvelle version sont vues tout de suite : chaque JSON
+  est demandé avec le numéro du build. Un navigateur gardait jusqu'à un jour
+  les données de la version précédente avec le nouveau code (réglage de la
+  vue globale sans effet, nouveaux panneaux absents).
+- Orthographes regroupées : deux prénoms d'une même famille (Aurèle et
+  Orel) ne donnent plus deux fois la même courbe.
+- Le nombre d'orthographes affiché est compté par sexe, comme dans le
+  panneau.
+- La dernière année de l'axe du panneau des orthographes n'est plus coupée.
+
 ## [1.3.0] — 2026-11-30
 
 Cycle **Graphies**, suite : règles de regroupement affinées, orthographes

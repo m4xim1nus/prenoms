@@ -94,8 +94,7 @@ le 30/11/2026.
      par sexe) ;
    - année 2025 coupée sur l'axe du panneau.
 
-   Fait en local, à pousser sur le go de Max. Reste la rotation du cycle
-   quand il le fermera.
+   Tag `v1.3.1`. Reste la rotation du cycle quand Max le fermera.
 
 **Hors scope assumé** : la sonorité comme notion de « similaire »
 (troisième liste de la vue Similaires, `[creuser]`) ; la carte d'identité
