@@ -8,14 +8,59 @@ dans `CLAUDE.md` (section *Workflow & docs*).
 
 ## Cycle en cours
 
-Aucun cycle ouvert depuis le tag `v1.1.0` (07/09/2026). Le prochain cycle
-se nomme au tri en lot du `BACKLOG.md` (items `[ ]` et `[creuser]`).
+### Graphies
+
+Traiter les **orthographes d'un même prénom** comme une famille :
+regrouper (MATHÉO, MATTÉO, MATÉO… sur une seule courbe), comparer les
+graphies entre elles (part de chacune dans le temps), classer le top et
+les tendances par famille si on le souhaite. Demandé par Max le 30/11/2026,
+après le « Jerome méga présent puis absent » de la recette du 07/09. Le
+problème est double : les variantes réelles choisies par les parents
+(KYLIAN/KILLIAN), et un **artefact de la source** sur les accents (la
+part des naissances sous une graphie accentuée tombe à 8,9 % en 2010 et
+remonte à 16,9 % en 2012). Items `[→Graphies]` dans `BACKLOG.md`. Ouvert
+le 30/11/2026.
+
+1. **Cadrage : définir « même prénom »** — banc d'essai chiffré sur
+   données réelles (`docs/GRAPHIES.md`, sortie de
+   `pipeline/explo/graphies_candidats.py`) : artefact des accents année
+   par année ; clés de regroupement candidates (accents seuls, ponctuation,
+   graphie légère, sonorité) avec couverture, familles des prénoms tests,
+   faux amis ; effet sur le top 2025 ; popularité d'une famille ; effet sur
+   les mesures qui en dépendent (demi-vie) ; coût en fichiers et en poids.
+   Questions à trancher par Max sur ces sorties, livrable validé avant
+   tout code.
+   **Livré le 30/11/2026, tranché par Max** (`docs/GRAPHIES.md` §4) : K2
+   (accents et ponctuation) fusionné partout, K3 derrière un interrupteur
+   « regrouper les graphies », nom = graphie dominante depuis 2012,
+   popularité **F2 partout** (`N` compté en familles, ce qui corrige une
+   surestimation de 11 à 15 % de toutes les popularités après 2010), K3 en
+   national seulement.
+2. **Pipeline** — popularité recalculée sur les familles K2 depuis les
+   effectifs (jamais depuis des popularités arrondies), en France et par
+   département ; séries de familles K3 précalculées en national (+256
+   fichiers) ; étiquette de famille dans l'index ; voisins Similaires
+   recalculés sur les familles K2 ; `N_K2` (et `N_K3` en national) dans
+   les fichiers `global`. Tests : contrôles C1-C6 de `GRAPHIES.md` §I
+   (prénom moyen = 1, clés emboîtées), aucune graphie orpheline, une
+   graphie dans une seule famille, nouveaux points de contrôle (GABRIEL
+   2025 = 92,83), budgets ; SPEC §2 amendée.
+3. **Vue** — regroupement sur les courbes (et top, tendances, similaires
+   si retenu), panneau « graphies de ce prénom », phrase en clair,
+   maquette avant le code si un nouvel écran apparaît.
+4. **Recette téléphone, page méthode, `CHANGELOG.md`** — entrée au tag.
+
+**Hors scope assumé** : la sonorité comme notion de « similaire »
+(troisième liste de la vue Similaires, `[creuser]`) ; la carte d'identité
+d'un prénom (demi-vie, pic), qui attend ce cycle pour ne pas mesurer des
+artefacts.
 
 ## Prochains cycles
 
-Aucun cycle nommé. Candidats en `[creuser]` dans `BACKLOG.md` : régions,
-carte par département d'un prénom, export PNG, variantes orthographiques
-comparées, fenêtre de zoom dans l'URL partagée.
+Aucun cycle nommé. Candidats en `[creuser]` dans `BACKLOG.md` : aide au
+choix (entrée multiple, filtres de profil), carte d'identité d'un prénom,
+carte animée par département, régions, export PNG, fenêtre de zoom dans
+l'URL partagée.
 
 ## Cycles livrés
 

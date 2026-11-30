@@ -16,17 +16,47 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 ---
 
+## Cycle Graphies
+
+- [→Graphies] Gérer les différentes orthographes d'un même prénom :
+  regrouper, comparer, statistiques internes à la famille (part de chaque
+  graphie dans le temps) (user:moi, 2026-11-30)
+- [→Graphies] Le fichier Insee sépare `JEROME` (sans accents, 13 050
+  naissances en 1974, absent en 2025) et `JÉRÔME` (1 500 en 1974, 5 en
+  2025) ; les listes de voisins et les courbes les traitent comme deux
+  prénoms, ce qui surprend (« Jerome méga présent puis absent »)
+  (user:moi, 2026-09-07). Mesuré le 30/11 : la part des naissances sous
+  une graphie accentuée passe de 10,4 % en 2008 à 8,9 % en 2010 puis
+  16,9 % en 2012 (CLEMENT 0 → 1 210 → 535, LEA 5 → 1 900 → 755) ; les
+  accents sont en partie un artefact de la source, pas un choix des
+  parents (claude, 2026-11-30)
+- [→Graphies] Comparaison d'un prénom avec ses variantes orthographiques
+  (LÉA/LEA) : l'index en montre l'ampleur, 4 750 formes normalisées pour
+  10 453 prénoms ; recoupe le cycle Jumeaux (`docs/SPEC.md` §7,
+  2026-09-04). Mesuré le 30/11 : clé « accents » = 4 904 familles à ≥ 2
+  graphies, 1,4 M naissances hors graphie dominante ; clé phonétique
+  simple (h muet, lettres doublées, y→i, ph→f) = 9 008 familles, 5,2 M
+  naissances ; en 2025, la famille ALYA/ALIYAH/AALIYAH (21 graphies)
+  passerait 2ᵉ chez les filles (claude, 2026-11-30)
+- [→Graphies] Banc d'essai chiffré des clés de regroupement avant tout
+  code (`docs/GRAPHIES.md`, `pipeline/explo/graphies_candidats.py`)
+  (claude, 2026-11-30)
+
 ## À trier
 
 - [ ] Recette automatisée : la copie du lien (`navigator.clipboard`) sur
   téléphone et le département Mayotte (données dès 2012) n'ont été vérifiés
   qu'à la main (claude, 2026-09-04)
-
-- [ ] Graphies : le fichier Insee sépare `JEROME` (sans accents, 13 050
-  naissances en 1974, absent en 2025) et `JÉRÔME` (1 500 en 1974, 5 en
-  2025) ; les listes de voisins et les courbes les traitent comme deux
-  prénoms, ce qui surprend (« Jerome méga présent puis absent »). Rejoint
-  l'item `[creuser]` variantes orthographiques (user:moi, 2026-09-07)
+- [ ] Vue globale : part du top 10 par sexe (garçons 43,9 % en 1950,
+  25,7 % en 1981, 10,7 % en 2025 ; filles 31,4 % → 8,7 %) et nombre de
+  prénoms nouveaux par an (première apparition dans le fichier : 1 012 en
+  2015, 722 en 2025). Deux « signatures » de la vidéo Fouloscopie
+  (diversification, « mutations ») ; se calcule sur les fichiers existants
+  (claude, 2026-11-30)
+- [ ] Page méthode, « pour aller plus loin » : blog de Baptiste Coulmont,
+  Hahn & Bentley 2003 (dérive culturelle), Berger & Le Mens 2009 (feu de
+  paille), Newberry & Plotkin 2022 (prénoms et races de chiens), cités par
+  la vidéo Fouloscopie (claude, 2026-11-30)
 - [ ] En-tête « 125 ans de prénoms en France » : sous-titre posé par claude
   pour « mieux marketer » le titre ; Max à valider ou remplacer (claude,
   2026-09-07)
@@ -35,7 +65,36 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 - [creuser] Jumeaux de plusieurs prénoms (voisins communs) : la fusion des
   listes stockées suffit si elles font 20 (`docs/JUMEAUX.md` §3, section F) ;
-  gardé pour un autre cycle ou module (user:moi, 2026-09-06)
+  gardé pour un autre cycle ou module (user:moi, 2026-09-06) ; redemandé
+  comme aide au choix (« je donne des prénoms, on m'en propose des
+  similaires ») (user:moi, 2026-11-30)
+- [creuser] Aide au choix par filtres de profil sur les données
+  existantes : « rare mais pas trop » (entre X et Y naissances en 2025),
+  « en décollage », « intemporel » (popularité stable sur le siècle), « pas
+  celui de ma génération » (user:moi, 2026-11-30)
+- [creuser] Troisième notion de « similaire » : la sonorité (même
+  terminaison -ine, -o, -an ; longueur ; initiale). Écartée du cycle Jumeaux
+  faute de source fiable ; une règle sur la forme normalisée suffirait
+  peut-être (user:moi, 2026-11-30)
+- [creuser] « Similaire » par profil géographique : parts par département
+  proches (NOLWENN en Bretagne, GUILHEM dans le Sud-Ouest) (claude,
+  2026-11-30)
+- [creuser] Carte d'identité d'un prénom : année du pic, demi-vie (années
+  du pic à la moitié), vitesse de montée et de descente (« feu de paille »,
+  Berger & Le Mens 2009). Médiane mesurée : 9-10 ans pour les pics ≥ 500 ;
+  **dépend de Graphies** (CLEMENT et LEA ont une demi-vie d'un an en 2011,
+  pur artefact d'accents) (claude, 2026-11-30, vidéo Fouloscopie)
+- [creuser] Liste « en décollage » : prénoms dans la zone où la croissance
+  d'une année à l'autre est la plus forte (≈ 30 à 1 000 naissances selon
+  la vidéo). À mesurer en popularité, pas en effectifs : en effectifs bruts
+  2000-2025, toutes les tranches baissent avec la natalité (claude,
+  2026-11-30, vidéo Fouloscopie)
+- [creuser] Revenants : prénoms à deux pics de popularité (JULES, ALICE)
+  (claude, 2026-11-30, vidéo Fouloscopie)
+- [creuser] Âge des porteurs vivants d'un prénom (« les Jean-Claude ont
+  75 ans ») : demande le fichier des personnes décédées de l'Insee (open
+  data, prénoms, dates de naissance et de décès), nouvelle source lourde
+  (claude, 2026-11-30, vidéo Fouloscopie)
 - [creuser] Jumeaux par département : Paris lisible, petits départements =
   bruit, ≈ 9,5 Mo bruts par liste de 10 pour les couples de cumul ≥ 100
   (`docs/JUMEAUX.md` §3, section G) ; France seule en v1 (user:moi,
@@ -43,12 +102,11 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 - [creuser] Régions comme zone intermédiaire entre France et département
   (`docs/PLAN.md` post-v1, 2026-09-04)
 - [creuser] Carte par département d'un prénom donné, le fichier s'y prête
-  (`docs/PLAN.md` post-v1, 2026-09-04)
+  (`docs/PLAN.md` post-v1, 2026-09-04) ; **animée dans le temps**, elle
+  montrerait la diffusion de proche en proche (STÉPHANE depuis la
+  Seine-Maritime dans les années 1950, LOÏC qui glisse vers le sud-est)
+  (claude, 2026-11-30, vidéo Fouloscopie)
 - [creuser] Export PNG d'un graphe (`docs/PLAN.md` post-v1, 2026-09-04)
-- [creuser] Comparaison d'un prénom avec ses variantes orthographiques
-  (LÉA/LEA) : l'index en montre l'ampleur, 4 750 formes normalisées pour
-  10 453 prénoms ; recoupe le cycle Jumeaux (`docs/SPEC.md` §7,
-  2026-09-04)
 - [creuser] Fenêtre de zoom dans l'URL partagée ; tranché hors URL le
   2026-09-05 (un lien montre toute la période), à rouvrir seulement si le
   partage d'une plage manque à quelqu'un (`docs/PLAN.md` post-v1)

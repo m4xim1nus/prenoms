@@ -69,6 +69,9 @@ données réelles** et un livrable court validé par Max avant tout code
    `docs/JUMEAUX.md` — banc d'essai chiffré des définitions de « prénoms
    jumeaux » (cycle Jumeaux), sortie de
    `pipeline/explo/jumeaux_candidats.py`, décisions de Max en §4.
+   `docs/GRAPHIES.md` — banc d'essai chiffré des clés de regroupement des
+   graphies d'un même prénom (cycle Graphies), sortie de
+   `pipeline/explo/graphies_candidats.py`, questions à Max en §4.
 6. `docs/archive/PHASE2.md` à `PHASE5.md` — journaux des phases de la v1,
    figés (décisions datées, recettes, rapports de poids). À consulter pour
    le « pourquoi » d'une décision, pas pour l'état du projet.
@@ -86,11 +89,12 @@ données réelles** et un livrable court validé par Max avant tout code
   (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*, celui du
   cycle Jumeaux (06-07/09/2026, vue **Similaires**, menu téléphone, 8
   voisins affichés sur 10 stockés) dans *Cycles livrés*.
-- **Aucun cycle en cours** : le prochain se nomme au tri en lot du
-  `BACKLOG.md`.
+- **Cycle en cours : Graphies** (ouvert le 30/11/2026) : regrouper les
+  orthographes d'un même prénom. Étape 1, banc d'essai `docs/GRAPHIES.md`
+  livré, en attente des décisions de Max (§4).
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
-  les CSV) et cycle Jumeaux (`jumeaux_candidats.py`, lit le Parquet) ; ce
-  ne sont pas le pipeline.
+  les CSV), cycles Jumeaux et Graphies (`jumeaux_candidats.py`,
+  `graphies_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.
 
 ## Commandes
 
