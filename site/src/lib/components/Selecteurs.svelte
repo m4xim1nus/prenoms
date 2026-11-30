@@ -12,8 +12,11 @@
     onsexe: (s: Sexe) => void;
     onzone: (z: Zone) => void;
     onn?: (n: number) => void;
+    /** Réglage « Orthographes » (cycle Graphies) : proposé en France entière seulement. */
+    regroupe?: boolean;
+    onregroupe?: (regroupe: boolean) => void;
   }
-  let { sexe, zone, listes, n, onsexe, onzone, onn }: Props = $props();
+  let { sexe, zone, listes, n, onsexe, onzone, onn, regroupe, onregroupe }: Props = $props();
   const optionsSexe = SEXES.map((s) => ({ valeur: s, nom: NOM_SEXE[s] }));
 </script>
 
@@ -28,9 +31,28 @@
       onchange={(v) => onn(Number(v))}
     />
   {/if}
+  {#if onregroupe && zone === null}
+    <span class="orthographes">
+      <span class="sourdine">Orthographes</span>
+      <Segment
+        nom="Orthographes"
+        options={[
+          { valeur: 'separees', nom: 'Séparées' },
+          { valeur: 'regroupees', nom: 'Regroupées' }
+        ]}
+        valeur={regroupe ? 'regroupees' : 'separees'}
+        onchange={(v) => onregroupe(v === 'regroupees')}
+      />
+    </span>
+  {/if}
 </div>
 
 <style>
+  .orthographes {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
   .selecteurs {
     display: flex;
     flex-wrap: wrap;

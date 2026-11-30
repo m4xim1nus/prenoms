@@ -93,12 +93,18 @@ describe('courbes', () => {
 
 describe('top', () => {
   it('défauts et bornes', () => {
-    expect(lireTop(sp(''))).toEqual({ annee: 2025, sexe: null, dpt: null, n: null });
+    expect(lireTop(sp(''))).toEqual({
+      annee: 2025,
+      sexe: null,
+      dpt: null,
+      n: null,
+      regroupe: false
+    });
     expect(lireTop(sp('a=1850')).annee).toBe(2025);
     expect(lireTop(sp('a=1950&n=50&s=1')).annee).toBe(1950);
-    expect(ecrireTop({ annee: 1950, sexe: '1', dpt: null, n: 50 }).toString()).toBe(
-      'a=1950&s=1&n=50'
-    );
+    expect(
+      ecrireTop({ annee: 1950, sexe: '1', dpt: null, n: 50, regroupe: false }).toString()
+    ).toBe('a=1950&s=1&n=50');
     expect(ecrireTop(lireTop(sp(''))).toString()).toBe('');
   });
 });
@@ -127,6 +133,32 @@ describe('jumeaux', () => {
     expect(decodeURIComponent(q)).toBe('p=léa&s=2');
     expect(lireJumeaux(new URLSearchParams(q))).toEqual(e);
     expect(ecrireJumeaux({ prenom: null, sexe: null }).toString()).toBe('');
+  });
+});
+
+describe('orthographes regroupées (g=1)', () => {
+  it('se lit et s’écrit dans Top et Tendances, absent par défaut', () => {
+    expect(lireTop(sp('g=1&s=1')).regroupe).toBe(true);
+    expect(lireTop(sp('g=0')).regroupe).toBe(false);
+    expect(ecrireTop(lireTop(sp('a=1950&s=1&g=1'))).toString()).toBe('a=1950&s=1&g=1');
+    expect(lireTendances(sp('g=1')).regroupe).toBe(true);
+    expect(ecrireTendances(lireTendances(sp('sens=baisses&g=1'))).toString()).toBe(
+      'sens=baisses&g=1'
+    );
+    expect(ecrireTendances(lireTendances(sp(''))).toString()).toBe('');
+  });
+  it('n’est jamais recopié d’un onglet à l’autre : chaque vue garde le sien', () => {
+    expect(lienVue(sp('g=1&s=2'), '/top', sp('g=1&a=1950'))).toBe('/top?g=1&a=1950&s=2');
+    expect(lienVue(sp('g=1&s=2'), '/top')).toBe('/top?s=2');
+  });
+  it('lienCourbe : la vue d’origine impose son réglage', () => {
+    expect(decodeURIComponent(lienCourbe('LÉA', '2', null, null, true))).toBe('/?p=léa&s=2&g=1');
+    expect(decodeURIComponent(lienCourbe('LÉA', '2', null, sp('p=emma&g=1'), false))).toBe(
+      '/?p=emma,léa&s=2'
+    );
+    expect(decodeURIComponent(lienCourbe('LÉA', '2', null, sp('p=emma&g=1')))).toBe(
+      '/?p=emma,léa&s=2&g=1'
+    );
   });
 });
 

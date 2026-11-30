@@ -24,8 +24,13 @@ export type JumeauxPrenom = Partial<Record<Sexe, VoisinsSexe>>;
 /** Un fichier `jumeaux/nat/{seau}.json`, même seau que `series/nat`. */
 export type SeauJumeaux = Record<string, JumeauxPrenom>;
 
-/** Une ligne d'un fichier « année », triée par rang. */
-export type LigneAnnee = [prenom: string, valeur: number, rang: number, indice: number];
+/**
+ * Une ligne d'un fichier « année », triée par rang. Dans `graphies/annees` (familles K3), la
+ * ligne d'une famille de plusieurs orthographes porte en 5ᵉ élément leur nombre.
+ */
+export type LigneAnnee =
+  | [prenom: string, valeur: number, rang: number, indice: number]
+  | [prenom: string, valeur: number, rang: number, indice: number, orthographes: number];
 export type FichierAnnee = Record<Sexe, LigneAnnee[]>;
 
 /**
