@@ -45,6 +45,11 @@ le 30/11/2026.
    (prénom moyen = 1, clés emboîtées), aucune graphie orpheline, une
    graphie dans une seule famille, nouveaux points de contrôle (GABRIEL
    2025 = 92,83), budgets ; SPEC §2 amendée.
+   **Fait le 30/11/2026** : `prenoms_pipeline/graphies.py`, 42 977
+   familles K2, 7 039 familles K3 dans `graphies/nat` (14 ko gz au pire),
+   16 869 fichiers ; 89 tests pytest (dont 10 nouveaux), build
+   déterministe. Côté site, compatibilité seulement : les anciens liens
+   (`?p=jerome`) sont réécrits vers le libellé de la famille (`jérôme`).
 3. **Vue** — regroupement sur les courbes (et top, tendances, similaires
    si retenu), panneau « graphies de ce prénom », phrase en clair,
    maquette avant le code si un nouvel écran apparaît.

@@ -85,13 +85,15 @@ données réelles** et un livrable court validé par Max avant tout code
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
   chaque push sur `main`, GitHub Actions ne fait que les tests. 16 613 JSON
-  (60 Mo gz) ; 66 tests pytest, 64 tests vitest. Le détail des phases 0-5
-  (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*, celui du
-  cycle Jumeaux (06-07/09/2026, vue **Similaires**, menu téléphone, 8
+  en ligne (16 869 avec le cycle Graphies, 60 Mo gz) ; 89 tests pytest, 64
+  tests vitest. Le détail des phases 0-5 (04-05/09/2026) est dans
+  `ROADMAP.md` *Historique pré-1.0*, celui du cycle Jumeaux (06-07/09/2026, vue **Similaires**, menu téléphone, 8
   voisins affichés sur 10 stockés) dans *Cycles livrés*.
 - **Cycle en cours : Graphies** (ouvert le 30/11/2026) : regrouper les
-  orthographes d'un même prénom. Étape 1, banc d'essai `docs/GRAPHIES.md`
-  livré, en attente des décisions de Max (§4).
+  orthographes d'un même prénom. Étape 1 (banc d'essai `docs/GRAPHIES.md`,
+  tranché par Max) et étape 2 (pipeline : fusion K2, popularité F2,
+  `graphies/nat`) faites ; étape 3, la vue, à venir. Les commits du cycle
+  restent locaux jusqu'à la recette.
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV), cycles Jumeaux et Graphies (`jumeaux_candidats.py`,
   `graphies_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.
@@ -122,7 +124,8 @@ tableau de bord Cloudflare). `bash build.sh` rejoue la même chose en local.
 Package `pipeline/prenoms_pipeline/` : `sources.py` (URL, sha256, dates
 épinglés par millésime), `load.py` (Parquet niveaux FRANCE/DEP, T35 champ
 FM), `indice.py`, `hashing.py` (crc32, seaux), `normalise.py`,
-`departements.py` (101 noms), `jumeaux.py` (voisins « même courbe » et
+`departements.py` (101 noms), `graphies.py` (clés K2/K3, libellés,
+fusion des familles, `docs/GRAPHIES.md`), `jumeaux.py` (voisins « même courbe » et
 « même rythme », toutes paires numpy, `docs/JUMEAUX.md` §5), `build.py` (une
 fonction pure par famille de fichiers, écriture département par
 département), `check.py` (budgets SPEC §2), `cli.py`. Python 3.12 via uv,
@@ -160,6 +163,14 @@ toutes prérendues, état dans l'URL). Svelte 5 runes partout, D3 déclaratif (p
   l'année » (du département, si département). Par sexe des deux côtés,
   aucune estimation des prénoms rares ; un indice départemental ne se compare
   pas au national. Détail `docs/FONCTIONS.md` §3.
+- **Graphies (Max, 30/11/2026, détail `docs/GRAPHIES.md`)** : les graphies
+  qui ne diffèrent que par les accents ou la ponctuation (K2) sont
+  fusionnées partout dès la lecture (artefact de la source en 2010-2012) ;
+  un « prénom » des JSON est une famille K2, nommée par sa graphie la plus
+  donnée depuis 2012 ; la popularité se calcule sur les familles (`N`
+  compté en familles, « F2 partout »). Regroupement plus large K3 (h muet,
+  y → i, lettres doublées) au choix, national seulement
+  (`graphies/nat/{seau}.json`).
 - **Série de l'état civil (Insee T35)** : information de couverture
   seulement, jamais en dénominateur (le fichier couvre 49 % des naissances de
   1901, ≈ 100 % après 1946).

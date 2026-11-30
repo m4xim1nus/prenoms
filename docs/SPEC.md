@@ -33,27 +33,34 @@ Insee (Parquet + T35)  →  pipeline/ (Python)  →  site/static/data/2025/*.jso
 ## 2. Données : les fichiers JSON
 
 Conventions : JSON compact (pas d'espaces), UTF-8, clés = prénoms **tels
-que l'Insee les écrit** (majuscules accentuées, `LÉA`, `JEAN-PIERRE`) ; les
+que l'Insee les écrit** (majuscules accentuées, `LÉA`, `JEAN-PIERRE`) ;
+**depuis le cycle Graphies (30/11/2026), un « prénom » est une famille K2** :
+les graphies qui ne diffèrent que par les accents ou la ponctuation
+(JÉRÔME/JEROME, LÉO-PAUL/LÉOPAUL) sont additionnées dès la lecture, et la
+clé est le libellé de la famille, sa graphie la plus donnée depuis 2012
+(`docs/GRAPHIES.md` §4, `pipeline/prenoms_pipeline/graphies.py`) ; les
 sexes sont les chaînes `"1"` (garçons) et `"2"` (filles) ; les années sont
 implicites (case 0 = 1900) dans les séries, explicites ailleurs ; `indice`
 est arrondi à 2 décimales ; **une absence est `null`, jamais 0** (moins de
 3 naissances). Les effectifs sont ceux du fichier (arrondis au multiple de 5,
-minimum 5) ; `rang` est le rang Insee.
+minimum 5) ; `rang` est le rang Insee là où rien n'a fusionné, sinon la
+position par effectif décroissant puis meilleur rang Insee des graphies.
 
 | Fichier | Contenu | Fichiers | Poids gz max mesuré | Budget gz |
 |---|---|---|---|---|
 | `meta.json` | millésime, date, sha256 des sources, années min/max, départements (code → nom), planchers, tailles de listes | 1 | ≈ 3 ko | 10 ko |
 | `series/nat/{seau}.json` | `{prenom: {sexe: [[valeur, rang, indice] \| null] × 126}}` ; `seau` = crc32(prenom) mod 256, deux chiffres hexadécimaux `00`…`ff` | 256 | 27 ko | 35 ko |
 | `series/dpt/{dpt}/{seau}.json` | même forme ; `seau` = crc32(prenom) mod 32, `00`…`1f` ; Mayotte a ses 126 cases, `null` avant 2012 | 3 232 | 30 ko | 40 ko |
-| `jumeaux/nat/{seau}.json` | `{prenom: {sexe: {"courbe": [prenom × 10], "rythme": [prenom × 10]}}}` ; même `seau` que `series/nat` ; voisins du même sexe, noms seuls dans l'ordre, définitions dans `docs/JUMEAUX.md` §1 et §4. **Ajouté au cycle Jumeaux (06/09/2026)** | 256 | 19 ko | 25 ko |
+| `jumeaux/nat/{seau}.json` | `{prenom: {sexe: {"courbe": [prenom × 10], "rythme": [prenom × 10]}}}` ; même `seau` que `series/nat` ; voisins du même sexe, noms seuls dans l'ordre, définitions dans `docs/JUMEAUX.md` §1 et §4. **Ajouté au cycle Jumeaux (06/09/2026)** ; calculé sur les familles K2 depuis le cycle Graphies | 256 | 16 ko | 25 ko |
+| `graphies/nat/{seau}.json` | `{libellé K3: {sexe: {"serie": [[valeur, rang, indice] \| null] × 126, "graphies": [[prénom, [valeur \| null] × 126], …]}}}` ; familles K3 (h muet, y → i, lettres doublées, `docs/GRAPHIES.md` §2) d'au moins deux prénoms K2, France entière ; `seau` = crc32(libellé) mod 256 ; `serie` avec rang et popularité calculés sur les familles K3 ; `graphies` = effectif de chaque membre du même sexe, par cumul décroissant. **Ajouté au cycle Graphies (30/11/2026)** | 256 | 14 ko | 35 ko |
 | `annees/nat/{annee}.json` | `{sexe: [[prenom, valeur, rang, indice], …]}` trié par `rang`, **prénoms d'effectif ≥ 20 seulement** (plancher de début des tendances ; les tops ≤ 200 et les tendances n'y perdent rien) | 126 | 28 ko | 35 ko |
 | `annees/dpt/{dpt}/{annee}.json` | même forme, **tous les prénoms** du département (14 ko max, et un top 100 dans un petit département a besoin des effectifs 5) ; Mayotte : 2012-2025 seulement | 12 614 | 14 ko | 20 ko |
-| `index/{lettre}.json` | `[[prenom, cumul garçons, cumul filles], …]` trié par cumul total décroissant ; `lettre` = première lettre du prénom normalisé (`a`…`z`, sinon `_`) ; construit depuis le fichier national, **pas** depuis la liste Insee (135 k couples sans série) | ≤ 27 | 26 ko | 35 ko |
-| `global/nat.json` | `{"1": [[annee, T, N], …], "2": […], "etat_civil": {"1": [[annee, naissances], …], "2": […]}}` (T35, 1901-2024) | 1 | 2 ko | 5 ko |
+| `index/{lettre}.json` | `[[prenom, cumul garçons, cumul filles(, libellé K3)], …]` (4ᵉ élément si le prénom appartient à une famille de `graphies/nat`) trié par cumul total décroissant ; `lettre` = première lettre du prénom normalisé (`a`…`z`, sinon `_`) ; construit depuis le fichier national, **pas** depuis la liste Insee (135 k couples sans série) | ≤ 27 | 26 ko | 35 ko |
+| `global/nat.json` | `{"1": [[annee, T, N], …], "2": […], "etat_civil": {"1": [[annee, naissances], …], "2": […]}, "graphies_regroupees": {"1": [[annee, T, N_K3], …], "2": […]}}` (T35, 1901-2024 ; `N` compte les familles K2, `N_K3` les familles K3) | 1 | 5 ko | 8 ko |
 | `global/dpt/{dpt}.json` | `{"1": [[annee, T, N], …], "2": […]}` | 101 | 2 ko | 5 ko |
 
-Total : **16 613 fichiers** (16 357 à la v1, plus 256 au cycle Jumeaux ;
-limite Cloudflare Pages : 20 000, marge 3 400 ; le site lui-même en ajoute
+Total : **16 869 fichiers** (16 357 à la v1, plus 256 au cycle Jumeaux,
+plus 256 au cycle Graphies ; limite Cloudflare Pages : 20 000, marge 3 100 ; le site lui-même en ajoute
 quelques dizaines), ≈ 60 Mo gz. Le
 hachage est le `crc32` de zlib sur le prénom encodé en UTF-8 ; vecteurs de
 test partagés pipeline / site : `LOUISE` → 121853563 (seau nat `7b`, dpt
@@ -74,9 +81,16 @@ dépasse son budget ou si le nombre de fichiers dépasse 18 000.
 
 - `indice = valeur / (T / N)` avec `T` = somme des `valeur` et `N` = nombre
   de prénoms diffusés, pour le sexe, l'année **et la zone**
-  (`FONCTIONS.md` §3). Points de contrôle testés : GABRIEL 2025 France =
-  102,98 ; GABRIEL 2025 Paris = 17,8 ; LOUISE 2025 = 80,09 ; MARIE 1950 =
-  105,68.
+  (`FONCTIONS.md` §3). **Depuis le cycle Graphies (décision de Max du
+  30/11/2026, « F2 partout »)**, `valeur` et `N` portent sur les familles
+  K2 (et K3 dans `graphies/nat`, avec `N_K3`) : la popularité se calcule
+  après fusion, depuis les effectifs, jamais en additionnant des
+  popularités arrondies. Cela corrige une surestimation de 11 % (garçons)
+  à 15 % (filles) de toutes les popularités après 2010, due aux doublons
+  sans accents (`docs/GRAPHIES.md` §3 et §I). Points de contrôle testés :
+  GABRIEL 2025 France = 92,83 (102,98 avant) ; GABRIEL 2025 Paris = 17,01
+  (17,82) ; LOUISE 2025 = 70,59 (80,09) ; MARIE 1950 = 102,89 (105,68) ;
+  JÉRÔME 1974 = 82,33 (8,69 pour la seule graphie accentuée).
 - Normalisation d'un prénom pour l'index et la recherche : NFD, suppression
   des marques diacritiques, minuscules (`LÉA` → `lea`). Même fonction dans
   le site (`normalise.ts`), testée sur les mêmes vecteurs.

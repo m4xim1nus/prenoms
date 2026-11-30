@@ -26,12 +26,15 @@ def serie(lire, prenom, sexe, dpt=None):
 
 
 # ---- points de contrôle de l'indice (SPEC §2) ------------------------------
+# Popularité F2 sur les familles K2 (docs/GRAPHIES.md §I, 30/11/2026) ; avant le cycle Graphies :
+# GABRIEL 2025 = 102,98, Paris 17,82, LOUISE 2025 = 80,09, MARIE 1950 = 105,68.
 
 @pytest.mark.parametrize("prenom, sexe, annee, dpt, attendu", [
-    ("GABRIEL", "1", 2025, None, 102.98),
-    ("GABRIEL", "1", 2025, "75", 17.82),   # 17,8 dans la spec (arrondi à une décimale)
-    ("LOUISE", "2", 2025, None, 80.09),
-    ("MARIE", "2", 1950, None, 105.68),
+    ("GABRIEL", "1", 2025, None, 92.83),
+    ("GABRIEL", "1", 2025, "75", 17.01),
+    ("LOUISE", "2", 2025, None, 70.59),
+    ("MARIE", "2", 1950, None, 102.89),
+    ("JÉRÔME", "1", 1974, None, 82.33),    # famille JÉRÔME + JEROME + … (8,69 pour JÉRÔME seul)
 ])
 def test_points_de_controle(lire, prenom, sexe, annee, dpt, attendu):
     assert serie(lire, prenom, sexe, dpt)[annee - 1900][2] == attendu
@@ -51,6 +54,7 @@ def test_compte_de_fichiers(sortie):
     assert len(list((sortie / "series/nat").glob("*.json"))) == SEAUX_NAT
     assert len(list((sortie / "series/dpt").glob("*/*.json"))) == 101 * SEAUX_DPT
     assert len(list((sortie / "jumeaux/nat").glob("*.json"))) == SEAUX_NAT
+    assert len(list((sortie / "graphies/nat").glob("*.json"))) == SEAUX_NAT
     assert len(list((sortie / "annees/nat").glob("*.json"))) == NB_ANNEES
     assert len(list((sortie / "global/dpt").glob("*.json"))) == 101
     assert sorted(p.stem for p in (sortie / "index").glob("*.json")) == list("abcdefghijklmnopqrstuvwxyz")
@@ -77,7 +81,7 @@ def test_series_nat_forme(sortie):
                     if pt is not None:
                         v, r, i = pt
                         assert v >= 5 and v % 5 == 0 and r >= 1 and i > 0
-    assert couples > 50_000
+    assert couples > 45_000      # 52 340 graphies Insee, 45 996 familles K2 (cycle Graphies)
 
 
 def test_series_dpt_echantillon(sortie):
@@ -140,12 +144,12 @@ def test_jumeaux_forme_et_sans_orphelin(sortie):
 @pytest.mark.parametrize("prenom, sexe, courbe, rythme", [
     ("JEAN", "1", ["PIERRE", "FRANÇOIS"], ["ROBERT", "ROLLAND"]),
     ("GABRIEL", "1", ["VICTOR", "ANTOINE"], ["AUGUSTIN", "LÉANDRE"]),
-    ("LOUISE", "2", ["ALICE", "JULIETTE"], ["GABRIELLE", "LÉONIE"]),
+    ("LOUISE", "2", ["ALICE", "JULIETTE"], ["GABRIELLE", "CÉLESTINE"]),   # LÉONIE avant la fusion K2
     ("NATHALIE", "2", ["FLORENCE", "VALÉRIE"], ["VALÉRIE", "CHRISTÈLE"]),
     ("CAMILLE", "2", ["MATHILDE", "CHARLOTTE"], ["ANAÏS", "JUSTINE"]),
 ])
 def test_jumeaux_points_de_controle(lire, prenom, sexe, courbe, rythme):
-    """Têtes de liste de docs/JUMEAUX.md section A (candidats A et C)."""
+    """Têtes de liste de docs/JUMEAUX.md section A (candidats A et C), recalculées sur les familles K2."""
     j = lire(f"jumeaux/nat/{nom_seau(seau(prenom, SEAUX_NAT), SEAUX_NAT)}.json")[prenom][sexe]
     assert j["courbe"][:2] == courbe and j["rythme"][:2] == rythme
 
@@ -202,6 +206,21 @@ def test_top_2025_coherent_avec_le_parquet(lire, parquet):
         g = nat[(nat["sexe"] == sexe) & (nat["annee"] == 2025)].sort_values("rang")
         assert [l[0] for l in obj[sexe][:20]] == g["prenom"].head(20).tolist()
     assert obj["1"][0][0] == "GABRIEL" and obj["1"][0][2] == 1
+    assert obj["1"][1][0] == "LÉO"            # LÉO + LEO passe NOAH (3ᵉ en graphies Insee)
+
+
+def test_rang_insee_garde_hors_fusion(lire, parquet_brut):
+    """Règle dure 4 : entre deux familles d'une seule graphie, l'ordre du top est celui du rang Insee."""
+    from prenoms_pipeline.graphies import cle_k2
+    nat, _ = parquet_brut
+    for annee in (1950, 2025):
+        obj = lire(f"annees/nat/{annee}.json")
+        for sexe in ("1", "2"):
+            g = nat[(nat["sexe"] == sexe) & (nat["annee"] == annee)]
+            cle = g["prenom"].map(cle_k2)
+            seules = g[cle.map(cle.value_counts()) == 1].set_index("prenom")["rang"]
+            rangs_insee = [seules[l[0]] for l in obj[sexe] if l[0] in seules]
+            assert rangs_insee == sorted(rangs_insee), (annee, sexe)
 
 
 # ---- index ------------------------------------------------------------------
@@ -209,7 +228,7 @@ def test_top_2025_coherent_avec_le_parquet(lire, parquet):
 def test_index_sans_orphelin(sortie):
     index = {}
     for chemin in (sortie / "index").glob("*.json"):
-        for prenom, g, f in json.loads(chemin.read_text(encoding="utf-8")):
+        for prenom, g, f, *_ in json.loads(chemin.read_text(encoding="utf-8")):
             assert lettre_index(prenom) == chemin.stem
             assert prenom not in index
             index[prenom] = (g, f)
@@ -224,7 +243,7 @@ def test_index_sans_orphelin(sortie):
 
 def test_index_trie_par_cumul(lire):
     l = lire("index/m.json")
-    totaux = [g + f for _, g, f in l]
+    totaux = [g + f for _, g, f, *_ in l]
     assert totaux == sorted(totaux, reverse=True)
     assert l[0][0] == "MARIE"
 
@@ -234,7 +253,7 @@ def test_index_trie_par_cumul(lire):
 def test_global_nat(lire, parquet):
     nat, _ = parquet
     g = lire("global/nat.json")
-    assert set(g) == {"1", "2", "etat_civil"}
+    assert set(g) == {"1", "2", "etat_civil", "graphies_regroupees"}
     for sexe in ("1", "2"):
         assert [l[0] for l in g[sexe]] == ANNEES
         s = nat[nat["sexe"] == sexe].groupby("annee")["valeur"].agg(["sum", "size"])
@@ -259,6 +278,67 @@ def test_sommes_dpt_vs_nat(sortie, lire):
             ratios[(sexe, a)] = somme[(sexe, a)] / t
     assert RATIO_DPT_NAT[0] <= min(ratios.values()) and max(ratios.values()) <= RATIO_DPT_NAT[1], (
         min(ratios.items(), key=lambda kv: kv[1]), max(ratios.items(), key=lambda kv: kv[1]))
+
+
+# ---- graphies (docs/GRAPHIES.md) ---------------------------------------------
+
+def test_fusion_k2_sommes(lire, parquet_brut):
+    """Une famille K2 = somme des graphies Insee de même clé ; la graphie fusionnée n'existe plus."""
+    nat, _ = parquet_brut
+    brut = nat[(nat["sexe"] == "1") & (nat["annee"] == 1974) & nat["prenom"].isin(
+        ["JÉRÔME", "JEROME", "JÉROME", "JERÔME", "JÉRÖME"])]["valeur"].sum()
+    assert serie(lire, "JÉRÔME", "1")[1974 - 1900][0] == brut == 14760
+    assert "JEROME" not in lire(f"series/nat/{nom_seau(seau('JEROME', SEAUX_NAT), SEAUX_NAT)}.json")
+    assert "LEOPAUL" not in lire(f"series/nat/{nom_seau(seau('LEOPAUL', SEAUX_NAT), SEAUX_NAT)}.json")
+
+
+def test_popularite_moyenne_vaut_un(sortie, lire):
+    """F2 : la somme des popularités d'un sexe et d'une année vaut N (familles diffusées), au centième près."""
+    g = lire("global/nat.json")
+    n = {(x, a): nb for x in ("1", "2") for a, _, nb in g[x]}
+    somme: dict = {}
+    for _, obj in _series_nat(sortie):
+        for sexes in obj.values():
+            for x, arr in sexes.items():
+                for a in (1950, 2011, 2025):
+                    if arr[a - 1900]:
+                        somme[(x, a)] = somme.get((x, a), 0) + arr[a - 1900][2]
+    for (x, a), s in somme.items():
+        assert abs(s - n[(x, a)]) <= 0.005 * n[(x, a)] + 1, (x, a, s, n[(x, a)])
+
+
+def _graphies(sortie):
+    for chemin in sorted((sortie / "graphies/nat").glob("*.json")):
+        yield chemin.stem, json.loads(chemin.read_text(encoding="utf-8"))
+
+
+def test_graphies_regroupees(sortie, lire):
+    """Familles K3 : membres = familles K2 existantes, une seule famille par membre, série = somme des membres,
+    popularité = valeur × N_K3 / T (global « graphies_regroupees »), étiquette K3 dans l'index."""
+    from prenoms_pipeline.graphies import cle_k3
+    g = lire("global/nat.json")["graphies_regroupees"]
+    tn = {(x, a): (t, n) for x in ("1", "2") for a, t, n in g[x]}
+    membre_de = {}
+    familles = 0
+    for s, obj in _graphies(sortie):
+        for lib, sexes in obj.items():
+            familles += 1
+            assert nom_seau(seau(lib, SEAUX_NAT), SEAUX_NAT) == s
+            for x, bloc in sexes.items():
+                for m, vals in bloc["graphies"]:
+                    assert cle_k3(m) == cle_k3(lib), (lib, m)
+                    assert membre_de.setdefault(m, lib) == lib
+                    assert [pt[0] if pt else None for pt in serie(lire, m, x)] == vals, (lib, m, x)
+                for k, pt in enumerate(bloc["serie"]):
+                    total = sum(v[k] or 0 for _, v in bloc["graphies"])
+                    assert (pt[0] if pt else 0) == total, (lib, x, k)
+                    if pt:
+                        t, n = tn[(x, 1900 + k)]
+                        assert abs(pt[2] - pt[0] * n / t) <= 0.005 + 1e-9, (lib, x, k)   # arrondi au centième
+    assert familles > 6500       # 7 039 familles K3 d'au moins deux familles K2 (9 084 en graphies Insee, GRAPHIES.md §B)
+    index = {r[0]: r for c in (sortie / "index").glob("*.json") for r in json.loads(c.read_text(encoding="utf-8"))}
+    assert {p: r[3] for p, r in index.items() if len(r) == 4} == membre_de
+    assert index["MATTÉO"][3] == "MATHÉO" and index["KILLIAN"][3] == "KYLIAN"
 
 
 # ---- meta -------------------------------------------------------------------

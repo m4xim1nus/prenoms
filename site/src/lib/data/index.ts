@@ -4,6 +4,7 @@
 // prénom sans série dans la zone, ou une année sans fichier (Mayotte avant 2012).
 
 import { SEAUX_DPT, SEAUX_NAT, nomSeau, seau } from '../hash';
+import { libelleDansIndex } from '../graphies';
 import { lettreIndex } from '../normalise';
 import { BASE_DONNEES } from './millesime';
 import type {
@@ -67,6 +68,14 @@ export function loadAnnee(annee: number, zone: Zone): Promise<FichierAnnee | und
 /** L'index d'autocomplétion des prénoms commençant par la lettre normalisée de `texte`. */
 export async function loadIndex(texte: string): Promise<EntreeIndex[]> {
   return (await charger<EntreeIndex[]>(`index/${lettreIndex(texte)}.json`)) ?? [];
+}
+
+/**
+ * Le libellé de famille d'un prénom (cycle Graphies) : `JEROME`, d'un lien partagé avant
+ * la fusion des accents, devient `JÉRÔME`. Le prénom lui-même s'il est inconnu de l'index.
+ */
+export async function resoudrePrenom(prenom: string): Promise<string> {
+  return libelleDansIndex(prenom, await loadIndex(prenom)) ?? prenom;
 }
 
 /** Les voisins (par sexe) d'un prénom, France entière quelle que soit la zone affichée ; `{}` s'il n'en a pas. */

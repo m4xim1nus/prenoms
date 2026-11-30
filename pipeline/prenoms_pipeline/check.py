@@ -19,10 +19,11 @@ BUDGETS: list[tuple[str, str, float]] = [
     ("series/nat", r"^series/nat/[0-9a-f]{2}\.json$", 35),
     ("series/dpt", r"^series/dpt/[0-9AB]+/[0-9a-f]{2}\.json$", 40),
     ("jumeaux/nat", r"^jumeaux/nat/[0-9a-f]{2}\.json$", 25),
+    ("graphies/nat", r"^graphies/nat/[0-9a-f]{2}\.json$", 35),
     ("annees/nat", r"^annees/nat/\d{4}\.json$", 35),
     ("annees/dpt", r"^annees/dpt/[0-9AB]+/\d{4}\.json$", 20),
     ("index", r"^index/[a-z_]\.json$", 35),
-    ("global/nat", r"^global/nat\.json$", 5),
+    ("global/nat", r"^global/nat\.json$", 8),   # 5 ko avant le cycle Graphies (+ N_K3)
     ("global/dpt", r"^global/dpt/[0-9AB]+\.json$", 5),
 ]
 
@@ -34,8 +35,9 @@ REQUETES = [
     ("tendances (2 fichiers année nat)", "annees/nat", 2, 70),
     ("tendances en département", "annees/dpt", 2, 40),
     ("première frappe (1 fichier index)", "index", 1, 35),
-    ("vue globale", "global/nat", 1, 5),
+    ("vue globale", "global/nat", 1, 8),
     ("jumeaux d'un prénom (1 fichier)", "jumeaux/nat", 1, 25),
+    ("graphies regroupées d'un prénom (1 fichier)", "graphies/nat", 1, 35),
 ]
 
 

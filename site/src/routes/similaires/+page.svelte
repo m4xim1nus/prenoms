@@ -7,7 +7,7 @@
   import { untrack } from 'svelte';
   import { SvelteMap } from 'svelte/reactivity';
   import { capitaliser } from '$lib/casse';
-  import { loadJumeaux, loadPrenom, loadPrenoms } from '$lib/data';
+  import { loadJumeaux, loadPrenom, loadPrenoms, resoudrePrenom } from '$lib/data';
   import { assurerMeta } from '$lib/data/meta.svelte';
   import { ANNEE_MAX } from '$lib/data/millesime';
   import type { EntreeIndex, JumeauxPrenom, SeriesPrenom, Sexe } from '$lib/data/types';
@@ -41,8 +41,13 @@
     }
     untrack(() => enCours++);
     Promise.all([loadJumeaux(prenom), loadPrenom(prenom, null)])
-      .then(([j, s]) => {
+      .then(async ([j, s]) => {
         if (mon !== jeton) return;
+        if (!Object.keys(s).length) {
+          // Graphie fusionnée d'un lien ancien (JEROME → JÉRÔME, cycle Graphies)
+          const libelle = await resoudrePrenom(prenom);
+          if (libelle !== prenom && mon === jeton) return modifier({ prenom: libelle });
+        }
         jumeaux = j;
         series.set(prenom, s);
       })

@@ -3,7 +3,7 @@
   import { untrack } from 'svelte';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import { capitaliser } from '$lib/casse';
-  import { loadGlobal, loadPrenoms } from '$lib/data';
+  import { loadGlobal, loadPrenoms, resoudrePrenom } from '$lib/data';
   import { assurerMeta, metaStore } from '$lib/data/meta.svelte';
   import { ANNEE_MAX, ANNEE_MIN, ANNEES } from '$lib/data/millesime';
   import type { EntreeIndex, Sexe, SeriesPrenom, Zone } from '$lib/data/types';
@@ -42,10 +42,28 @@
     if (!manquants.length) return;
     untrack(() => enCours++); // sans lire `enCours`, sinon l'effet se relance sur sa propre écriture
     loadPrenoms(manquants, dpt)
-      .then((res) => res.forEach((s, i) => series.set(cle(dpt, manquants[i]), s)))
+      .then((res) => {
+        res.forEach((s, i) => series.set(cle(dpt, manquants[i]), s));
+        resoudreInconnus(manquants.filter((_, i) => !Object.keys(res[i]).length));
+      })
       .catch((e: Error) => (erreur = e.message))
       .finally(() => enCours--);
   });
+
+  // Un prénom sans série peut être une graphie fusionnée (JEROME → JÉRÔME, cycle
+  // Graphies) : l'URL est réécrite avec le libellé de sa famille.
+  async function resoudreInconnus(inconnus: string[]) {
+    if (!inconnus.length) return;
+    const libelles = new Map<string, string>();
+    for (const p of inconnus) libelles.set(p, await resoudrePrenom(p));
+    if ([...libelles].every(([p, l]) => p === l)) return;
+    const vers = (p: string) => libelles.get(p) ?? p;
+    const prenoms = [...new Set(etat.prenoms.map(vers))];
+    modifier({
+      prenoms,
+      autres: [...new Set(etat.autres.map(vers))].filter((p) => prenoms.includes(p))
+    });
+  }
 
   // --- totaux T par sexe et année (« pour 10 000 »)
   let totaux = $state.raw<Partial<Record<Sexe, Map<number, number>>>>({});

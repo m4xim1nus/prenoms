@@ -8,6 +8,12 @@ Les séries et fichiers « année » départementaux sont construits et écrits
 département par département pour ne pas tenir 4 M de points en mémoire.
 Les prénoms jumeaux (`jumeaux/nat/{seau}.json`, cycle Jumeaux) sont calculés
 par `jumeaux.py` sur le national seulement.
+
+Cycle Graphies (docs/GRAPHIES.md §4) : dès la lecture, les graphies d'une
+même famille K2 (accents et ponctuation) sont fusionnées, en France comme en
+département, et la popularité se calcule sur ces familles ; « prénom » désigne
+partout le libellé de la famille. Les familles K3 (interrupteur « regrouper
+les graphies ») sont précalculées en national dans `graphies/nat/{seau}.json`.
 """
 
 import json
@@ -19,6 +25,7 @@ from pathlib import Path
 import pandas as pd
 
 from .departements import DEPARTEMENTS
+from .graphies import ANNEE_LIBELLE, cle_k2, cle_k3, familles, fusionner, libelles
 from .hashing import SEAUX_DPT, SEAUX_NAT, nom_seau, seau
 from .indice import ajouter_indice
 from .jumeaux import EFFECTIF_ABSENT, LISTES as LISTES_JUMEAUX, NB_VOISINS, construire_jumeaux
@@ -68,8 +75,13 @@ def construire_annees(df: pd.DataFrame, plancher: int = 0) -> dict[int, dict]:
     return out
 
 
-def construire_index(nat: pd.DataFrame) -> dict[str, list]:
-    """{lettre: [[prenom, cumul garçons, cumul filles], …]} trié par cumul total décroissant, puis prénom."""
+def construire_index(nat: pd.DataFrame, famille_k3: dict[str, str] | None = None) -> dict[str, list]:
+    """{lettre: [[prenom, cumul garçons, cumul filles(, famille K3)], …]} trié par cumul total décroissant, puis prénom.
+
+    Le 4e élément, présent seulement si le prénom appartient à une famille K3 d'au moins deux
+    membres, est le libellé de cette famille (clé de `graphies/nat`).
+    """
+    famille_k3 = famille_k3 or {}
     cum = nat.groupby(["prenom", "sexe"])["valeur"].sum().unstack(fill_value=0)
     for x in SEXES:
         if x not in cum.columns:
@@ -78,7 +90,10 @@ def construire_index(nat: pd.DataFrame) -> dict[str, list]:
     cum = cum.reset_index().sort_values(["total", "prenom"], ascending=[False, True], kind="stable")
     out: dict[str, list] = {}
     for p, g, f in zip(cum["prenom"].values, cum["1"].values, cum["2"].values):
-        out.setdefault(lettre_index(p), []).append([p, int(g), int(f)])
+        ligne = [p, int(g), int(f)]
+        if p in famille_k3:
+            ligne.append(famille_k3[p])
+        out.setdefault(lettre_index(p), []).append(ligne)
     return out
 
 
@@ -88,6 +103,35 @@ def construire_global(df: pd.DataFrame) -> dict[str, list]:
     return {x: [[int(a), int(t), int(n)] for a, t, n in
                 zip(gg["annee"], gg["sum"], gg["size"])]
             for x, gg in g.groupby("sexe") if x in SEXES}
+
+
+def construire_graphies(nat: pd.DataFrame, libelle_k3: dict[str, str], n_seaux: int,
+                        annees_: list[int]) -> tuple[dict[str, dict], dict[str, str], pd.DataFrame]:
+    """Familles K3 d'au moins deux membres, national (`nat` = familles K2 avec indice).
+
+    Renvoie ({nom_seau: {libellé K3: {sexe: {"serie": [[valeur, rang, indice] | None] × années,
+    "graphies": [[membre, [valeur | None] × années], …]}}}}, {membre: libellé K3}, tableau K3 avec indice).
+    `serie` suit la convention de `series/nat`, avec rang et popularité (F2) calculés sur les familles K3 ;
+    `graphies` donne l'effectif de chaque membre du même sexe, triés par cumul décroissant puis nom.
+    """
+    a0, nb = annees_[0], len(annees_)
+    k3 = ajouter_indice(fusionner(nat, libelle_k3, ["sexe", "annee"]), ["sexe", "annee"])
+    fam = familles(nat, libelle_k3)
+    membre_de = {m: lib for lib, ms in fam.items() for m in ms}
+    series = construire_series(k3[k3["prenom"].isin(fam)], 1, annees_)["00"]
+    cum = nat.groupby(["prenom", "sexe"])["valeur"].sum()
+    vals: dict[tuple[str, str], list] = {}
+    for p, x, a, v in zip(nat["prenom"].values, nat["sexe"].values, nat["annee"].values, nat["valeur"].values):
+        if p in membre_de:
+            vals.setdefault((p, x), [None] * nb)[int(a) - a0] = int(v)
+    out: dict[str, dict] = {nom_seau(i, n_seaux): {} for i in range(n_seaux)}
+    for lib in sorted(fam):
+        bloc = {}
+        for x, serie in sorted(series[lib].items()):
+            ms = sorted((m for m in fam[lib] if (m, x) in vals), key=lambda m: (-int(cum[(m, x)]), m))
+            bloc[x] = {"serie": serie, "graphies": [[m, vals[(m, x)]] for m in ms]}
+        out[nom_seau(seau(lib, n_seaux), n_seaux)][lib] = bloc
+    return out, membre_de, k3
 
 
 def construire_etat_civil(t35: pd.DataFrame) -> dict[str, list]:
@@ -114,6 +158,8 @@ def construire_meta(millesime: int) -> dict:
         "listes": LISTES,
         "jumeaux": {"voisins": NB_VOISINS, "listes": list(LISTES_JUMEAUX),
                     "effectif_absent": EFFECTIF_ABSENT},
+        "graphies": {"defaut": "accents et ponctuation (K2)", "regroupees": "graphie (K3), national",
+                     "annee_libelle": ANNEE_LIBELLE},
     }
 
 
@@ -139,6 +185,10 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     nat, dpt = lire_parquet(chemin_source(millesime, "parquet", raw))
     t35 = lire_t35(chemin_source(millesime, "t35", raw))
     _log(f"lu : {len(nat)} lignes nationales, {len(dpt)} départementales", t0)
+    libelle_k2 = libelles(nat, cle_k2)
+    nat = fusionner(nat, libelle_k2, ["sexe", "annee"])
+    dpt = fusionner(dpt, libelle_k2, ["sexe", "annee", "dpt"])
+    _log(f"graphies fusionnées (K2) : {nat['prenom'].nunique()} familles", t0)
     nat = ajouter_indice(nat, ["sexe", "annee"])
     dpt = ajouter_indice(dpt, ["sexe", "annee", "dpt"])
     _log("indices calculés", t0)
@@ -154,12 +204,17 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     for s, obj in construire_jumeaux(nat, SEAUX_NAT, ans).items():
         ecrire(out, f"jumeaux/nat/{s}.json", obj)
     _log("prénoms jumeaux nationaux", t0)
+    graphies, membre_de, k3 = construire_graphies(nat, libelles(nat, cle_k3), SEAUX_NAT, ans)
+    for s, obj in graphies.items():
+        ecrire(out, f"graphies/nat/{s}.json", obj)
+    _log("familles de graphies (K3) nationales", t0)
     for a, obj in construire_annees(nat, PLANCHER_ANNEES_NAT).items():
         ecrire(out, f"annees/nat/{a}.json", obj)
-    for lettre, obj in construire_index(nat).items():
+    for lettre, obj in construire_index(nat, membre_de).items():
         ecrire(out, f"index/{lettre}.json", obj)
     g = construire_global(nat)
     g["etat_civil"] = construire_etat_civil(t35)
+    g["graphies_regroupees"] = construire_global(k3)
     ecrire(out, "global/nat.json", g)
     _log("années, index et global nationaux", t0)
 

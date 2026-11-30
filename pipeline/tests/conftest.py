@@ -65,12 +65,22 @@ def meta(lire):
 
 
 @pytest.fixture(scope="session")
-def parquet():
-    """(nat, dpt) relus depuis le Parquet, avec indice ; pour comparer la sortie à la source."""
-    from prenoms_pipeline.indice import ajouter_indice
+def parquet_brut():
+    """(nat, dpt) relus depuis le Parquet tels que l'Insee les écrit, sans fusion ni indice."""
     from prenoms_pipeline.load import lire_parquet
     chemin = RAW / f"prenoms-{MILLESIME}.parquet"
     if not chemin.exists():
         pytest.skip(f"Parquet absent : {chemin}")
-    nat, dpt = lire_parquet(chemin)
+    return lire_parquet(chemin)
+
+
+@pytest.fixture(scope="session")
+def parquet(parquet_brut):
+    """(nat, dpt) avec graphies fusionnées (K2) et indice, comme le pipeline ; pour comparer la sortie à la source."""
+    from prenoms_pipeline.graphies import cle_k2, fusionner, libelles
+    from prenoms_pipeline.indice import ajouter_indice
+    nat, dpt = parquet_brut
+    lib = libelles(nat, cle_k2)
+    nat = fusionner(nat, lib, ["sexe", "annee"])
+    dpt = fusionner(dpt, lib, ["sexe", "annee", "dpt"])
     return ajouter_indice(nat, ["sexe", "annee"]), ajouter_indice(dpt, ["sexe", "annee", "dpt"])

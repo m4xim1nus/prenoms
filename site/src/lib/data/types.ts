@@ -28,8 +28,22 @@ export type SeauJumeaux = Record<string, JumeauxPrenom>;
 export type LigneAnnee = [prenom: string, valeur: number, rang: number, indice: number];
 export type FichierAnnee = Record<Sexe, LigneAnnee[]>;
 
-/** Une entrée d'index : prénom Insee, cumul garçons, cumul filles (1900-2025, France). */
-export type EntreeIndex = [prenom: string, garcons: number, filles: number];
+/**
+ * Une entrée d'index : prénom (libellé de sa famille K2, cycle Graphies), cumul garçons,
+ * cumul filles (1900-2025, France), et, s'il appartient à une famille de `graphies/nat`,
+ * le libellé de cette famille K3.
+ */
+export type EntreeIndex =
+  | [prenom: string, garcons: number, filles: number]
+  | [prenom: string, garcons: number, filles: number, familleK3: string];
+
+/** Une famille K3 pour un sexe (`graphies/nat`) : série regroupée, et effectif de chaque graphie (prénom K2). */
+export type GraphiesSexe = {
+  serie: Serie;
+  graphies: [prenom: string, valeurs: (number | null)[]][];
+};
+/** Un fichier `graphies/nat/{seau}.json`, seau = crc32(libellé K3) mod 256. */
+export type SeauGraphies = Record<string, Partial<Record<Sexe, GraphiesSexe>>>;
 
 /** Une ligne des agrégats : année, T (naissances du fichier), N (prénoms diffusés). */
 export type LigneGlobal = [annee: number, T: number, N: number];
@@ -38,6 +52,8 @@ export interface Global {
   '2': LigneGlobal[];
   /** France seulement : naissances de l'état civil (T35, champ FM), 1901-2024. */
   etat_civil?: Record<Sexe, [annee: number, naissances: number][]>;
+  /** France seulement : T et N comptés en familles K3 (graphies regroupées). */
+  graphies_regroupees?: Record<Sexe, LigneGlobal[]>;
 }
 
 export interface Meta {
@@ -56,4 +72,5 @@ export interface Meta {
   };
   listes: { nat: number[]; dpt: number[] };
   jumeaux?: { voisins: number; listes: string[]; effectif_absent: number };
+  graphies?: { defaut: string; regroupees: string; annee_libelle: number };
 }
