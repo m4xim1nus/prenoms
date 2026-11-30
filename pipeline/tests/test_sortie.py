@@ -264,6 +264,18 @@ def test_global_nat(lire, parquet):
     assert ec["1"][0] == [1901, 468125]
 
 
+def test_global_orthographes(lire):
+    """Invariants des agrégats K3 : mêmes T que les orthographes, N_K3 ≤ N_K2, hors dominante entre 0 et T."""
+    g = lire("global/nat.json")
+    for x in ("1", "2"):
+        assert [l[0] for l in g["graphies_regroupees"][x]] == ANNEES
+        for (a, t, n), (a3, t3, n3, h) in zip(g[x], g["graphies_regroupees"][x]):
+            assert a == a3 and t == t3, (x, a)
+            assert 0 < n3 <= n, (x, a)
+            assert 0 <= h <= t, (x, a)
+            assert h % 5 == 0                      # différence de multiples de 5
+
+
 def test_sommes_dpt_vs_nat(sortie, lire):
     """Le seuil de 3 s'applique par département : la somme dpt reste sous la nationale, dans une fourchette mesurée."""
     nat = lire("global/nat.json")
@@ -317,7 +329,7 @@ def test_graphies_regroupees(sortie, lire):
     popularité = valeur × N_K3 / T (global « graphies_regroupees »), étiquette K3 dans l'index."""
     from prenoms_pipeline.graphies import cle_k3
     g = lire("global/nat.json")["graphies_regroupees"]
-    tn = {(x, a): (t, n) for x in ("1", "2") for a, t, n in g[x]}
+    tn = {(x, a): (t, n) for x in ("1", "2") for a, t, n, _ in g[x]}
     membre_de = {}
     familles = 0
     for s, obj in _graphies(sortie):

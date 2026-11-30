@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   ecrireCourbes,
+  ecrireGlobal,
   ecrireJumeaux,
   ecrireTendances,
   ecrireTop,
   lienCourbe,
   lienVue,
   lireCourbes,
+  lireGlobal,
   lireJumeaux,
   lireTendances,
   lireTop
@@ -127,6 +129,21 @@ describe('jumeaux', () => {
     expect(decodeURIComponent(q)).toBe('p=léa&s=2');
     expect(lireJumeaux(new URLSearchParams(q))).toEqual(e);
     expect(ecrireJumeaux({ prenom: null, sexe: null }).toString()).toBe('');
+  });
+});
+
+describe('global', () => {
+  it('g=1 regroupe les orthographes, en France entière seulement', () => {
+    expect(lireGlobal(sp(''))).toEqual({ dpt: null, regroupe: false });
+    expect(lireGlobal(sp('g=1'))).toEqual({ dpt: null, regroupe: true });
+    expect(lireGlobal(sp('d=75&g=1'))).toEqual({ dpt: '75', regroupe: false });
+  });
+  it('écrit compact et relit à l’identique', () => {
+    expect(ecrireGlobal({ dpt: null, regroupe: true }).toString()).toBe('g=1');
+    expect(ecrireGlobal({ dpt: '2A', regroupe: true }).toString()).toBe('d=2A');
+    expect(ecrireGlobal({ dpt: null, regroupe: false }).toString()).toBe('');
+    const e = { dpt: null, regroupe: true };
+    expect(lireGlobal(ecrireGlobal(e))).toEqual(e);
   });
 });
 

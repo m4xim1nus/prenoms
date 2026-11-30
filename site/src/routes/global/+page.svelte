@@ -8,9 +8,15 @@
   import { SEXES, type Global, type Sexe } from '$lib/data/types';
   import { decimal, entier } from '$lib/format';
   import { naviguer, parametresCourants } from '$lib/navigation';
+  import {
+    orthographesEnPlus,
+    partHorsDominante,
+    partNouvellesOrthographes
+  } from '$lib/orthographes';
   import { ecrireGlobal, lireGlobal } from '$lib/url';
   import PanneauGlobal, { type SerieGlobale } from '$lib/components/PanneauGlobal.svelte';
   import SelecteurZone from '$lib/components/SelecteurZone.svelte';
+  import Segment from '$lib/components/Segment.svelte';
 
   assurerMeta();
   const etat = $derived(lireGlobal(parametresCourants()));
@@ -36,17 +42,45 @@
   const NOM: Record<Sexe, string> = { '1': 'Garçons', '2': 'Filles' };
   const COULEUR: Record<Sexe, number> = { '1': 1, '2': 2 };
 
+  // Orthographes regroupées (familles K3) : France entière seulement, comme dans Courbes.
+  const k3 = $derived(etat.dpt === null ? global?.graphies_regroupees : undefined);
+  const regroupe = $derived(etat.regroupe && k3 !== undefined);
+  /** Les lignes (année, T, N) affichées : orthographes séparées (K2) ou familles K3. */
+  const lignes = (s: Sexe) => (regroupe ? k3![s] : global![s]);
+
   function serie(f: (a: number, T: number, N: number) => number): SerieGlobale[] {
     if (!global) return [];
     return SEXES.map((s) => ({
       nom: NOM[s],
       couleur: COULEUR[s],
-      points: global![s].map(([a, T, N]) => [a, f(a, T, N)] as [number, number])
+      points: lignes(s).map(([a, T, N]) => [a, f(a, T, N)] as [number, number])
     }));
   }
   const naissances = $derived(serie((_, T) => T));
   const prenoms = $derived(serie((_, T, N) => N));
   const moyenne = $derived(serie((_, T, N) => T / N));
+  /** Panneaux sur les orthographes : indépendants du réglage, mesurés sur les deux niveaux. */
+  const enPlus = $derived.by((): SerieGlobale[] => {
+    if (!global || !k3) return [];
+    return SEXES.map((s) => {
+      const N3 = new Map(k3[s].map(([a, , n]) => [a, n]));
+      return {
+        nom: NOM[s],
+        couleur: COULEUR[s],
+        points: global![s]
+          .filter(([a]) => N3.has(a))
+          .map(([a, , N2]) => [a, orthographesEnPlus(N2, N3.get(a)!)] as [number, number])
+      };
+    });
+  });
+  const dispersion = $derived.by((): SerieGlobale[] => {
+    if (!k3) return [];
+    return SEXES.map((s) => ({
+      nom: NOM[s],
+      couleur: COULEUR[s],
+      points: k3[s].map(([a, T, , H]) => [a, partHorsDominante(T, H ?? 0)] as [number, number])
+    }));
+  });
   const couverture = $derived.by((): SerieGlobale[] => {
     if (!global?.etat_civil) return [];
     return SEXES.map((s) => {
@@ -65,7 +99,7 @@
   const chiffres = $derived.by(() => {
     if (!global) return null;
     const somme = (annee: number, i: 1 | 2) =>
-      SEXES.reduce((acc, s) => acc + (global![s].find(([a]) => a === annee)?.[i] ?? 0), 0);
+      SEXES.reduce((acc, s) => acc + (lignes(s).find(([a]) => a === annee)?.[i] ?? 0), 0);
     const premiere = Math.max(ANNEE_MIN, global['1'][0]?.[0] ?? ANNEE_MIN);
     return {
       premiere,
@@ -73,6 +107,27 @@
       T1: somme(ANNEE_MAX, 1),
       N0: somme(premiere, 2),
       N1: somme(ANNEE_MAX, 2)
+    };
+  });
+  /** Chiffres des phrases sur les orthographes (France entière), première et dernière année. */
+  const ortho = $derived.by(() => {
+    if (!global || !k3 || !chiffres) return null;
+    const au = (series: SerieGlobale[], s: Sexe, annee: number) =>
+      series[SEXES.indexOf(s)]?.points.find(([a]) => a === annee)?.[1] ?? 0;
+    const niveaux = (annee: number) =>
+      SEXES.reduce(
+        (acc, s) => ({
+          N2: acc.N2 + (global![s].find(([a]) => a === annee)?.[2] ?? 0),
+          N3: acc.N3 + (k3[s].find(([a]) => a === annee)?.[2] ?? 0)
+        }),
+        { N2: 0, N3: 0 }
+      );
+    const de = chiffres.premiere;
+    return {
+      de,
+      plus: (s: Sexe, annee: number) => 100 + au(enPlus, s, annee),
+      hors: (s: Sexe, annee: number) => au(dispersion, s, annee),
+      nouvelles: partNouvellesOrthographes(niveaux(de), niveaux(ANNEE_MAX))
     };
   });
   const pourcent = (v: number) => `${decimal(v, 0)} %`;
@@ -91,8 +146,22 @@
   </div>
   <div class="reglages">
     <label for="zone" class="sourdine">Zone</label>
-    <SelecteurZone zone={etat.dpt} onchange={(d) => naviguer(ecrireGlobal({ dpt: d }))} />
+    <SelecteurZone zone={etat.dpt} onchange={(d) => naviguer(ecrireGlobal({ ...etat, dpt: d }))} />
   </div>
+  {#if etat.dpt === null}
+    <div class="reglages">
+      <span class="sourdine">Orthographes</span>
+      <Segment
+        nom="Orthographes"
+        options={[
+          { valeur: 'separees', nom: 'Séparées' },
+          { valeur: 'regroupees', nom: 'Regroupées' }
+        ]}
+        valeur={etat.regroupe ? 'regroupees' : 'separees'}
+        onchange={(v) => naviguer(ecrireGlobal({ ...etat, regroupe: v === 'regroupees' }))}
+      />
+    </div>
+  {/if}
 
   <div class="panneaux" class:estompe={enCours > 0}>
     {#if global === undefined && enCours === 0}
@@ -106,19 +175,39 @@
       />
       <PanneauGlobal
         titre="Prénoms diffusés"
-        sousTitre={etat.dpt === null
-          ? 'Nombre de prénoms distincts d’au moins 3 naissances, orthographes à l’accent près réunies'
-          : 'Prénoms distincts d’au moins 3 naissances dans le département : dépend du seuil local'}
+        sousTitre={etat.dpt !== null
+          ? 'Prénoms distincts d’au moins 3 naissances dans le département : dépend du seuil local'
+          : regroupe
+            ? 'Prénoms distincts d’au moins 3 naissances, orthographes regroupées (accents, h muet, y et i, lettres doublées)'
+            : 'Nombre de prénoms distincts d’au moins 3 naissances, orthographes à l’accent près réunies'}
         series={prenoms}
         bind:survol
       />
       <PanneauGlobal
         titre="Le prénom moyen"
-        sousTitre="Naissances ÷ prénoms diffusés : le dénominateur de la popularité"
+        sousTitre="Naissances ÷ prénoms diffusés : le dénominateur de la popularité{regroupe
+          ? ', orthographes regroupées'
+          : ''}"
         series={moyenne}
         format={(v) => (v > 0 && v < 10 ? decimal(v, 1) : entier(v))}
         bind:survol
       />
+      {#if enPlus.length}
+        <PanneauGlobal
+          titre="Orthographes en plus"
+          sousTitre="Pour 100 prénoms (orthographes regroupées), combien d’orthographes diffusées s’y ajoutent"
+          series={enPlus}
+          format={(v) => `+${decimal(v, 0)}`}
+          bind:survol
+        />
+        <PanneauGlobal
+          titre="Une autre orthographe que la principale"
+          sousTitre="Part des naissances qui n’ont pas l’orthographe la plus donnée de leur prénom cette année-là"
+          series={dispersion}
+          format={(v) => `${decimal(v, v < 10 ? 1 : 0)} %`}
+          bind:survol
+        />
+      {/if}
       {#if couverture.length}
         <PanneauGlobal
           titre="Couverture du fichier"
@@ -150,6 +239,25 @@
         popularité rapporte chaque prénom au prénom moyen de son année, plutôt qu’aux naissances.
         <a href="/methode#popularite">Comment est calculée la popularité ?</a>
       </p>
+      {#if ortho}
+        <p>
+          <b>Une partie de la hausse est orthographique</b> : en {ANNEE_MAX}, 100 prénoms s’écrivent
+          de {entier(ortho.plus('1', ANNEE_MAX))} façons chez les garçons et de {entier(
+            ortho.plus('2', ANNEE_MAX)
+          )} chez les filles ({entier(ortho.plus('1', ortho.de))} et {entier(
+            ortho.plus('2', ortho.de)
+          )} en {ortho.de}).{#if ortho.nouvelles !== null}{' '}
+            Depuis {ortho.de}, environ {entier(ortho.nouvelles)} % de la hausse du nombre d’orthographes
+            vient d’orthographes nouvelles de prénoms déjà là, le reste de prénoms nouveaux.{/if}
+        </p>
+        <p>
+          <b>Les orthographes se dispersent</b> : {decimal(ortho.hors('1', ANNEE_MAX), 0)} % des garçons
+          et {decimal(ortho.hors('2', ANNEE_MAX), 0)} % des filles nés en {ANNEE_MAX} n’ont pas l’orthographe
+          la plus courante de leur prénom ({decimal(ortho.hors('1', ortho.de), 1)} % et
+          {decimal(ortho.hors('2', ortho.de), 1)} % en {ortho.de}).
+          <a href="/methode#orthographes">Qu’est-ce qu’un même prénom ?</a>
+        </p>
+      {/if}
     </div>
   {/if}
 </section>

@@ -215,13 +215,21 @@ export function ecrireTendances(e: EtatTendances): URLSearchParams {
 
 // --- vue globale (`/global`)
 
-export function lireGlobal(sp: URLSearchParams): { dpt: Zone } {
-  return { dpt: lireDpt(sp.get('d')) };
+export interface EtatGlobal {
+  dpt: Zone;
+  /** Orthographes regroupées (familles K3, `g=1`, comme dans Courbes) ; France entière seulement. */
+  regroupe: boolean;
 }
 
-export function ecrireGlobal(e: { dpt: Zone }): URLSearchParams {
+export function lireGlobal(sp: URLSearchParams): EtatGlobal {
+  const dpt = lireDpt(sp.get('d'));
+  return { dpt, regroupe: dpt === null && sp.get('g') === '1' };
+}
+
+export function ecrireGlobal(e: EtatGlobal): URLSearchParams {
   const params = new URLSearchParams();
   poser(params, 'd', e.dpt);
+  if (e.regroupe && e.dpt === null) params.set('g', '1');
   return params;
 }
 

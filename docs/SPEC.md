@@ -56,7 +56,7 @@ position par effectif décroissant puis meilleur rang Insee des graphies.
 | `annees/nat/{annee}.json` | `{sexe: [[prenom, valeur, rang, indice], …]}` trié par `rang`, **prénoms d'effectif ≥ 20 seulement** (plancher de début des tendances ; les tops ≤ 200 et les tendances n'y perdent rien) | 126 | 28 ko | 35 ko |
 | `annees/dpt/{dpt}/{annee}.json` | même forme, **tous les prénoms** du département (14 ko max, et un top 100 dans un petit département a besoin des effectifs 5) ; Mayotte : 2012-2025 seulement | 12 614 | 14 ko | 20 ko |
 | `index/{lettre}.json` | `[[prenom, cumul garçons, cumul filles(, libellé K3)], …]` (4ᵉ élément si le prénom appartient à une famille de `graphies/nat`) trié par cumul total décroissant ; `lettre` = première lettre du prénom normalisé (`a`…`z`, sinon `_`) ; construit depuis le fichier national, **pas** depuis la liste Insee (135 k couples sans série) | ≤ 27 | 26 ko | 35 ko |
-| `global/nat.json` | `{"1": [[annee, T, N], …], "2": […], "etat_civil": {"1": [[annee, naissances], …], "2": […]}, "graphies_regroupees": {"1": [[annee, T, N_K3], …], "2": […]}}` (T35, 1901-2024 ; `N` compte les familles K2, `N_K3` les familles K3) | 1 | 5 ko | 8 ko |
+| `global/nat.json` | `{"1": [[annee, T, N], …], "2": […], "etat_civil": {"1": [[annee, naissances], …], "2": […]}, "graphies_regroupees": {"1": [[annee, T, N_K3, H], …], "2": […]}}` (T35, 1901-2024 ; `N` compte les familles K2, `N_K3` les familles K3 ; `H` = naissances données sous une autre orthographe que la plus donnée de leur famille K3 l'année même, soit T − Σ des dominantes, cycle Graphies « Vue globale », 30/11/2026 : 5,4 ko gz avec `H`, budget inchangé) | 1 | 5 ko | 8 ko |
 | `global/dpt/{dpt}.json` | `{"1": [[annee, T, N], …], "2": […]}` | 101 | 2 ko | 5 ko |
 
 Total : **16 869 fichiers** (16 357 à la v1, plus 256 au cycle Jumeaux,
@@ -135,7 +135,7 @@ Police **Bricolage Grotesque** (OFL) **auto-hébergée** dans
 | `/` | Courbes | `p` prénoms (clés Insee en minuscules accentuées, séparées par des virgules, ordre = ordre des couleurs), `s` sexe `1`/`2`, `d` département (absent = France), `m` `popularite` (défaut) / `naissances`, `e` `log` (défaut) / `lin`, `o` prénoms avec l'autre sexe ajouté, `g` `1` = orthographes regroupées (cycle Graphies, sans effet en département) ; un prénom inconnu (graphie fusionnée d'un lien ancien, `jerome`) est réécrit vers le libellé de sa famille |
 | `/top` | Top d'une année | `a` année (défaut : dernière du millésime), `s`, `d`, `n` |
 | `/tendances` | Tendances | `a1` (défaut 2015), `a2` (défaut 2025), `s`, `d`, `n`, `sens` `hausses` (défaut) / `baisses` |
-| `/global` | Vue globale | `d` |
+| `/global` | Vue globale | `d`, `g` (`g=1` : orthographes regroupées, France entière seulement, comme dans Courbes) |
 | `/similaires` | Similaires (cycle Jumeaux, 06/09/2026 ; route et mot d'écran « Similaires » depuis le 07/09/2026, « jumeaux » reste le nom de code et le nom de la famille de fichiers) | `p` un seul prénom, `s` ; **jamais `d`** : vue nationale |
 | `/methode` | Méthode et limites | — |
 
@@ -231,6 +231,18 @@ popularité `a1 → a2`, variation ; sur écran étroit, une seule cellule
 diffusés `N`, moyenne `T / N`, tout en linéaire depuis le 07/09/2026), une courbe par sexe ; pour la France,
 un quatrième panneau « couverture du fichier » `T / B` (T35). Trois phrases
 sous les panneaux (`FONCTIONS.md` §4.4).
+
+*Orthographes (cycle Graphies, 30/11/2026, `GRAPHIES.md` « Vue globale »).* En
+France entière, un segment « Orthographes : Séparées / Regroupées » (`g=1`, comme
+Courbes ; absent en département) fait lire `N` et `T / N` dans
+`graphies_regroupees` (familles K3) plutôt que dans les orthographes K2 ; `T` et
+la couverture ne changent pas. Deux panneaux s'ajoutent, indépendants du réglage
+(ils comparent les deux niveaux), après « Le prénom moyen » : **Orthographes en
+plus** (`100 × (N_K2 − N_K3) / N_K3`, pour 100 prénoms) et **Une autre
+orthographe que la principale** (`100 × H / T`). Deux phrases les accompagnent
+(100 prénoms s'écrivent de x façons ; part de la hausse du nombre d'orthographes
+venue d'orthographes nouvelles de prénoms existants). Rien n'est calculé dans le
+navigateur au-delà de ces quotients (`lib/orthographes.ts`).
 
 **Similaires** (nom de code Jumeaux, maquette `docs/maquette/jumeaux.html` validée
 par Max le 06/09/2026). Un seul prénom (le champ *remplace*), un sexe (par

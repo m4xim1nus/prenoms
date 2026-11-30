@@ -23,7 +23,7 @@ BUDGETS: list[tuple[str, str, float]] = [
     ("annees/nat", r"^annees/nat/\d{4}\.json$", 35),
     ("annees/dpt", r"^annees/dpt/[0-9AB]+/\d{4}\.json$", 20),
     ("index", r"^index/[a-z_]\.json$", 35),
-    ("global/nat", r"^global/nat\.json$", 8),   # 5 ko avant le cycle Graphies (+ N_K3)
+    ("global/nat", r"^global/nat\.json$", 8),   # 4,7 ko avant le cycle Graphies (+ N_K3, + H : 5,4 ko)
     ("global/dpt", r"^global/dpt/[0-9AB]+\.json$", 5),
 ]
 
