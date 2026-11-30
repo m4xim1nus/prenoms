@@ -8,21 +8,30 @@ dans `CLAUDE.md` (section *Workflow & docs*).
 
 ## Cycle en cours
 
-Aucun cycle ouvert depuis la fermeture de Graphies (30/11/2026). Le
-prochain se choisit parmi les candidats ci-dessous, au tri du backlog.
+### Aide au choix (ouvert le 2026-11-30)
 
-## Prochains cycles
+Une sixième vue, **Idées** (`/idees`) : des prénoms proposés à partir de
+prénoms aimés et de filtres de profil, sur un catalogue par sexe précalculé
+(`choix/{sexe}.json`). Cadrage et banc d'essai chiffré : `docs/CHOIX.md` ;
+décisions = recommandations de Claude adoptées par délégation de Max
+(« pars du principe que tes recos sont bonnes », 30/11/2026), amendables à
+la recette.
 
-Aucun cycle nommé. Candidats dans `BACKLOG.md` :
-- **aide au choix** : entrée multiple, filtres de profil (« rare mais pas
-  trop », « intemporel »), similarité par sonorité ou par profil
-  géographique ;
-- **carte d'identité d'un prénom** (pic, demi-vie, « feu de paille »), que
-  Graphies débloque : l'artefact des accents ne la fausse plus ;
-- **vue globale** : part du top 10, prénoms nouveaux par an ;
-- **orthographes regroupées en département** ;
-- carte animée par département, régions, export PNG, fenêtre de zoom dans
-  l'URL partagée.
+- [x] **Étape 1 — banc d'essai** (`pipeline/explo/choix_candidats.py`,
+  `docs/CHOIX.md`) : familles K3 nommées par sexe, catalogue (présent en
+  2025 ou max ≥ 20), six tranches de naissances, tendance 2018-2020 →
+  2023-2025, profils intemporel / revenu / nouveau, top 100 des
+  décennies, ressemblance « même histoire » (B', noyau σ = 0,25),
+  département typique (`q ≥ 3`), sonorité par initiale, terminaison,
+  longueur.
+- [ ] **Étape 2 — pipeline** : `prenoms_pipeline/choix.py`, deux fichiers
+  `choix/{sexe}.json` (budget 100 ko gz), tests ; correction du nom des
+  familles par sexe dans `graphies/annees` (GABRIEL affiché pour
+  Gabrielle dans le top regroupé des filles).
+- [ ] **Étape 3 — site** : vue Idées, onglet, lien depuis Similaires,
+  section de la page méthode, fonctions pures testées (`lib/idees.ts`).
+- [ ] **Étape 4 — recette** automatisée (Chromium) sur les cas du banc,
+  push ; recette de Max sur téléphone, puis tag `1.4.0`.
 
 ## Cycles livrés
 

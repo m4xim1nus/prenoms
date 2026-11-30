@@ -37,27 +37,34 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 ## À creuser
 
+- [→Aide au choix] Nom d'une famille d'orthographes par sexe : le libellé K3
+  est choisi deux sexes confondus, d'où GABRIEL affiché pour Gabrielle dans
+  le top regroupé des filles, JEANNE pour Jean chez les garçons (11
+  familles du top 200, `docs/CHOIX.md` section A) (claude, 2026-11-30)
+
 - [creuser] Orthographes regroupées (K3) en département : séries de
   familles par département hors limite Cloudflare (+3 232 fichiers), à
   calculer dans le navigateur (≤ 32 seaux) ; national seul au cycle
   Graphies (claude, 2026-11-30)
 
-- [creuser] Jumeaux de plusieurs prénoms (voisins communs) : la fusion des
+- [→Aide au choix] Jumeaux de plusieurs prénoms (voisins communs) : la fusion des
   listes stockées suffit si elles font 20 (`docs/JUMEAUX.md` §3, section F) ;
   gardé pour un autre cycle ou module (user:moi, 2026-09-06) ; redemandé
   comme aide au choix (« je donne des prénoms, on m'en propose des
   similaires ») (user:moi, 2026-11-30)
-- [creuser] Aide au choix par filtres de profil sur les données
+- [→Aide au choix] Aide au choix par filtres de profil sur les données
   existantes : « rare mais pas trop » (entre X et Y naissances en 2025),
   « en décollage », « intemporel » (popularité stable sur le siècle), « pas
   celui de ma génération » (user:moi, 2026-11-30)
-- [creuser] Troisième notion de « similaire » : la sonorité (même
+- [→Aide au choix] Troisième notion de « similaire » : la sonorité (même
   terminaison -ine, -o, -an ; longueur ; initiale). Écartée du cycle Jumeaux
   faute de source fiable ; une règle sur la forme normalisée suffirait
   peut-être (user:moi, 2026-11-30)
 - [creuser] « Similaire » par profil géographique : parts par département
   proches (NOLWENN en Bretagne, GUILHEM dans le Sud-Ouest) (claude,
-  2026-11-30)
+  2026-11-30) ; le cycle Aide au choix en prend une version simple, le
+  département typique (`docs/CHOIX.md` §2, question 10), la comparaison
+  des profils départementaux complets reste à creuser
 - [creuser] Carte d'identité d'un prénom : année du pic, demi-vie (années
   du pic à la moitié), vitesse de montée et de descente (« feu de paille »,
   Berger & Le Mens 2009). Médiane mesurée : 9-10 ans pour les pics ≥ 500 ;
