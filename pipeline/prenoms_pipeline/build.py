@@ -13,7 +13,8 @@ Cycle Graphies (docs/GRAPHIES.md §4) : dès la lecture, les graphies d'une
 même famille K2 (accents et ponctuation) sont fusionnées, en France comme en
 département, et la popularité se calcule sur ces familles ; « prénom » désigne
 partout le libellé de la famille. Les familles K3 (interrupteur « regrouper
-les graphies ») sont précalculées en national dans `graphies/nat/{seau}.json`.
+les graphies ») sont précalculées en national dans `graphies/nat/{seau}.json`, et leurs fichiers « année » (top, tendances) dans
+`graphies/annees/{annee}.json`.
 """
 
 import json
@@ -72,6 +73,22 @@ def construire_annees(df: pd.DataFrame, plancher: int = 0) -> dict[int, dict]:
     for a, x, p, v, r, i in zip(d["annee"].values, d["sexe"].values, d["prenom"].values,
                                 d["valeur"].values, d["rang"].values, d["indice"].values):
         out.setdefault(int(a), {}).setdefault(x, []).append([p, int(v), int(r), float(i)])
+    return out
+
+
+def construire_annees_k3(k3: pd.DataFrame, membre_de: dict[str, str], plancher: int = 0) -> dict[int, dict]:
+    """Comme `construire_annees`, sur les familles K3 (`k3` de `construire_graphies`, rang et popularité F2).
+
+    Une ligne dont la famille réunit au moins deux familles K2 porte en 5ᵉ élément ce nombre
+    d'orthographes (toutes années confondues, comme le panneau des orthographes).
+    """
+    nb = pd.Series(list(membre_de.values())).value_counts().to_dict()
+    out = construire_annees(k3, plancher)
+    for sexes in out.values():
+        for lignes in sexes.values():
+            for ligne in lignes:
+                if nb.get(ligne[0], 1) > 1:
+                    ligne.append(int(nb[ligne[0]]))
     return out
 
 
@@ -207,6 +224,8 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     graphies, membre_de, k3 = construire_graphies(nat, libelles(nat, cle_k3), SEAUX_NAT, ans)
     for s, obj in graphies.items():
         ecrire(out, f"graphies/nat/{s}.json", obj)
+    for a, obj in construire_annees_k3(k3, membre_de, PLANCHER_ANNEES_NAT).items():
+        ecrire(out, f"graphies/annees/{a}.json", obj)
     _log("familles de graphies (K3) nationales", t0)
     for a, obj in construire_annees(nat, PLANCHER_ANNEES_NAT).items():
         ecrire(out, f"annees/nat/{a}.json", obj)

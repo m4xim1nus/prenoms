@@ -20,6 +20,7 @@
     etat.dpt === null ? (meta?.listes.nat ?? [20, 50, 200]) : (meta?.listes.dpt ?? [10, 20, 100])
   );
   const n = $derived(etat.n !== null && listes.includes(etat.n) ? etat.n : listes[0]);
+  const regroupe = $derived(etat.regroupe && etat.dpt === null);
   const nomZone = $derived(
     etat.dpt === null ? 'France entière' : (meta?.departements[etat.dpt] ?? etat.dpt)
   );
@@ -34,9 +35,10 @@
   let jeton = 0;
   $effect(() => {
     const { annee, dpt } = etat;
+    const groupe = regroupe;
     const mon = ++jeton;
     untrack(() => enCours++);
-    loadAnnee(annee, dpt)
+    loadAnnee(annee, dpt, groupe)
       .then((f) => {
         if (mon === jeton) fichier = f;
       })
@@ -61,7 +63,9 @@
   <div class="entete-vue">
     <h1>Top {n} de {etat.annee}</h1>
     <p class="sourdine">
-      {etat.sexe ? NOM_SEXE[etat.sexe] : 'Garçons ou filles'} · {nomZone}
+      {etat.sexe ? NOM_SEXE[etat.sexe] : 'Garçons ou filles'} · {nomZone}{regroupe
+        ? ' · toutes orthographes confondues'
+        : ''}
     </p>
   </div>
 
@@ -75,6 +79,8 @@
       onsexe={(s) => modifier({ sexe: s })}
       onzone={(d) => modifier({ dpt: d, n: null })}
       onn={(v) => modifier({ n: v === listes[0] ? null : v })}
+      {regroupe}
+      onregroupe={(g) => modifier({ regroupe: g })}
     />
   </div>
 
@@ -98,13 +104,13 @@
           </tr>
         </thead>
         <tbody>
-          {#each lignes as [prenom, valeur, rang, indice] (prenom)}
+          {#each lignes as [prenom, valeur, rang, indice, orthographes] (prenom)}
             <tr>
               <td>{entier(rang)}</td>
               <td class="texte"
-                ><a href={lienCourbe(prenom, etat.sexe, etat.dpt, souvenir('/'))}
+                ><a href={lienCourbe(prenom, etat.sexe, etat.dpt, souvenir('/'), regroupe)}
                   >{capitaliser(prenom)}</a
-                ></td
+                >{#if orthographes}<span class="nb">{orthographes} orthographes</span>{/if}</td
               >
               <td>{entier(valeur)}</td>
               <td>{popularite(indice)}</td>
@@ -119,8 +125,16 @@
   </div>
 
   <p class="petit">
-    Rang Insee, calculé sur les effectifs non arrondis : deux prénoms peuvent afficher le même
-    effectif avec des rangs différents. Un prénom ouvre sa courbe.
+    {#if regroupe}
+      Orthographes regroupées : chaque ligne réunit les orthographes d’un même prénom (le nom
+      affiché est la plus donnée depuis 2012) et son rang est calculé sur ces regroupements, ce
+      n’est pas celui de l’Insee.
+      <a href="/methode#orthographes">Comment sont-elles regroupées ?</a>
+    {:else}
+      Rang Insee, calculé sur les effectifs non arrondis : deux prénoms peuvent afficher le même
+      effectif avec des rangs différents.
+    {/if}
+    Un prénom ouvre sa courbe.
     <button type="button" class="lien" onclick={copier}>{copie || 'Copier le lien'}</button>
   </p>
 </section>
@@ -162,6 +176,18 @@
   }
   .tableau a:hover {
     text-decoration: underline;
+  }
+  .nb {
+    margin-left: 8px;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+  /* Téléphone : sous le nom, pour ne pas pousser la popularité hors de l'écran. */
+  @media (max-width: 600px) {
+    .nb {
+      display: block;
+      margin-left: 0;
+    }
   }
   .lien {
     border: 0;

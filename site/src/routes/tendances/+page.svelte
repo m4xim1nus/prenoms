@@ -29,6 +29,7 @@
     etat.dpt === null ? (meta?.listes.nat ?? [20, 50, 200]) : (meta?.listes.dpt ?? [10, 20, 100])
   );
   const n = $derived(etat.n !== null && listes.includes(etat.n) ? etat.n : listes[0]);
+  const regroupe = $derived(etat.regroupe && etat.dpt === null);
   const planchers = $derived.by((): [number, number] => {
     const t = meta?.planchers.tendances;
     return etat.dpt === null ? (t?.nat ?? [20, 50]) : (t?.dpt ?? [10, 20]);
@@ -47,9 +48,10 @@
   let jeton = 0;
   $effect(() => {
     const { a1, a2, dpt } = etat;
+    const groupe = regroupe;
     const mon = ++jeton;
     untrack(() => enCours++);
-    Promise.all([loadAnnee(a1, dpt), loadAnnee(a2, dpt)])
+    Promise.all([loadAnnee(a1, dpt, groupe), loadAnnee(a2, dpt, groupe)])
       .then((f) => {
         if (mon === jeton) fichiers = f;
       })
@@ -83,7 +85,11 @@
 <section class="vue">
   <div class="entete-vue">
     <h1>{etat.sens === 'hausses' ? 'Hausses' : 'Baisses'} de {etat.a1} à {etat.a2}</h1>
-    <p class="sourdine">{etat.sexe ? NOM_SEXE[etat.sexe] : 'Garçons ou filles'} · {nomZone}</p>
+    <p class="sourdine">
+      {etat.sexe ? NOM_SEXE[etat.sexe] : 'Garçons ou filles'} · {nomZone}{regroupe
+        ? ' · toutes orthographes confondues'
+        : ''}
+    </p>
   </div>
 
   <div class="reglages">
@@ -101,6 +107,8 @@
       onsexe={(s) => modifier({ sexe: s })}
       onzone={(d) => modifier({ dpt: d, n: null })}
       onn={(v) => modifier({ n: v === listes[0] ? null : v })}
+      {regroupe}
+      onregroupe={(g) => modifier({ regroupe: g })}
     />
   </div>
 
@@ -138,9 +146,10 @@
             {#each resultat.lignes as l (l.prenom)}
               <tr>
                 <td class="texte"
-                  ><a href={lienCourbe(l.prenom, etat.sexe, etat.dpt, souvenir('/'))}
+                  ><a href={lienCourbe(l.prenom, etat.sexe, etat.dpt, souvenir('/'), regroupe)}
                     >{capitaliser(l.prenom)}</a
-                  ></td
+                  >{#if l.orthographes}<span class="nb">{l.orthographes} orthographes</span
+                    >{/if}</td
                 >
                 <td>{entier(l.valeur1)} → {entier(l.valeur2)}</td>
                 <td>{popularite(l.indice1)} → {popularite(l.indice2)}</td>
@@ -174,7 +183,13 @@
   <p class="petit">
     Variation = popularité de {etat.a2} ÷ popularité de {etat.a1}. Ne sont classés que les prénoms
     d’au moins {etat.sens === 'hausses' ? planchers[0] : planchers[1]} naissances en {etat.a1} et
-    {etat.sens === 'hausses' ? planchers[1] : planchers[0]} en {etat.a2}. Un prénom ouvre sa courbe.
+    {etat.sens === 'hausses' ? planchers[1] : planchers[0]} en {etat.a2}.
+    {#if regroupe}
+      Orthographes regroupées : chaque ligne réunit les orthographes d’un même prénom, sa popularité
+      se lit contre le prénom moyen compté en regroupements.
+      <a href="/methode#orthographes">Comment sont-elles regroupées ?</a>
+    {/if}
+    Un prénom ouvre sa courbe.
     <button type="button" class="lien" onclick={copier}>{copie || 'Copier le lien'}</button>
   </p>
 </section>
@@ -227,6 +242,18 @@
   }
   .tableau a:hover {
     text-decoration: underline;
+  }
+  .nb {
+    margin-left: 8px;
+    color: var(--ink-3);
+    font-size: 12px;
+  }
+  /* Téléphone : sous le nom, pour ne pas pousser la popularité hors de l'écran. */
+  @media (max-width: 600px) {
+    .nb {
+      display: block;
+      margin-left: 0;
+    }
   }
   .variation {
     font-weight: 600;

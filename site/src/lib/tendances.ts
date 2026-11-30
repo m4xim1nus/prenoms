@@ -14,6 +14,8 @@ export interface LigneTendance {
   indice2: number;
   /** `indice2 / indice1`. */
   variation: number;
+  /** Nombre d'orthographes de la famille (orthographes regroupées, si au moins deux). */
+  orthographes?: number;
 }
 
 export interface Tendances {
@@ -49,12 +51,21 @@ export function calculerTendances(
   const horsClassement: { prenom: string; valeur: number }[] = [];
   const vusFin = new Set<string>();
 
-  for (const [prenom, valeur2, , indice2] of fin) {
+  for (const ligne of fin) {
+    const [prenom, valeur2, , indice2] = ligne;
     vusFin.add(prenom);
     const d = parPrenom.get(prenom);
     const valeur1 = d?.[1] ?? 0;
     if (d && valeur1 >= seuilDebut && valeur2 >= seuilFin) {
-      lignes.push({ prenom, valeur1, valeur2, indice1: d[3], indice2, variation: indice2 / d[3] });
+      lignes.push({
+        prenom,
+        valeur1,
+        valeur2,
+        indice1: d[3],
+        indice2,
+        variation: indice2 / d[3],
+        orthographes: ligne[4] ?? d[4]
+      });
     } else if (sens === 'hausses' && valeur2 >= seuilFin) {
       horsClassement.push({ prenom, valeur: valeur2 });
     }

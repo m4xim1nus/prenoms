@@ -3,7 +3,7 @@
 import pandas as pd
 import pytest
 
-from prenoms_pipeline.build import construire_graphies, construire_index
+from prenoms_pipeline.build import construire_annees_k3, construire_graphies, construire_index
 from prenoms_pipeline.graphies import cle_k2, cle_k3, familles, fusionner, libelles
 from prenoms_pipeline.hashing import nom_seau, seau
 from prenoms_pipeline.indice import ajouter_indice
@@ -108,3 +108,17 @@ def test_construire_graphies(mini):
     assert i == round(45 * 3 / 130, 2)                    # N_K3 = 3 familles (CLÉMENT, MATHÉO, LÉA), T = 130
     idx = construire_index(k2, membre_de)
     assert ["MATTÉO", 15, 0, "MATHÉO"] in idx["m"] and ["EMMA", 10, 75] in idx["e"]
+
+
+def test_construire_annees_k3(mini):
+    k2 = ajouter_indice(fusionner(mini, libelles(mini, cle_k2), ZONE), ZONE)
+    _, membre_de, k3 = construire_graphies(k2, libelles(k2, cle_k3), 4, [2010, 2011, 2012])
+    out = construire_annees_k3(k3, membre_de)
+    garcons = out[2012]["1"]
+    assert [l[2] for l in garcons] == list(range(1, len(garcons) + 1))            # rang = position
+    assert [l[1] for l in garcons] == sorted((l[1] for l in garcons), reverse=True)
+    famille = next(l for l in garcons if l[0] == "MATHÉO")
+    assert famille[1] == 45 and len(famille) == 5 and famille[4] == 2             # MATHÉO + MATTÉO
+    assert all(len(l) == 4 for l in garcons if l[0] != "MATHÉO")                  # pas de 5ᵉ élément sans famille
+    assert famille[3] == round(45 * 3 / 130, 2)                                   # N_K3 = 3, T = 130
+    assert construire_annees_k3(k3, membre_de, 40)[2012]["1"] == [l for l in garcons if l[1] >= 40]

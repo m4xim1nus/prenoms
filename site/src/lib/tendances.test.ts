@@ -64,3 +64,21 @@ describe('cas limites', () => {
     expect(t.classables).toBe(0);
   });
 });
+
+describe('familles regroupées', () => {
+  it('reporte le nombre d’orthographes de la famille', () => {
+    const d: LigneAnnee[] = [
+      ['MATHÉO', 400, 1, 20, 5],
+      ['LOUISE', 300, 2, 15]
+    ];
+    const f: LigneAnnee[] = [
+      ['MATHÉO', 800, 1, 40, 5],
+      ['LOUISE', 300, 2, 15]
+    ];
+    const t = calculerTendances(d, f, [20, 50], 'hausses', 10);
+    expect(t.lignes.map((l) => [l.prenom, l.orthographes])).toEqual([
+      ['MATHÉO', 5],
+      ['LOUISE', undefined]
+    ]);
+  });
+});

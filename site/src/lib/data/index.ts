@@ -63,9 +63,20 @@ export function loadPrenoms(prenoms: string[], zone: Zone): Promise<SeriesPrenom
   return Promise.all(prenoms.map((p) => loadPrenom(p, zone)));
 }
 
-/** Le fichier « année » d'une zone ; `undefined` si la zone n'a pas cette année. */
-export function loadAnnee(annee: number, zone: Zone): Promise<FichierAnnee | undefined> {
-  return charger<FichierAnnee>(`annees/${dossierZone(zone)}/${annee}.json`);
+/**
+ * Le fichier « année » d'une zone ; `undefined` si la zone n'a pas cette année. `regroupe` :
+ * celui des familles K3 (orthographes regroupées), France entière seulement, ignoré en département.
+ */
+export function loadAnnee(
+  annee: number,
+  zone: Zone,
+  regroupe = false
+): Promise<FichierAnnee | undefined> {
+  return charger<FichierAnnee>(
+    regroupe && zone === null
+      ? `graphies/annees/${annee}.json`
+      : `annees/${dossierZone(zone)}/${annee}.json`
+  );
 }
 
 /** L'index d'autocomplétion des prénoms commençant par la lettre normalisée de `texte`. */

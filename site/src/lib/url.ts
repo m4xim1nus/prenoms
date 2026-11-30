@@ -155,6 +155,8 @@ export interface EtatTop {
   dpt: Zone;
   /** Taille de liste demandée, `null` = défaut de la zone (`meta.listes`). */
   n: number | null;
+  /** Orthographes regroupées (familles K3, `g=1`) ; sans effet en département. */
+  regroupe: boolean;
 }
 
 export function lireTop(sp: URLSearchParams): EtatTop {
@@ -162,7 +164,8 @@ export function lireTop(sp: URLSearchParams): EtatTop {
     annee: lireAnnee(sp.get('a'), ANNEE_MAX),
     sexe: lireSexe(sp.get('s')),
     dpt: lireDpt(sp.get('d')),
-    n: lireN(sp.get('n'))
+    n: lireN(sp.get('n')),
+    regroupe: sp.get('g') === '1'
   };
 }
 
@@ -172,6 +175,7 @@ export function ecrireTop(e: EtatTop): URLSearchParams {
   poser(params, 's', e.sexe);
   poser(params, 'd', e.dpt);
   poser(params, 'n', e.n === null ? null : String(e.n));
+  if (e.regroupe) params.set('g', '1');
   return params;
 }
 
@@ -186,6 +190,8 @@ export interface EtatTendances {
   dpt: Zone;
   n: number | null;
   sens: Sens;
+  /** Orthographes regroupées (familles K3, `g=1`) ; sans effet en département. */
+  regroupe: boolean;
 }
 
 export function lireTendances(sp: URLSearchParams): EtatTendances {
@@ -198,7 +204,8 @@ export function lireTendances(sp: URLSearchParams): EtatTendances {
     sexe: lireSexe(sp.get('s')),
     dpt: lireDpt(sp.get('d')),
     n: lireN(sp.get('n')),
-    sens: lireChoix(sp.get('sens'), ['hausses', 'baisses'], 'hausses')
+    sens: lireChoix(sp.get('sens'), ['hausses', 'baisses'], 'hausses'),
+    regroupe: sp.get('g') === '1'
   };
 }
 
@@ -210,6 +217,7 @@ export function ecrireTendances(e: EtatTendances): URLSearchParams {
   poser(params, 'd', e.dpt);
   poser(params, 'n', e.n === null ? null : String(e.n));
   if (e.sens !== 'hausses') params.set('sens', e.sens);
+  if (e.regroupe) params.set('g', '1');
   return params;
 }
 
@@ -246,17 +254,22 @@ export function ecrireJumeaux(e: EtatJumeaux): URLSearchParams {
 /**
  * Lien vers la vue Courbes avec un prénom ajouté (depuis un top ou une
  * tendance) aux prénoms déjà tracés (`souvenir`, derniers paramètres de `/`) ;
- * si la courbe est pleine, le plus ancien cède sa place.
+ * si la courbe est pleine, le plus ancien cède sa place. `regroupe` (vue d'origine
+ * en orthographes regroupées, France entière) s'impose au réglage mémorisé des courbes.
  */
 export function lienCourbe(
   prenom: string,
   sexe: Sexe | null,
   dpt: Zone,
-  souvenir?: URLSearchParams | null
+  souvenir?: URLSearchParams | null,
+  regroupe?: boolean
 ): string {
   const etat = lireCourbes(souvenir ?? new URLSearchParams());
   let prenoms = etat.prenoms.filter((p) => p !== prenom);
   if (prenoms.length >= MAX_PRENOMS) prenoms = prenoms.slice(prenoms.length - MAX_PRENOMS + 1);
   prenoms.push(prenom);
-  return avecParams('/', ecrireCourbes({ ...etat, prenoms, sexe, dpt }));
+  return avecParams(
+    '/',
+    ecrireCourbes({ ...etat, prenoms, sexe, dpt, regroupe: regroupe ?? etat.regroupe })
+  );
 }
