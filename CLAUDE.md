@@ -83,20 +83,20 @@ données réelles** et un livrable court validé par Max avant tout code
 
 ## État du projet
 
-- **v1.4.0 poussée le 30/11/2026** (cycle Aide au choix) ; cycle Graphies : v1.2.0, v1.3.0,
+- **v1.4.0 poussée le 30/11/2026** (cycle Aide au choix ; cycle Graphies : v1.2.0, v1.3.0,
   v1.3.1) ; v1.1.0 le 07/09/2026, v1 `1.0.0` le 05/09/2026, sur
   <https://prenoms.technoperchoir.fr> : dépôt public `m4xim1nus/prenoms`,
   Cloudflare Pages exécute `build.sh` (uv → pipeline → `npm run build`) à
   chaque push sur `main`, GitHub Actions ne fait que les tests. 16 997 JSON
   (62 Mo gz) ; 121 tests pytest, 108 tests vitest. Le détail des
   phases 0-5 (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*,
-  celui des cycles Jumeaux (06-07/09/2026) et Graphies (30/11/2026) dans
-  *Cycles livrés*.
-- **Cycle Aide au choix ouvert le 30/11/2026** (`ROADMAP.md`, cadrage
-  `docs/CHOIX.md`) : sixième vue **Idées** (`/idees`), catalogue
-  `choix/{sexe}.json`, nom des familles K3 par sexe ; poussé sur `main`,
-  `1.4.0` taguée le 30/11/2026 ; le cycle reste ouvert jusqu'à sa
-  rotation (« ferme le cycle »).
+  celui des cycles Jumeaux (06-07/09/2026), Graphies et Aide au choix
+  (30/11/2026) dans *Cycles livrés*.
+- **Cycle en cours : Carte d'identité** (ouvert le 01/12/2026, `ROADMAP.md`) :
+  traits d'un prénom (pic, demi-vie, feu de paille, revenants, décollage,
+  origine si le banc le permet) en fiche et en filtres d'Idées ; étape 1,
+  banc d'essai `docs/CARTE.md` (sortie de `pipeline/explo/carte_candidats.py`),
+  pas encore écrite. Cycle Aide au choix fermé le 01/12/2026 (`1.4.0`).
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
   les CSV), cycles Jumeaux, Graphies et Aide au choix (`jumeaux_candidats.py`,
   `graphies_candidats.py`, `choix_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.
@@ -153,7 +153,7 @@ toutes prérendues, état dans l'URL). Svelte 5 runes partout, D3 déclaratif (p
 - Site **statique + JS**, JSON précalculés et budgétés en poids, pas de
   backend, pas de tracking, rien de lourd côté navigateur (pas de DuckDB-WASM).
 - Front **SvelteKit (adapter-static) + D3**, aligné sur le projet Bouclage
-  (`/home/max/dev/bouclage`, même structure `docs/` + `pipeline/` + `site/`).
+  (`/home/max/dev/civique/bouclage`, même structure `docs/` + `pipeline/` + `site/`).
 - Pipeline **Python** lisant le **Parquet Insee** comme source unique,
   paramétré par millésime (édition 2025 = naissances 1900-2025).
 - **Mobile-first honnête** : l'usage typique est sur téléphone.

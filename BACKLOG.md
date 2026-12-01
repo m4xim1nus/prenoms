@@ -16,68 +16,61 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 ---
 
-## À trier
+## Cycle Carte d'identité
 
-- [ ] Recette automatisée : la copie du lien (`navigator.clipboard`) sur
-  téléphone et le département Mayotte (données dès 2012) n'ont été vérifiés
-  qu'à la main (claude, 2026-09-04)
-- [ ] Vue globale : part du top 10 par sexe (garçons 43,9 % en 1950,
+- [→Carte d'identité] Carte d'identité d'un prénom : année du pic, demi-vie (années
+  du pic à la moitié), vitesse de montée et de descente (« feu de paille »,
+  Berger & Le Mens 2009). Médiane mesurée : 9-10 ans pour les pics ≥ 500 ;
+  dépendait de Graphies (CLEMENT et LEA avaient une demi-vie d'un an en
+  2011, pur artefact d'accents), débloqué par la fusion K2 de la 1.2.0
+  (claude, 2026-11-30, vidéo Fouloscopie)
+- [→Carte d'identité] Revenants : prénoms à deux pics de popularité (JULES, ALICE)
+  (claude, 2026-11-30, vidéo Fouloscopie)
+- [→Carte d'identité] Liste « en décollage » : prénoms dans la zone où la croissance
+  d'une année à l'autre est la plus forte (≈ 30 à 1 000 naissances selon
+  la vidéo). À mesurer en popularité, pas en effectifs : en effectifs bruts
+  2000-2025, toutes les tranches baissent avec la natalité (claude,
+  2026-11-30, vidéo Fouloscopie)
+- [→Carte d'identité] Classer les prénoms par « origines » ou « classes »
+  (tags), dans la carte d'identité et en filtres d'Idées, si c'est faisable
+  sans trop de biais (user:F&F, 2026-12-01). Pistes de claude : origine
+  **du mot** (langue de l'étymologie, source ouverte à trouver et à mesurer,
+  Wiktionnaire CC BY-SA ?) et ancrage régional mesuré dans le fichier
+  plutôt qu'origine supposée des porteurs ; classe sociale sans source
+  ouverte (données bac de Coulmont : admis seuls, pas de licence) ; à
+  trancher par Max sur le banc d'essai (claude, 2026-12-01)
+- [→Carte d'identité] Vue globale : part du top 10 par sexe (garçons 43,9 % en 1950,
   25,7 % en 1981, 10,7 % en 2025 ; filles 31,4 % → 8,7 %) et nombre de
   prénoms nouveaux par an (première apparition dans le fichier : 1 012 en
   2015, 722 en 2025). Deux « signatures » de la vidéo Fouloscopie
   (diversification, « mutations ») ; se calcule sur les fichiers existants
   (claude, 2026-11-30)
-- [ ] Page méthode, « pour aller plus loin » : blog de Baptiste Coulmont,
+- [→Carte d'identité] Page méthode, « pour aller plus loin » : blog de Baptiste Coulmont,
   Hahn & Bentley 2003 (dérive culturelle), Berger & Le Mens 2009 (feu de
   paille), Newberry & Plotkin 2022 (prénoms et races de chiens), cités par
   la vidéo Fouloscopie (claude, 2026-11-30)
+- [→Carte d'identité] Recette automatisée : la copie du lien (`navigator.clipboard`) sur
+  téléphone et le département Mayotte (données dès 2012) n'ont été vérifiés
+  qu'à la main (claude, 2026-09-04)
+
+## À trier
+
 - [ ] En-tête « 125 ans de prénoms en France » : sous-titre posé par claude
   pour « mieux marketer » le titre ; Max à valider ou remplacer (claude,
   2026-09-07)
 
 ## À creuser
 
-- [→Aide au choix] Nom d'une famille d'orthographes par sexe : le libellé K3
-  est choisi deux sexes confondus, d'où GABRIEL affiché pour Gabrielle dans
-  le top regroupé des filles, JEANNE pour Jean chez les garçons (11
-  familles du top 200, `docs/CHOIX.md` section A) (claude, 2026-11-30)
-
 - [creuser] Orthographes regroupées (K3) en département : séries de
   familles par département hors limite Cloudflare (+3 232 fichiers), à
   calculer dans le navigateur (≤ 32 seaux) ; national seul au cycle
   Graphies (claude, 2026-11-30)
 
-- [→Aide au choix] Jumeaux de plusieurs prénoms (voisins communs) : la fusion des
-  listes stockées suffit si elles font 20 (`docs/JUMEAUX.md` §3, section F) ;
-  gardé pour un autre cycle ou module (user:moi, 2026-09-06) ; redemandé
-  comme aide au choix (« je donne des prénoms, on m'en propose des
-  similaires ») (user:moi, 2026-11-30)
-- [→Aide au choix] Aide au choix par filtres de profil sur les données
-  existantes : « rare mais pas trop » (entre X et Y naissances en 2025),
-  « en décollage », « intemporel » (popularité stable sur le siècle), « pas
-  celui de ma génération » (user:moi, 2026-11-30)
-- [→Aide au choix] Troisième notion de « similaire » : la sonorité (même
-  terminaison -ine, -o, -an ; longueur ; initiale). Écartée du cycle Jumeaux
-  faute de source fiable ; une règle sur la forme normalisée suffirait
-  peut-être (user:moi, 2026-11-30)
 - [creuser] « Similaire » par profil géographique : parts par département
   proches (NOLWENN en Bretagne, GUILHEM dans le Sud-Ouest) (claude,
   2026-11-30) ; le cycle Aide au choix en prend une version simple, le
   département typique (`docs/CHOIX.md` §2, question 10), la comparaison
   des profils départementaux complets reste à creuser
-- [creuser] Carte d'identité d'un prénom : année du pic, demi-vie (années
-  du pic à la moitié), vitesse de montée et de descente (« feu de paille »,
-  Berger & Le Mens 2009). Médiane mesurée : 9-10 ans pour les pics ≥ 500 ;
-  dépendait de Graphies (CLEMENT et LEA avaient une demi-vie d'un an en
-  2011, pur artefact d'accents), débloqué par la fusion K2 de la 1.2.0
-  (claude, 2026-11-30, vidéo Fouloscopie)
-- [creuser] Liste « en décollage » : prénoms dans la zone où la croissance
-  d'une année à l'autre est la plus forte (≈ 30 à 1 000 naissances selon
-  la vidéo). À mesurer en popularité, pas en effectifs : en effectifs bruts
-  2000-2025, toutes les tranches baissent avec la natalité (claude,
-  2026-11-30, vidéo Fouloscopie)
-- [creuser] Revenants : prénoms à deux pics de popularité (JULES, ALICE)
-  (claude, 2026-11-30, vidéo Fouloscopie)
 - [creuser] Âge des porteurs vivants d'un prénom (« les Jean-Claude ont
   75 ans ») : demande le fichier des personnes décédées de l'Insee (open
   data, prénoms, dates de naissance et de décès), nouvelle source lourde
