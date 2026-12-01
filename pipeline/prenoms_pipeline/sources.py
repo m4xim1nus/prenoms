@@ -4,11 +4,18 @@ Le Parquet Insee est la source unique des séries ; T35 (état civil) ne sert
 qu'à la courbe de couverture de la vue globale. Chaque fichier est identifié
 par URL, sha256 et taille ; `download` ne retélécharge pas un fichier déjà
 présent et conforme, et refuse un fichier dont la somme diffère.
+
+Un téléchargement dont la somme diffère est retenté (ESSAIS fois en tout,
+pause croissante) : depuis Cloudflare Pages, le Parquet de l'Insee arrive
+parfois incomplet (01/12/2026, 4 min de téléchargement et une autre somme ;
+sans doute aussi les échecs des tags v1.2.0 et v1.3.0). La taille reçue est
+journalisée pour distinguer un fichier tronqué d'une source qui a changé.
 """
 
 import hashlib
 import shutil
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -39,6 +46,8 @@ SOURCES: dict[int, dict[str, dict]] = {
 }
 
 ANNEE_MIN = 1900
+ESSAIS = 4
+PAUSES = (10, 30, 60)            # secondes avant le 2ᵉ, 3ᵉ, 4ᵉ essai
 
 
 def annees(millesime: int) -> list[int]:
@@ -69,11 +78,9 @@ def download(millesime: int, raw: Path, copie_depuis: Path | None = None) -> Non
         if local and local.exists():
             print(f"{cle} : copie depuis {local}", file=sys.stderr)
             shutil.copyfile(local, cible)
+            somme = sha256_fichier(cible)
         else:
-            print(f"{cle} : téléchargement de {src['url']}", file=sys.stderr)
-            with urllib.request.urlopen(src["url"], timeout=120) as r, cible.open("wb") as f:
-                shutil.copyfileobj(r, f)
-        somme = sha256_fichier(cible)
+            somme = telecharger(cle, src, cible)
         if somme != src["sha256"]:
             cible.unlink()
             raise SystemExit(
@@ -81,3 +88,29 @@ def download(millesime: int, raw: Path, copie_depuis: Path | None = None) -> Non
                 "la source a changé, mettre à jour sources.py et docs/SOURCES.md"
             )
         print(f"{cle} : {cible} vérifié", file=sys.stderr)
+
+
+def telecharger(cle: str, src: dict, cible: Path, essais: int = ESSAIS) -> str:
+    """Télécharge `src["url"]` dans `cible` jusqu'à obtenir la somme attendue (ou `essais` fois) ; renvoie la
+    dernière somme obtenue."""
+    somme = ""
+    for k in range(essais):
+        if k:
+            pause = PAUSES[min(k - 1, len(PAUSES) - 1)]
+            print(f"{cle} : nouvel essai dans {pause} s ({k + 1}/{essais})", file=sys.stderr)
+            time.sleep(pause)
+        print(f"{cle} : téléchargement de {src['url']}", file=sys.stderr)
+        try:
+            with urllib.request.urlopen(src["url"], timeout=120) as r, cible.open("wb") as f:
+                annonce = r.headers.get("Content-Length")
+                shutil.copyfileobj(r, f)
+        except OSError as e:                      # coupure réseau, délai dépassé : on retente
+            print(f"{cle} : échec du téléchargement ({e})", file=sys.stderr)
+            continue
+        taille = cible.stat().st_size
+        somme = sha256_fichier(cible)
+        if somme == src["sha256"]:
+            return somme
+        print(f"{cle} : {taille} o reçus (annoncés : {annonce or '?'}, attendus : {src.get('taille') or '?'}), "
+              f"sha256 {somme[:12]}… inattendu", file=sys.stderr)
+    return somme

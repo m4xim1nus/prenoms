@@ -90,6 +90,13 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 - [creuser] Fenêtre de zoom dans l'URL partagée ; tranché hors URL le
   2026-09-05 (un lien montre toute la période), à rouvrir seulement si le
   partage d'une plage manque à quelqu'un (`docs/PLAN.md` post-v1)
+- [creuser] Héberger le site sur le NAS de Max plutôt que Cloudflare Pages
+  (d'autres projets y tournent) : lèverait la limite de 20 000 fichiers
+  (16 999 JSON aujourd'hui, marge 3 000). Les échecs de build des 1.2.0,
+  1.3.0 et du 01/12/2026 ne venaient pas de Cloudflare mais du Parquet
+  Insee arrivé tronqué (sha256 différent) : téléchargement retenté depuis
+  le 01/12/2026. À rouvrir si la limite de fichiers bloque un cycle
+  (user:moi, 2026-12-01)
 - [creuser] Aperçus Cloudflare par branche (`*.prenoms-6vj.pages.dev`) :
   chaque push relance le pipeline chez Cloudflare (3 à 5 min, 500 builds
   par mois) ; surveiller si les branches se multiplient (claude,
