@@ -48,13 +48,14 @@ export function rapportTendance(t: number): number {
   return 10 ** (t / 100);
 }
 
-// --- profils (questions 5 à 7)
+// --- profils (questions 5 à 7 ; « en décollage », cycle Carte d'identité, docs/CARTE.md §2)
 
-export type Profil = 'i' | 'r' | 'n';
+export type Profil = 'i' | 'r' | 'n' | 'd';
 export const PROFILS: { code: Profil; nom: string }[] = [
   { code: 'i', nom: 'Intemporel' },
   { code: 'r', nom: 'De retour' },
-  { code: 'n', nom: 'Nouveau' }
+  { code: 'n', nom: 'Nouveau' },
+  { code: 'd', nom: 'En décollage' }
 ];
 
 // --- génération (question 8) : top 100 d'une décennie, bit k = décennie 1900 + 10k

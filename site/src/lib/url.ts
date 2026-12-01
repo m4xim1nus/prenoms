@@ -130,6 +130,8 @@ export interface EtatCourbes {
   autres: string[];
   /** Orthographes regroupées (familles K3, cycle Graphies, `g=1`) ; sans effet en département. */
   regroupe: boolean;
+  /** Prénom dont la carte d'identité est ouverte (`c`, un prénom de `prenoms`, cycle Carte d'identité). */
+  carte: string | null;
 }
 
 export function lireCourbes(sp: URLSearchParams): EtatCourbes {
@@ -141,7 +143,8 @@ export function lireCourbes(sp: URLSearchParams): EtatCourbes {
     mesure: lireChoix(sp.get('m'), ['popularite', 'naissances'], 'popularite'),
     echelle: lireChoix(sp.get('e'), ['log', 'lin'], 'log'),
     autres: lirePrenoms(sp.get('o')).filter((p) => prenoms.includes(p)),
-    regroupe: sp.get('g') === '1'
+    regroupe: sp.get('g') === '1',
+    carte: lirePrenoms(sp.get('c'), 1).find((p) => prenoms.includes(p)) ?? null
   };
 }
 
@@ -154,6 +157,7 @@ export function ecrireCourbes(e: EtatCourbes): URLSearchParams {
   if (e.echelle !== 'log') params.set('e', e.echelle);
   poser(params, 'o', ecrirePrenoms(e.autres.filter((p) => e.prenoms.includes(p))));
   if (e.regroupe) params.set('g', '1');
+  if (e.carte && e.prenoms.includes(e.carte)) params.set('c', prenomVersUrl(e.carte));
   return params;
 }
 
@@ -296,7 +300,7 @@ export function lireIdees(sp: URLSearchParams): EtatIdees {
     sexe: lireSexe(sp.get('s')),
     tranches: tranches || TRANCHES_DEFAUT,
     tendances: lireCodes<Tendance>(sp.get('t'), ['h', 's', 'b']),
-    profils: lireCodes<Profil>(sp.get('q'), ['i', 'r', 'n']),
+    profils: lireCodes<Profil>(sp.get('q'), ['i', 'r', 'n', 'd']),
     eviter: (sp.get('ev') ?? '')
       .split(',')
       .map(Number)
@@ -343,7 +347,8 @@ export function lienCourbe(
   sexe: Sexe | null,
   dpt: Zone,
   souvenir?: URLSearchParams | null,
-  regroupe?: boolean
+  regroupe?: boolean,
+  carte?: boolean
 ): string {
   const etat = lireCourbes(souvenir ?? new URLSearchParams());
   let prenoms = etat.prenoms.filter((p) => p !== prenom);
@@ -351,6 +356,13 @@ export function lienCourbe(
   prenoms.push(prenom);
   return avecParams(
     '/',
-    ecrireCourbes({ ...etat, prenoms, sexe, dpt, regroupe: regroupe ?? etat.regroupe })
+    ecrireCourbes({
+      ...etat,
+      prenoms,
+      sexe,
+      dpt,
+      regroupe: regroupe ?? etat.regroupe,
+      carte: carte ? prenom : etat.carte
+    })
   );
 }

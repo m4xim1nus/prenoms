@@ -23,6 +23,22 @@ dans `pipeline/data/raw/` ne servent qu'aux scripts exploratoires de
 `pipeline/explo/` ; le national du Parquet leur est identique ligne à ligne
 (vérifié le 04/09/2026).
 
+## Wiktionnaire (cycle Carte d'identité)
+
+| Source | Fichier versionné | Instantané | Taille | sha256 |
+|---|---|---|---|---|
+| Wiktionnaire français, sections « Étymologie » des pages de prénoms (API MediaWiki, `https://fr.wiktionary.org/w/api.php`) | `pipeline/sources/origines.csv` | 01/12/2026 | 124 395 o | `b99a3eac1c04fe8bca97c9ec6f54d525982618948150f17b95a7f6d0b2e4dee0` |
+
+**Licence** : CC BY-SA 4.0, contributeurs du Wiktionnaire ; le CSV et la
+citation de chaque carte (`carte/{sexe}.json`) sont sous la même licence,
+attribution sur la carte et la page méthode. 3 405 titres demandés (noms
+par sexe des familles K3 d'au moins 20 naissances en 2025 ou 100 une
+année), 2 648 pages, 1 340 citations. Le pipeline lit le CSV et ne
+contacte jamais le Wiktionnaire : l'instantané se régénère à la main
+(`explo/origines_wiktionnaire.py fetch` puis `extraire`, ≈ 10 min avec les
+limites de débit de l'API, wikitexte brut gardé dans `pipeline/data/raw/`,
+gitignoré). Usage et limites : `docs/CARTE.md` §3.
+
 ## Note de lecture du Parquet
 
 - 6 622 949 lignes, colonnes `sexe` (chaîne `1`/`2`), `prenom`, `periode`

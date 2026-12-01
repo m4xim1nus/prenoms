@@ -239,8 +239,10 @@
         <b>Intemporel</b> : jamais moins d’un tiers du prénom moyen d’une décennie depuis 1900, et
         jamais plus de vingt fois d’écart entre deux décennies (Paul, Charles, Hélène, Claire).
         <b>De retour</b> : plus donné que le prénom moyen avant 1950 et aujourd’hui, au moins dix
-        fois moins entre 1960 et 1999 (Jules, Léon, Louise, Rose). <b>Nouveau</b> : jamais 20 naissances
-        une année avant 1990.
+        fois moins entre 1960 et 1999 (Jules, Léon, Louise, Rose). <b>Nouveau</b> : jamais 20
+        naissances une année avant 1990. <b>En décollage</b> : popularité au moins deux fois celle d’il
+        y a cinq ans, entre 50 et 999 naissances en 2025, et déjà au moins 10 par an il y a cinq ans (Isaïah,
+        Emilio, Albane, Billie).
       </li>
       <li>
         <b>Pas à la mode dans les années…</b> : écarte les 100 prénoms les plus donnés de la décennie.
@@ -255,6 +257,85 @@
       Les chiffres et les seuils ont été choisis sur les données réelles (détail dans
       <code>docs/CHOIX.md</code> du dépôt).
     </p>
+  </section>
+
+  <section id="carte">
+    <h2>La carte d’identité</h2>
+    <p>
+      Dans la vue Courbes, France entière, « Carte d’identité » résume l’histoire d’un prénom, ses
+      orthographes qui se prononcent pareil comptées ensemble. Une carte existe pour les prénoms
+      donnés au moins 20 fois une même année : en dessous, un pic ne veut rien dire.
+    </p>
+    <ul>
+      <li>
+        <b>Au plus haut</b> : l’année où la popularité, lissée sur cinq ans, est la plus forte. Le lissage
+        évite qu’un arrondi à 5 près décide de l’année.
+      </li>
+      <li>
+        <b>Montée, descente</b> : le nombre d’années pour passer de la moitié du pic au pic, puis du
+        pic à la moitié. La moitié des prénoms mettent 9 ans à monter et 11 ans à redescendre.
+        <b>Feu de paille</b>
+        : monté et retombé en 15 ans ou moins, comme un prénom sur cinq environ (Kevin, Nathalie, Sébastien)
+        ; <b>durable</b> : au moins 40 ans au-dessus de la moitié de son pic (Jean, Pierre, Anne) ; ces
+        deux mots ne sont posés que sur un pic d’au moins 100 naissances.
+      </li>
+      <li>
+        <b>Deux époques</b> : deux sommets au-dessus du prénom moyen, séparés par un creux au moins dix
+        fois plus bas que les deux (Jules, Louise, mais aussi Julie ou Pauline, revenues dans les années
+        1980).
+      </li>
+      <li>
+        <b>Génération</b> : les années où le nombre d’enfants nés depuis 1900 sous ce prénom atteint le
+        quart, la moitié et les trois quarts du total. Ce n’est pas l’âge des personnes vivantes : le
+        fichier ne connaît pas les décès.
+      </li>
+      <li>
+        <b>Où on le donne</b> : jusqu’à trois départements où le prénom est au moins trois fois plus donné
+        qu’en moyenne depuis 1990 (même règle que le département typique des Idées).
+      </li>
+      <li>
+        <b>Origine du mot</b> : la phrase d’étymologie du
+        <a href="https://fr.wiktionary.org/" target="_blank" rel="noopener noreferrer"
+          >Wiktionnaire</a
+        >
+        (licence CC BY-SA 4.0), citée telle quelle, avec un lien vers la page. Le site ne classe pas les
+        prénoms par origine : le Wiktionnaire renseigne bien moins les prénoms bretons ou turcs que les
+        autres, va plus ou moins loin dans l’étymologie d’une page à l’autre, et confond parfois un prénom
+        avec une ville. Un filtre par origine aurait fait de ces trous un tri. Et l’origine d’un mot ne
+        dit rien des personnes qui le portent. Le site ne dit rien non plus du milieu social : aucune
+        source ouverte ne le permet sans caricature.
+      </li>
+    </ul>
+    <p>
+      Les définitions et les seuils ont été choisis sur les données réelles (détail dans
+      <code>docs/CARTE.md</code> du dépôt).
+    </p>
+  </section>
+
+  <section id="plus-loin">
+    <h2>Pour aller plus loin</h2>
+    <ul>
+      <li>
+        Le blog de <a href="https://coulmont.com/blog/" target="_blank" rel="noopener noreferrer"
+          >Baptiste Coulmont</a
+        >, sociologue des prénoms, et son livre <i>Sociologie des prénoms</i> (La Découverte).
+      </li>
+      <li>
+        Hahn &amp; Bentley (2003), <i
+          >Drift as a mechanism for cultural change: an example from baby names</i
+        > : la mode des prénoms ressemble à une dérive au hasard.
+      </li>
+      <li>
+        Berger &amp; Le Mens (2009), <i
+          >How adoption speed affects the abandonment of cultural tastes</i
+        > : ce qui monte vite redescendrait vite (le « feu de paille »). Sur les prénoms français depuis
+        1900, le lien est faible : la durée de la montée dit peu de celle de la descente.
+      </li>
+      <li>
+        Newberry &amp; Plotkin (2022), <i>Measuring frequency-dependent selection in culture</i> : comment
+        le fait d’être déjà courant freine ou pousse un prénom.
+      </li>
+    </ul>
   </section>
 
   <section id="mise-a-jour">

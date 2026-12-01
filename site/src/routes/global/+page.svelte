@@ -81,6 +81,32 @@
       points: k3[s].map(([a, T, , H]) => [a, partHorsDominante(T, H ?? 0)] as [number, number])
     }));
   });
+  /** Signatures de la diversification (cycle Carte d'identité, docs/CARTE.md §H), France entière. */
+  const topDix = $derived.by((): SerieGlobale[] => {
+    if (!global?.signatures) return [];
+    return SEXES.map((s) => {
+      const T = new Map(global![s].map(([a, t]) => [a, t]));
+      return {
+        nom: NOM[s],
+        couleur: COULEUR[s],
+        points: global!
+          .signatures![s].filter(([a]) => T.get(a))
+          .map(([a, top]) => [a, (100 * top) / T.get(a)!] as [number, number])
+      };
+    });
+  });
+  const nouveaux = $derived.by((): SerieGlobale[] => {
+    if (!global?.signatures) return [];
+    return SEXES.map((s) => ({
+      nom: NOM[s],
+      couleur: COULEUR[s],
+      points: global!
+        .signatures![s].filter(([a]) => a > ANNEE_MIN)
+        .map(([a, , n]) => [a, n] as [number, number])
+    }));
+  });
+  const signature = (series: SerieGlobale[], s: Sexe, annee: number) =>
+    series[SEXES.indexOf(s)]?.points.find(([a]) => a === annee)?.[1] ?? 0;
   const couverture = $derived.by((): SerieGlobale[] => {
     if (!global?.etat_civil) return [];
     return SEXES.map((s) => {
@@ -192,6 +218,21 @@
         format={(v) => (v > 0 && v < 10 ? decimal(v, 1) : entier(v))}
         bind:survol
       />
+      {#if topDix.length}
+        <PanneauGlobal
+          titre="Part du top 10"
+          sousTitre="Naissances sous les dix prénoms les plus donnés de l’année, en % des naissances du fichier"
+          series={topDix}
+          format={pourcent}
+          bind:survol
+        />
+        <PanneauGlobal
+          titre="Prénoms nouveaux"
+          sousTitre="Prénoms diffusés pour la première fois (au moins 3 naissances), depuis 1901"
+          series={nouveaux}
+          bind:survol
+        />
+      {/if}
       {#if enPlus.length}
         <PanneauGlobal
           titre="Orthographes en plus"
@@ -239,6 +280,21 @@
         popularité rapporte chaque prénom au prénom moyen de son année, plutôt qu’aux naissances.
         <a href="/methode#popularite">Comment est calculée la popularité ?</a>
       </p>
+      {#if topDix.length}
+        <p>
+          <b>Les grands prénoms pèsent de moins en moins</b> : les dix prénoms les plus donnés
+          réunissaient {decimal(signature(topDix, '1', 1950), 0)} % des garçons et {decimal(
+            signature(topDix, '2', 1950),
+            0
+          )} % des filles nés en 1950, {decimal(signature(topDix, '1', ANNEE_MAX), 0)} % et {decimal(
+            signature(topDix, '2', ANNEE_MAX),
+            0
+          )} % en {ANNEE_MAX}. Chaque année, quelques centaines de prénoms apparaissent pour la
+          première fois dans le fichier ({entier(
+            signature(nouveaux, '1', ANNEE_MAX) + signature(nouveaux, '2', ANNEE_MAX)
+          )} en {ANNEE_MAX}, garçons et filles).
+        </p>
+      {/if}
       {#if ortho}
         <p>
           <b>Une partie de la hausse est orthographique</b> : en {ANNEE_MAX}, 100 prénoms s’écrivent

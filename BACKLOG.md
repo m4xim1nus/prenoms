@@ -97,6 +97,18 @@ Triage en lot au début de chaque cycle. Process complet dans `CLAUDE.md`
 
 ## Refusé
 
+- [refusé] Classer les prénoms par origine culturelle des porteurs
+  (« prénom maghrébin, africain… ») ou par classe sociale : aucune source
+  ouverte, étiquette posée sur des personnes, stigmatisante ; seule
+  l'origine **du mot** est citée dans la carte d'identité (user:F&F,
+  2026-12-01 ; décision par délégation de Max, `docs/CARTE.md` §3)
+- [refusé] Filtre « origine du mot » dans Idées : le Wiktionnaire renseigne
+  28 % des prénoms bretons, 25 % de ceux d'Alsace-Moselle, 51 % de ceux
+  d'outre-mer, va plus ou moins loin d'une page à l'autre (ISAAC « du
+  latin », RAPHAËL « du latin, de l'hébreu ») et confond des homonymes
+  (MILAN, SOFIA) ; à rouvrir seulement avec une source plus régulière
+  (claude, 2026-12-01, `docs/CARTE.md` §3)
+
 - [refusé] Codage visuel sous 20 naissances sur la courbe (segment estompé,
   points creux) : un seul trait continu par série, la mention « effectif
   faible » ne vit que dans l'info-bulle (user:moi, 2026-09-05, « on arrête

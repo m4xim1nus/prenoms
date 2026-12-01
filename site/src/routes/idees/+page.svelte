@@ -305,7 +305,8 @@
             </div>
             <p class="aide">
               Intemporel : donné à toutes les époques. De retour : courant avant 1950, presque
-              oublié ensuite, revenu. Nouveau : apparu depuis 1990.
+              oublié ensuite, revenu. Nouveau : apparu depuis 1990. En décollage : deux fois plus
+              donné qu’il y a cinq ans, pas encore courant.
             </p>
           </div>
           <div class="filtre">
@@ -423,7 +424,9 @@
                   <MiniCourbe fenetres={i.fenetres} />
                   <div class="corps">
                     <div class="haut">
-                      <a class="nom" href={lienCourbe(i.nom, etat.sexe, null, souvenir('/'), true)}
+                      <a
+                        class="nom"
+                        href={lienCourbe(i.nom, etat.sexe, null, souvenir('/'), true, true)}
                         >{capitaliser(i.nom)}</a
                       >
                       <span class="chiffre"

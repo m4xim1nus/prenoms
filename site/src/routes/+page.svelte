@@ -3,11 +3,20 @@
   import { untrack } from 'svelte';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
   import { capitaliser } from '$lib/casse';
-  import { loadFamilleK3, loadGlobal, loadGraphies, loadPrenoms, resoudrePrenom } from '$lib/data';
+  import {
+    loadCarte,
+    loadFamilleK3,
+    loadGlobal,
+    loadGraphies,
+    loadPrenoms,
+    resoudrePrenom
+  } from '$lib/data';
+  import { lireCarte } from '$lib/carte';
   import { assurerMeta, metaStore } from '$lib/data/meta.svelte';
   import { ANNEE_MAX, ANNEE_MIN, ANNEES } from '$lib/data/millesime';
   import type {
     EntreeIndex,
+    FichierCarte,
     GraphiesSexe,
     LigneGlobal,
     Serie,
@@ -24,6 +33,7 @@
   import ChampPrenom from '$lib/components/ChampPrenom.svelte';
   import Courbes from '$lib/components/Courbes.svelte';
   import Legende from '$lib/components/Legende.svelte';
+  import PanneauCarte from '$lib/components/PanneauCarte.svelte';
   import PanneauGraphies from '$lib/components/PanneauGraphies.svelte';
   import Phrase from '$lib/components/Phrase.svelte';
   import Segment from '$lib/components/Segment.svelte';
@@ -135,6 +145,29 @@
       ? familleDe(panneau, etat.sexe)
       : undefined
   );
+
+  // --- carte d'identité (cycle Carte d'identité, docs/CARTE.md §4) : France entière,
+  // famille K3 du prénom, `c=` dans le lien ; le fichier d'un sexe se charge à l'ouverture.
+  const fichiersCarte = new SvelteMap<Sexe, FichierCarte | null>();
+  const carteOuverte = $derived(national && etat.sexe ? etat.carte : null);
+  $effect(() => {
+    const sexe = etat.sexe;
+    if (!carteOuverte || !sexe || untrack(() => fichiersCarte.has(sexe))) return;
+    fichiersCarte.set(sexe, null);
+    loadCarte(sexe).then((f) => fichiersCarte.set(sexe, f ?? null));
+  });
+  const donneesCarte = $derived.by(() => {
+    if (!carteOuverte || !etat.sexe) return undefined;
+    const f = fichiersCarte.get(etat.sexe);
+    const famille = familles.get(carteOuverte);
+    if (!f || famille === undefined) return undefined; // en chargement
+    const ligne = f.lignes[famille ?? carteOuverte];
+    return ligne ? lireCarte(ligne) : null;
+  });
+  function basculerCarte(prenom: string) {
+    modifier({ carte: etat.carte === prenom ? null : prenom });
+  }
+
   function ajouterOrthographe(prenom: string) {
     if (etat.prenoms.includes(prenom)) return;
     let prenoms = [...etat.prenoms, prenom];
@@ -388,6 +421,28 @@
       />
     {/if}
 
+    {#if national && etat.sexe && etat.prenoms.length}
+      <p class="cartes">
+        <span>Carte d’identité :</span>
+        {#each etat.prenoms as p, i (p)}{#if i}<span class="sep">·</span>{/if}<button
+            type="button"
+            aria-expanded={carteOuverte === p}
+            onclick={() => basculerCarte(p)}>{capitaliser(p)}</button
+          >{/each}
+      </p>
+    {/if}
+
+    {#if carteOuverte && etat.sexe}
+      <PanneauCarte
+        prenom={carteOuverte}
+        sexe={etat.sexe}
+        carte={donneesCarte}
+        orthographes={familleDe(carteOuverte, etat.sexe)?.graphies.length ?? 1}
+        departements={meta?.departements ?? {}}
+        onfermer={() => modifier({ carte: null })}
+      />
+    {/if}
+
     {#if sujet}
       <Phrase
         prenom={sujet.prenom}
@@ -511,6 +566,28 @@
 </section>
 
 <style>
+  .cartes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 6px;
+    font-size: 13px;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  .cartes button {
+    border: 0;
+    background: none;
+    padding: 2px 0;
+    font-size: 13px;
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .cartes button[aria-expanded='true'] {
+    color: var(--ink);
+    font-weight: 600;
+  }
   .vue {
     display: grid;
     gap: 16px;

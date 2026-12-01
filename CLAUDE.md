@@ -74,6 +74,10 @@ données réelles** et un livrable court validé par Max avant tout code
    `pipeline/explo/graphies_candidats.py`, questions à Max en §4.
    `docs/CHOIX.md` — banc d'essai et définitions de la vue Idées (cycle
    Aide au choix), sortie de `pipeline/explo/choix_candidats.py`.
+   `docs/CARTE.md` — banc d'essai et définitions de la carte d'identité
+   (cycle Carte d'identité), sortie de `pipeline/explo/carte_candidats.py` ;
+   §3 : pourquoi ni origine des porteurs, ni classe sociale, ni filtre par
+   origine du mot (citation du Wiktionnaire seulement).
 6. `docs/archive/PHASE2.md` à `PHASE5.md` — journaux des phases de la v1,
    figés (décisions datées, recettes, rapports de poids). À consulter pour
    le « pourquoi » d'une décision, pas pour l'état du projet.
@@ -92,14 +96,17 @@ données réelles** et un livrable court validé par Max avant tout code
   phases 0-5 (04-05/09/2026) est dans `ROADMAP.md` *Historique pré-1.0*,
   celui des cycles Jumeaux (06-07/09/2026), Graphies et Aide au choix
   (30/11/2026) dans *Cycles livrés*.
-- **Cycle en cours : Carte d'identité** (ouvert le 01/12/2026, `ROADMAP.md`) :
-  traits d'un prénom (pic, demi-vie, feu de paille, revenants, décollage,
-  origine si le banc le permet) en fiche et en filtres d'Idées ; étape 1,
-  banc d'essai `docs/CARTE.md` (sortie de `pipeline/explo/carte_candidats.py`),
-  pas encore écrite. Cycle Aide au choix fermé le 01/12/2026 (`1.4.0`).
+- **Cycle en cours : Carte d'identité** (ouvert le 01/12/2026, `ROADMAP.md`,
+  cadrage `docs/CARTE.md`) : panneau « Carte d'identité » dans Courbes
+  (`c=`), `carte/{sexe}.json`, profil « en décollage » dans Idées, part du
+  top 10 et prénoms nouveaux dans Globale ; étapes 1 à 4 faites et
+  poussées sur `main` le 01/12/2026, **sans** CHANGELOG ni tag : reste la
+  recette de Max. Cycle Aide au choix fermé le 01/12/2026 (`1.4.0`).
 - `pipeline/explo/` contient les scripts exploratoires : phases 1-2 (lisent
-  les CSV), cycles Jumeaux, Graphies et Aide au choix (`jumeaux_candidats.py`,
-  `graphies_candidats.py`, `choix_candidats.py`, lisent le Parquet) ; ce ne sont pas le pipeline.
+  les CSV), cycles Jumeaux, Graphies, Aide au choix et Carte d'identité
+  (`jumeaux_candidats.py`, `graphies_candidats.py`, `choix_candidats.py`,
+  `carte_candidats.py`, lisent le Parquet ; `origines_wiktionnaire.py`
+  télécharge l'instantané du Wiktionnaire) ; ce ne sont pas le pipeline.
 
 ## Commandes
 
@@ -129,7 +136,9 @@ Package `pipeline/prenoms_pipeline/` : `sources.py` (URL, sha256, dates
 FM), `indice.py`, `hashing.py` (crc32, seaux), `normalise.py`,
 `departements.py` (101 noms), `graphies.py` (clés K2/K3, libellés,
 noms par sexe, fusion des familles, `docs/GRAPHIES.md`), `choix.py` (catalogue
-de la vue Idées, `docs/CHOIX.md`), `jumeaux.py` (voisins « même courbe » et
+de la vue Idées, `docs/CHOIX.md`), `carte.py` (cartes d'identité,
+`docs/CARTE.md`), `origines.py` (citations du Wiktionnaire, lues dans
+`pipeline/sources/origines.csv`, versionné, CC BY-SA 4.0), `jumeaux.py` (voisins « même courbe » et
 « même rythme », toutes paires numpy, `docs/JUMEAUX.md` §5), `build.py` (une
 fonction pure par famille de fichiers, écriture département par
 département), `check.py` (budgets SPEC §2), `cli.py`. Python 3.12 via uv,
@@ -137,11 +146,11 @@ numpy, pandas 3, pyarrow 25.
 
 Site `site/src/` : `lib/data/` (`millesime.ts` constantes du millésime,
 `types.ts`, `index.ts` chargement avec cache, `meta.svelte.ts`) ; fonctions
-pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces,jumeaux,departements,graphies,idees}.ts` ;
+pures testées `lib/{hash,normalise,casse,format,url,segments,tendances,traces,jumeaux,departements,graphies,idees,carte}.ts` ;
 `lib/navigation.ts` (garde `browser` : `url.searchParams` est interdit au
 prerender) ; `lib/memoire.svelte.ts` (derniers paramètres de chaque vue,
 `sessionStorage`, lus par les onglets) ; `lib/components/` (`Courbes`, `Legende`, `Phrase`, `InfoBulle`,
-`PanneauGraphies`, `ChampPrenom`, `Segment`, `SelecteurZone`, `SelecteurAnnee`, `Selecteurs`,
+`PanneauGraphies`, `PanneauCarte`, `ChampPrenom`, `Segment`, `SelecteurZone`, `SelecteurAnnee`, `Selecteurs`,
 `EnTetePopularite`, `PanneauGlobal`, `GrapheVoisins`, `ListeVoisins`, `MiniCourbe`,
 `Onglets` (barre en ligne sur grand écran, bouton de menu sur téléphone),
 `Bandeau`) ; `lib/jumeaux.ts` (sexe dominant, voisins à dessiner) ;

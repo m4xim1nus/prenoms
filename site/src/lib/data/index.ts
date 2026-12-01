@@ -10,6 +10,7 @@ import { lettreIndex } from '../normalise';
 import { BASE_DONNEES } from './millesime';
 import type {
   CatalogueChoix,
+  FichierCarte,
   EntreeIndex,
   FichierAnnee,
   Global,
@@ -138,6 +139,11 @@ export async function loadJumeaux(prenom: string): Promise<JumeauxPrenom> {
 /** Le catalogue de la vue Idées pour un sexe (France entière, familles K3). */
 export function loadChoix(sexe: Sexe): Promise<CatalogueChoix | undefined> {
   return charger<CatalogueChoix>(`choix/${sexe}.json`);
+}
+
+/** Les cartes d'identité d'un sexe (France entière, familles K3, cycle Carte d'identité). */
+export function loadCarte(sexe: Sexe): Promise<FichierCarte | undefined> {
+  return charger<FichierCarte>(`carte/${sexe}.json`);
 }
 
 export function loadGlobal(zone: Zone): Promise<Global | undefined> {

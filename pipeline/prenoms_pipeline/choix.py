@@ -14,7 +14,8 @@ reçoit l'effectif fictif EFFECTIF_ABSENT (comme `jumeaux.matrice_log`) :
 - tendance : `t = moyenne(M, 3 dernières années) − moyenne(M, 3 années cinq ans
   plus tôt)`, stockée `round(100 × t)`, `null` sous PLANCHER_TENDANCE naissances ;
 - profils, sur `D` = moyenne de `M` par décennie civile (la dernière est partielle) :
-  `i` intemporel, `r` revenu, `n` nouveau (définitions dans `profils`) ;
+  `i` intemporel, `r` revenu, `n` nouveau (définitions dans `profils`), `d` en décollage
+  (`decollage`, cycle Carte d'identité) ;
 - décennies : masque de bits, bit k = famille dans le top TOP_DECENNIE (naissances
   cumulées) de la décennie 1900 + 10k ;
 - département typique : celui où la famille est la plus sur-représentée depuis
@@ -35,6 +36,9 @@ ANNEE_DPT = 1990
 Q_MIN = 3.0
 V_DPT_MIN = 50
 ANNEE_NOUVEAU = 1990
+DECOLLAGE = 2.0
+DECOLLAGE_MIN, DECOLLAGE_MAX = 50, 999
+DECOLLAGE_AVANT = 10
 
 
 def fenetres(M: np.ndarray, annees_: list[int]) -> tuple[int, np.ndarray]:
@@ -74,8 +78,8 @@ def profils(M: np.ndarray, V: np.ndarray, W: np.ndarray, annees_: list[int]) -> 
             for k in range(len(M))]
 
 
-def departements_typiques(dpt: pd.DataFrame, libelle_k3: dict[str, str]) -> dict[tuple[str, str], str]:
-    """{(sexe, clé K3): code du département typique} (docs/CHOIX.md §2, question 10) ; `dpt` = familles K2."""
+def surrepresentation(dpt: pd.DataFrame, libelle_k3: dict[str, str]) -> pd.DataFrame:
+    """Par (sexe, famille K3, dpt) depuis ANNEE_DPT : `v` naissances, `q` = (v_dpt / v_france) / (T_dpt / T_france)."""
     d = dpt[dpt["annee"] >= ANNEE_DPT]
     d = d.assign(famille=d["prenom"].map(libelle_k3).fillna(d["prenom"]))
     f = d.groupby(["sexe", "famille", "dpt"])["valeur"].sum().rename("v").reset_index()
@@ -83,10 +87,26 @@ def departements_typiques(dpt: pd.DataFrame, libelle_k3: dict[str, str]) -> dict
     f = f.merge(d.groupby(["sexe", "dpt"])["valeur"].sum().rename("td").reset_index(), on=["sexe", "dpt"])
     f = f.merge(d.groupby("sexe")["valeur"].sum().rename("tn").reset_index(), on="sexe")
     f["q"] = (f["v"] / f["vn"]) / (f["td"] / f["tn"])
+    return f
+
+
+def departements_typiques(dpt: pd.DataFrame, libelle_k3: dict[str, str]) -> dict[tuple[str, str], str]:
+    """{(sexe, clé K3): code du département typique} (docs/CHOIX.md §2, question 10) ; `dpt` = familles K2."""
+    f = surrepresentation(dpt, libelle_k3)
     f = f[f["v"] >= V_DPT_MIN].sort_values(["sexe", "famille", "q", "dpt"], ascending=[True, True, False, True],
                                           kind="stable").drop_duplicates(["sexe", "famille"])
     f = f[f["q"] >= Q_MIN]
     return {(x, fam): code for x, fam, code in zip(f["sexe"], f["famille"], f["dpt"])}
+
+
+def decollage(V: np.ndarray, t: np.ndarray) -> np.ndarray:
+    """Profil `d`, « en décollage » (cycle Carte d'identité, docs/CARTE.md §2) : popularité 2023-2025 au moins
+    DECOLLAGE fois celle de 2018-2020 (`t` = écart log10 de la tendance), entre DECOLLAGE_MIN et
+    DECOLLAGE_MAX naissances la dernière année, au moins DECOLLAGE_AVANT par an en moyenne cinq ans plus
+    tôt (un nouveau-venu n'a pas de décollage à mesurer)."""
+    v = V[:, -1]
+    return (t >= np.log10(DECOLLAGE)) & (v >= DECOLLAGE_MIN) & (v <= DECOLLAGE_MAX) \
+        & (V[:, -8:-5].mean(axis=1) >= DECOLLAGE_AVANT)
 
 
 def construire_choix(k3: pd.DataFrame, dpt: pd.DataFrame, libelle_k3: dict[str, str],
@@ -110,6 +130,7 @@ def construire_choix(k3: pd.DataFrame, dpt: pd.DataFrame, libelle_k3: dict[str, 
         catalogue = (v > 0) | (V.max(axis=1) >= PLANCHER_CATALOGUE)
         t = M[:, -3:].mean(axis=1) - M[:, -8:-5].mean(axis=1)
         prof = profils(M, V, W, annees_)
+        prof = [p + "d" if dec else p for p, dec in zip(prof, decollage(V, t))]
         debuts, S = decennies(V, annees_, np.sum)
         rang = (-S).argsort(axis=0, kind="stable").argsort(axis=0, kind="stable") + 1
         bits = ((rang <= TOP_DECENNIE) * (1 << ((np.array(debuts) - 1900) // 10))).sum(axis=1)

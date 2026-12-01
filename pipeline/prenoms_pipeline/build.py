@@ -20,6 +20,11 @@ Cycle Aide au choix (docs/CHOIX.md) : une famille K3 porte un nom par sexe
 (`graphies.noms_par_sexe`, JEAN et JEANNE pour une même famille), repris
 dans `graphies/annees` ; le catalogue de la vue Idées est `choix/{sexe}.json`
 (`choix.py`).
+
+Cycle Carte d'identité (docs/CARTE.md) : une carte par famille du catalogue,
+`carte/{sexe}.json` (`carte.py`, origines du mot lues dans
+`sources/origines.csv`, `origines.py`) ; `global/nat.json` gagne `signatures`
+(part du top 10, prénoms nouveaux par an).
 """
 
 import json
@@ -30,7 +35,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import choix
+from . import carte, choix
+from .origines import lire_origines
 from .departements import DEPARTEMENTS
 from .graphies import ANNEE_LIBELLE, cle_k2, cle_k3, familles, fusionner, libelles, noms_par_sexe
 from .hashing import SEAUX_DPT, SEAUX_NAT, nom_seau, seau
@@ -169,6 +175,27 @@ def construire_global_k3(nat: pd.DataFrame, libelle_k3: dict[str, str]) -> dict[
             for x, gg in g.groupby("sexe") if x in SEXES}
 
 
+def construire_signatures(nat: pd.DataFrame) -> dict[str, list]:
+    """{sexe: [[annee, top 10, nouveaux, naissances sous un nouveau], …]} sur les familles K2 nationales.
+
+    `top 10` = naissances des dix prénoms les plus donnés de l'année ; `nouveaux` = prénoms diffusés pour
+    la première fois cette année-là pour ce sexe (0 la première année du fichier, qui n'a pas d'avant) ;
+    la part du top 10 se lit `top 10 / T` avec le T de `global` (docs/CARTE.md §H).
+    """
+    out = {}
+    for x, d in nat.groupby("sexe", sort=True):
+        if x not in SEXES:
+            continue
+        top = (d.sort_values(["annee", "valeur", "prenom"], ascending=[True, False, True], kind="stable")
+               .groupby("annee").head(10).groupby("annee")["valeur"].sum())
+        prem = d.groupby("prenom")["annee"].transform("min")
+        premiere = int(d["annee"].min())
+        nouv = d[(d["annee"] == prem) & (d["annee"] > premiere)].groupby("annee")["valeur"].agg(["size", "sum"])
+        out[x] = [[int(a), int(top[a]), int(nouv["size"].get(a, 0)), int(nouv["sum"].get(a, 0))]
+                  for a in sorted(top.index)]
+    return out
+
+
 def construire_graphies(nat: pd.DataFrame, libelle_k3: dict[str, str], n_seaux: int,
                         annees_: list[int]) -> tuple[dict[str, dict], dict[str, str], pd.DataFrame]:
     """Familles K3 d'au moins deux membres, national (`nat` = familles K2 avec indice).
@@ -226,7 +253,13 @@ def construire_meta(millesime: int) -> dict:
                      "annee_libelle": ANNEE_LIBELLE},
         "choix": {"plancher_catalogue": choix.PLANCHER_CATALOGUE, "plancher_tendance": choix.PLANCHER_TENDANCE,
                   "pas": choix.PAS, "top_decennie": choix.TOP_DECENNIE, "annee_dpt": choix.ANNEE_DPT,
-                  "q_min": choix.Q_MIN, "v_dpt_min": choix.V_DPT_MIN, "annee_nouveau": choix.ANNEE_NOUVEAU},
+                  "q_min": choix.Q_MIN, "v_dpt_min": choix.V_DPT_MIN, "annee_nouveau": choix.ANNEE_NOUVEAU,
+                  "decollage": choix.DECOLLAGE, "decollage_naissances": [choix.DECOLLAGE_MIN, choix.DECOLLAGE_MAX],
+                  "decollage_avant": choix.DECOLLAGE_AVANT},
+        "carte": {"plancher": carte.PLANCHER_CARTE, "lissage": carte.LISSAGE, "lissage_epoques": carte.LISSAGE_EPOQUES,
+                  "plancher_etiquette": carte.PLANCHER_ETIQUETTE, "feu_de_paille": carte.FEU_DE_PAILLE,
+                  "durable": carte.DURABLE, "creux": carte.CREUX, "nb_dpt": carte.NB_DPT,
+                  "origines": "Wiktionnaire français, CC BY-SA 4.0 (sources/origines.csv)"},
     }
 
 
@@ -280,9 +313,13 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     for a, obj in construire_annees_k3(k3, nb, PLANCHER_ANNEES_NAT, noms).items():
         ecrire(out, f"graphies/annees/{a}.json", obj)
     _log("familles de graphies (K3) nationales", t0)
-    for x, obj in choix.construire_choix(k3, dpt, libelle_k3, noms, ans, nb).items():
+    catalogue = choix.construire_choix(k3, dpt, libelle_k3, noms, ans, nb)
+    for x, obj in catalogue.items():
         ecrire(out, f"choix/{x}.json", obj)
     _log("catalogue de la vue Idées", t0)
+    for x, obj in carte.construire_carte(k3, dpt, libelle_k3, noms, ans, lire_origines(), catalogue).items():
+        ecrire(out, f"carte/{x}.json", obj)
+    _log("cartes d'identité", t0)
     for a, obj in ajouter_orthographes(construire_annees(nat, PLANCHER_ANNEES_NAT), nb, membre_de.get).items():
         ecrire(out, f"annees/nat/{a}.json", obj)
     for lettre, obj in construire_index(nat, membre_de).items():
@@ -290,6 +327,7 @@ def build_all(millesime: int, raw: Path, out: Path) -> None:
     g = construire_global(nat)
     g["etat_civil"] = construire_etat_civil(t35)
     g["graphies_regroupees"] = construire_global_k3(nat, libelle_k3)
+    g["signatures"] = construire_signatures(nat)
     ecrire(out, "global/nat.json", g)
     _log("années, index et global nationaux", t0)
 

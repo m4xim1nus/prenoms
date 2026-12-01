@@ -58,6 +58,7 @@ def test_compte_de_fichiers(sortie):
     assert len(list((sortie / "annees/nat").glob("*.json"))) == NB_ANNEES
     assert len(list((sortie / "graphies/annees").glob("*.json"))) == NB_ANNEES
     assert sorted(p.name for p in (sortie / "choix").glob("*.json")) == ["1.json", "2.json"]
+    assert sorted(p.name for p in (sortie / "carte").glob("*.json")) == ["1.json", "2.json"]
     assert len(list((sortie / "global/dpt").glob("*.json"))) == 101
     assert sorted(p.stem for p in (sortie / "index").glob("*.json")) == list("abcdefghijklmnopqrstuvwxyz")
 
@@ -255,7 +256,7 @@ def test_index_trie_par_cumul(lire):
 def test_global_nat(lire, parquet):
     nat, _ = parquet
     g = lire("global/nat.json")
-    assert set(g) == {"1", "2", "etat_civil", "graphies_regroupees"}
+    assert set(g) == {"1", "2", "etat_civil", "graphies_regroupees", "signatures"}
     for sexe in ("1", "2"):
         assert [l[0] for l in g[sexe]] == ANNEES
         s = nat[nat["sexe"] == sexe].groupby("annee")["valeur"].agg(["sum", "size"])
@@ -407,7 +408,8 @@ def test_choix(sortie, lire):
         assert len({l[0] for l in lignes}) == len(lignes)
         for cle, v, t, prof, bits, dpt, nb, W, *nom in lignes:
             assert len(W) == 25 and all(isinstance(w, int) for w in W)
-            assert (t is None) == (v < 20) and set(prof) <= set("irn") and (v >= 20 or prof == "")
+            assert (t is None) == (v < 20) and set(prof) <= set("irnd") and (v >= 20 or prof == "")
+            assert "d" not in prof or (50 <= v <= 999 and t >= 30)       # en décollage : × 2 en cinq ans
             assert 0 <= bits < 1 << 13 and (dpt == "" or dpt in lire("meta.json")["departements"])
             assert len(nom) <= 1 and nom != [cle] and nb >= 1
         for cle, v, *_ in lignes[:400:23]:              # naissances 2025 = celles de la famille (ou du prénom seul)
@@ -423,6 +425,43 @@ def test_choix(sortie, lire):
     assert g["LOUIS"][5] == "" and g["GABRIEL"][3] == ""
     assert g["GABRIEL"][4] >> 9 & 1 and not g["NOAH"][4] >> 9 & 1      # top 100 des années 1990 : oui, non
     assert g["MATHÉO"][1] > 1500                                       # famille : MATHÉO + MATTÉO + MATÉO…
+    assert "d" in g["ISAÏAH"][3] and "d" in f["ALBANE"][3] and "d" not in g["GABRIEL"][3]
+
+
+def test_signatures(lire):
+    """Part du top 10 et prénoms nouveaux (docs/CARTE.md §H) : bornes, points de contrôle du banc."""
+    g = lire("global/nat.json")
+    for x in ("1", "2"):
+        sig = {r[0]: r for r in g["signatures"][x]}
+        T = {r[0]: r[1] for r in g[x]}
+        assert sorted(sig) == ANNEES and sig[1900][2] == 0
+        assert all(0 < r[1] <= T[a] and 0 <= r[3] <= T[a] and r[3] >= 5 * r[2] for a, r in sig.items())
+    s1, s2 = {r[0]: r for r in g["signatures"]["1"]}, {r[0]: r for r in g["signatures"]["2"]}
+    assert round(100 * s1[1950][1] / g["1"][50][1], 1) == 43.9 and s1[2010][2] == 446
+    assert round(100 * s2[2025][1] / g["2"][125][1], 1) == 8.7
+
+
+def test_carte(lire):
+    """Cartes d'identité (docs/CARTE.md §5) : forme, cohérence avec le catalogue d'Idées, points de contrôle."""
+    meta = lire("meta.json")
+    for x in ("1", "2"):
+        cartes = lire(f"carte/{x}.json")["lignes"]
+        idees = {l[0]: l for l in lire(f"choix/{x}.json")["lignes"]}
+        assert 2500 < len(cartes) < 4000 and set(cartes) <= set(idees)
+        for cle, (pic, vpic, mo, de, et, ep, gen, dpts, orig, prof, t) in cartes.items():
+            assert 1900 <= pic <= 2025 and vpic >= 0 and (mo is None or mo > 0) and (de is None or de > 0)
+            assert et in ("", "f", "d") and (et != "f" or mo + de <= 15)
+            assert ep is None or (len(ep) == 3 and ep[0] < ep[1] < ep[2])
+            assert gen[0] > 0 and 1900 <= gen[1] <= gen[2] <= gen[3] <= 2025
+            assert len(dpts) <= 3 and all(c in meta["departements"] and q >= 3 for c, q in dpts)
+            assert [q for _, q in dpts] == sorted((q for _, q in dpts), reverse=True)
+            assert prof == idees[cle][3] and t == idees[cle][2] and isinstance(orig, str)
+    g = lire("carte/1.json")["lignes"]
+    f = lire("carte/2.json")["lignes"]
+    assert g["KEVIN"][:5] == [1992, 13375, 6, 6, "f"] and g["KEVIN"][8] == "De l’anglais Kevin."
+    assert f["NATHALIE"][0] == 1967 and f["NATHALIE"][4] == "f" and f["NATHALIE"][6][2] == 1969
+    assert g["JEANNE"][4] == "d" and g["JULES"][5] == [1900, 1976, 2013] and g["JULES"][3] is None
+    assert [c for c, _ in f["NOLWENN"][7]] == ["29", "22", "56"] and f["NOLWENN"][8] == ""
 
 
 def test_annees_nat_orthographes(lire):
@@ -454,6 +493,7 @@ def test_meta(meta):
     assert meta["planchers"]["tendances"] == {"nat": [20, 50], "dpt": [10, 20]}
     assert meta["jumeaux"] == {"voisins": 10, "listes": ["courbe", "rythme"], "effectif_absent": 2}
     assert meta["choix"]["plancher_catalogue"] == 20 and meta["choix"]["q_min"] == 3
+    assert meta["choix"]["decollage"] == 2 and meta["carte"]["feu_de_paille"] == 15 and meta["carte"]["plancher"] == 20
     assert "Insee" in meta["attribution"] and "Licence Ouverte" in meta["licence"]
 
 

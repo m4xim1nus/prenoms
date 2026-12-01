@@ -87,6 +87,30 @@ export interface CatalogueChoix {
 }
 
 /**
+ * La carte d'identité d'une famille K3 (`carte/{sexe}.json`, cycle Carte d'identité, docs/CARTE.md §4) :
+ * pic (année, naissances), montée et descente (années, `null` hors du fichier), étiquette (`f` feu de
+ * paille, `d` durable), deux époques (sommet, creux, sommet), génération (total, quart, moitié, trois
+ * quarts), départements typiques (`[code, q]`), origine du mot (citation du Wiktionnaire), profils
+ * et tendance de la vue Idées.
+ */
+export type LigneCarte = [
+  pic: number,
+  naissancesPic: number,
+  montee: number | null,
+  descente: number | null,
+  etiquette: '' | 'f' | 'd',
+  epoques: [number, number, number] | null,
+  generation: [number, number, number, number],
+  departements: [string, number][],
+  origine: string,
+  profils: string,
+  tendance: number | null
+];
+export interface FichierCarte {
+  lignes: Record<string, LigneCarte>;
+}
+
+/**
  * Une ligne des agrégats : année, T (naissances du fichier), N (prénoms diffusés) ; dans
  * `graphies_regroupees` seulement, H (naissances données sous une autre orthographe que la
  * plus donnée de leur famille K3, l'année même).
@@ -99,6 +123,14 @@ export interface Global {
   etat_civil?: Record<Sexe, [annee: number, naissances: number][]>;
   /** France seulement : T, N et H comptés en familles K3 (graphies regroupées). */
   graphies_regroupees?: Record<Sexe, LigneGlobal[]>;
+  /**
+   * France seulement (cycle Carte d'identité) : par année, naissances des dix prénoms les plus donnés,
+   * prénoms diffusés pour la première fois, naissances sous ces prénoms nouveaux.
+   */
+  signatures?: Record<
+    Sexe,
+    [annee: number, top10: number, nouveaux: number, naissancesNouveaux: number][]
+  >;
 }
 
 export interface Meta {
@@ -118,4 +150,13 @@ export interface Meta {
   listes: { nat: number[]; dpt: number[] };
   jumeaux?: { voisins: number; listes: string[]; effectif_absent: number };
   graphies?: { defaut: string; regroupees: string; annee_libelle: number };
+  carte?: {
+    lissage: number;
+    plancher_etiquette: number;
+    feu_de_paille: number;
+    durable: number;
+    creux: number;
+    plancher: number;
+    origines: string;
+  };
 }

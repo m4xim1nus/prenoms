@@ -1,0 +1,3407 @@
+# Wiktionnaire français, API MediaWiki, instantané du 2026-12-01. Licence CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), contributeurs du Wiktionnaire. Produit par pipeline/explo/origines_wiktionnaire.py ; docs/CARTE.md §F.
+prenom;langues;renvoi;section;page;extrait
+AARON;la;;fr;1;Du latin Aaron.
+ABBAS;ar;;fr;1;De l’arabe عباس.
+ABBIE;;;;1;
+ABBY;;;;1;
+ABD;;;;0;
+ABDALLAH;ar;;fr;1;De l’arabe عبد الله.
+ABDEL;;;fr;1;
+ABDELKADER;ar;;fr;1;Nom arabe عبد القادر.
+ABDELKRIM;;;fr;1;
+ABDELLAH;ar;;fr;1;De l’arabe عبد الله.
+ABDERRAHMANE;;;;1;
+ABDOU;;;fr;1;
+ABDOUL;;;fr;1;
+ABDOUL-KARIM;;;;0;
+ABDOULAYE;;;fr;1;
+ABDOULLAH;;;;0;
+ABDOURAHMANE;;;;0;
+ABDUL;;;fr;1;
+ABDULLAH;;;fr;1;
+ABEL;la>he;;fr;1;Du latin Abel, lui-même dérivé de l’hébreu הבל.
+ABIGAIL;;;;1;
+ABIGAËLLE;;;fr;1;
+ABOU;ar>fa>tr;;fr;1;De l’arabe أبو.
+ABOUBACAR;;;fr;1;
+ABOUBAKR;;;;0;
+ABRAHAM;la;;fr;1;Du latin Abraham, d’origine hébraïque, אברהם. Abraam.
+ACHILLE;la>grc;;fr;1;Du latin Achilles, emprunté au grec Ἀχιλλεύς. Achilles (emprunt au latin).
+ACHRAF;;;fr;1;
+ADA;;;fr;1;
+ADALINE;;;fr;1;
+ADAM;la>he;;fr;1;Du latin Adam, emprunté à l’hébreu אדם, de אדמה.
+ADAMA;he;;fr;1;De l’hébreu אדמה. Prénom mixte apparu en France dans la fin des années 1970, début 1980 avec la vague d’immigration africaine.
+ADAN;;;;1;
+ADAR;;;;1;
+ADEL;gem>de;;fr;1;Du germanique, à rapprocher de l’allemand Adel.
+ADELA;;;;1;
+ADELINA;;;;1;
+ADELINE;;;fr;1;
+ADEM;sq>bs>tr>ar;;fr;1;Nom albanais Adem, bosniaque Adem, turc Adem ou Âdem, de l’arabe آدم, équivalent de Adam.
+ADEN;ar;;fr;1;De l’arabe عدن.
+ADIB;;;;1;
+ADIL;ar;;fr;1;Nom arabe عادل.
+ADNAN;;;;1;
+ADOLPHE;goh;;fr;1;Du vieux haut-allemand Adalwolf, de adal (« noble ») et wolf (« loup »).
+ADOLPHINE;;;fr;1;
+ADONIS;la>grc;;fr;1;Du latin Adonis, issu du grec Ἄδωνις.
+ADRIA;it;;fr;1;De l’italien Adria.
+ADRIAN;;;fr;1;
+ADRIANA;;;;1;
+ADRIANO;;;;1;
+ADRIEL;he;;fr;1;Nom hébreu עדריאל.
+ADRIEN;la;;fr;1;Du prénom latin Adrianus, dérivé de Adria, nom d’une ville de Vénétie. Adrian.
+ADRIENNE;;;fr;1;
+ADÈLE;goh>gem;;fr;1;Dérivé du vieux haut-allemand adal, du germanique.
+ADÉLAÏDE;;;fr;1;D’origine germanique Adalheidis, composé de adal et de heit.
+ADÉLIA;goh>gem;ADÈLE;fr;1;Diminutif d’Adèle.
+ADÉLIE;;;fr;1;Diminutif d’Adèle.
+ADÉLIO;;;;0;
+AEDAN;;;;0;
+AEDEN;;;;0;
+AELINA;;;;0;
+AFNANE;;;;0;
+AFONSO;;;fr;1;
+AFRA;;;;1;
+AGATHA;;;;1;
+AGATHE;la>grc;;fr;1;Du latin Agatha, du grec Ἀγαθή.
+AGLAÉ;la>grc;;fr;1;Du latin Aglaia, lui-même du grec Ἀγλαΐα, dérivé de ἀγλαΐα, dérivé de ἀγλαός.
+AGNÈS;grc;;fr;1;Du grec Ἁγνή, dérivé de ἁγνός.
+AHMAD;ar;;fr;1;De l’arabe أحمد.
+AHMED;ar;;fr;1;De l’arabe أحمد, dérivé de حمد, ḥámida, (« remercier », « louer »).
+AHMET;;;;1;
+AIMIE;;;fr;1;
+AIMY;;;fr;1;
+AIMÉ;la;;fr;1;"Du latin amatus qui sous-entend dei (« de Dieu ») ; comparez avec Amédée."
+AIMÉE;la;;fr;1;Issu du latin amatus qui sous-entend dei (« de Dieu »), comparez avec Amédée.
+AINHOA;eu;;fr;1;Du basque Ainhoa.
+AIZA;it;;fr;1;Nom italien Aiza.
+AKIL;;;;1;
+AKRAM;;;fr;1;
+AKSEL;;;fr;1;
+AKSIL;;;fr;1;
+AL;en;;fr;1;Utilisation du mot anglais.
+ALAA;;;fr;1;
+ALAE;;;;0;
+ALAIN;br>cel>cy;;fr;1;# Du breton Alan prénom celtique issu du gallois signifiant « cerf »
+ALAN;en;;fr;1;Utilisation du prénom anglais.
+ALANA;;;;1;
+ALARIC;;;fr;1;
+ALASSANE;;;fr;1;
+ALAYNA;;;;0;
+ALAZ;;;;0;
+ALAÏA;;;;0;
+ALBA;;;fr;1;
+ALBAN;oc;;fr;1;De l’occitan Albanh apparenté au suivant.
+ALBANE;;;fr;1;
+ALBERT;;;fr;1;Forme courte de Adalbert : de adal, (« noble »), et (« brillant, illustre »).
+ALBERTE;;ALBERT;fr;1;Féminin d'Albert
+ALBERTINE;;;fr;1;
+ALBIN;la;;fr;1;Du latin Albinus, pour le gentilé, voir Aube.
+ALCIDE;;;fr;1;
+ALDO;it;;fr;1;Utilisation du prénom italien.
+ALEC;la>cu;SLAVE;fr;1;Diminutif d'origine slave d'Alexandre.
+ALEJANDRO;es;;fr;1;De l’espagnol Alejandro.
+ALESSANDRO;;;fr;1;
+ALESSIA;it;;fr;1;Nom italien Alessia.
+ALESSIO;it;;fr;1;"Nom italien ; équivalent de Alexis."
+ALEX;;;fr;1;De Alexandre.
+ALEXA;en;;fr;1;Emprunté de l'anglais Alexa.
+ALEXANDER;la;;fr;1;Du latin Alexander.
+ALEXANDRA;grc;;fr;1;Du grec, forme féminine d’Alexandre.
+ALEXANDRE;la>grc;;fr;1;Du latin Alexander, emprunté au grec Ἀλέξανδρος.
+ALEXANDRINE;;;fr;1;Féminin de Alexandrin.
+ALEXANDRU;;;;1;
+ALEXANE;grc;;fr;1;Du grec ancien ἀλέξειν, alexein (« défendre, protéger »).
+ALEXIA;grc;;fr;1;Du grec Ἀλεξία.
+ALEXIANE;;;fr;1;
+ALEXIE;;;fr;1;
+ALEXIO;;;;1;
+ALEXIS;la;;fr;1;Du latin Alexis.
+ALEXY;;;fr;1;
+ALEYA;;;;0;
+ALEYNA;;;fr;1;
+ALEZIO;;;fr;1;
+ALFRED;en;;fr;1;De l’anglais.
+ALFREDA;;;;1;
+ALI;ar;;fr;1;Nom arabe.
+ALICE;goh;;fr;1;Du vieux haut-allemand Adalheidis, lui-même composé de adal et de heit.
+ALICIA;en>ca>es>pt;;fr;1;Nom anglais Alicia, catalan Alícia, espagnol Alicia ou portugais Alicia.
+ALIETTE;;;fr;1;
+ALINA;;;fr;1;
+ALINE;;;fr;1;Prénom issu de adal, mot germain signifiant « noble ».
+ALIOCHA;ru;;fr;1;Du russe Алёша.
+ALIOU;;;fr;1;
+ALIOUNE;;;;0;
+ALISHA;;;;0;
+ALISTAIR;;;fr;1;
+ALIX;gem;;fr;1;"Du prénom germanique Adalhaid, lui-même composé de adal (« noble ») et de haid (""lande"",""bruyère"") ou heid (""de nature, d'apparence"")."
+ALIZA;;;;0;
+ALIZÉA;;;fr;1;
+ALIZÉE;;;fr;1;
+ALIÉNOR;;;fr;1;La plus célèbre du nom est Aliénor d’Aquitaine. Sa mère étant Aénor de Châtellerault, elle aurait été nommée Aliénor en contraction d' alia (latin) Aenor, signifiant « l'autre Aénor » (Geoffroy de Vigeois, XIIe siècle).
+ALMA;;;fr;1;
+ALMAS;ru;;fr;1;Du russe алмаз.
+ALMILA;;;;0;
+ALONZO;;;;1;
+ALOYSE;;;fr;1;
+ALOÏS;gem;;fr;1;Du prénom germanique Alwis ou latinisation (Aloysius) du prénom d’origine provençale Louïs.
+ALP;;;fr;1;
+ALPARSLAN;;;;0;
+ALPEREN;;;;0;
+ALPHA;;;;1;
+ALPHONSE;es;;fr;1;De l’espagnol Alfonso avec un ph hellénisant de fantaisie.
+ALPHONSINE;;;fr;1;
+ALSENY;;;;0;
+ALTAY;;;;0;
+ALTHÉA;;;;0;
+ALVARO;es;;fr;1;Francisation du prénom espagnol Álvaro.
+ALVIN;;;;1;
+ALWENA;;;fr;1;
+ALYA;he;;fr;1;De l’hébreu עליה.
+ALYAN;;;;0;
+ALYANA;;;fr;1;
+ALYSON;;;fr;1;
+ALYSSA;grc;;fr;1;Peut être du grec ἀληθής ou un dérivé de Alice qui dérive du vieux haut allemand.
+ALYSSIA;;;fr;1;
+ALÉNA;;;;0;
+AMADEO;;;;1;
+AMADOU;ar>la;;fr;1;D’Afrique noire, dérivé du prénom arabe أحمد, Ahmad ou du latin Amator, « celui qui aime (Dieu) ».
+AMAL;ar;;fr;1;De l’arabe أمل, acronyme partiel d’afwâju l-muqâwamati l-lubnâniya (détachements libanais de résistance).
+AMALIA;;;fr;1;
+AMAN;;;;1;
+AMANA;;;;0;
+AMAND;la;;fr;1;Du latin Amandus.
+AMANDA;;;fr;1;
+AMANDINE;la;;fr;1;Du latin amans, amantis (« aimable »).
+AMANI;;;;1;
+AMAR;;;fr;1;
+AMARA;sa>ar;;fr;1;Du sanskrit अमर ou nom arabe عمارة.
+AMARI;;;fr;1;
+AMARIA;;;fr;1;
+AMAURY;got;;fr;1;"D’origine gotique ; voir Amalrich en allemand."
+AMAYA;es;;fr;1;De l’espagnol Amaya.
+AMAYAS;;;;0;
+AMAËL;;;fr;1;
+AMBER;;;fr;1;
+AMBRE;;;fr;1;
+AMBRINE;;;fr;1;
+AMBROISE;la;;fr;1;Du latin Ambrosius, apparenté à ambroisie.
+AMEL;;;fr;1;
+AMICIE;la;;fr;1;Du latin Amicia, de amicus, amica.
+AMINA;ar;;fr;1;Prénom arabe أمينة, du mot أمينة.
+AMINATA;;;fr;1;
+AMINE;ar;;fr;1;Nom arabe لامين .
+AMIR;ar;;fr;1;De l’arabe أَمِيرٌ.
+AMIRA;;;;1;
+AMJAD;;;;1;
+AMJED;;;;0;
+AMNA;;;;0;
+AMOS;la;;fr;1;Du latin Amos.
+AMRA;;;fr;1;
+AMY;;;fr;1;De la graphie archaïque de ami.
+AMÉDÉE;la>grc;;fr;1;"Du latin Amadeus ; comparez avec Gottlieb en allemand, Bohumil en tchèque, Théophile issu du grec ancien et tous de même sens avec des étymons différents."
+AMÉLIA;;;fr;1;
+AMÉLIE;got;;fr;1;": Du gotique 𐌰𐌼𐌰𐌻𐌰 attesté en latin sous la forme composée Amalaberga (« Amalberge », nièce de Théodoric), Amalafrida (« Amalfride, sœur de Théodoric ») ; à mettre en rapport avec les prénoms masculins Amaury, Amaubert."
+AMÉLINE;;;fr;1;
+ANABIA;;;;0;
+ANALIA;;;;0;
+ANAS;ar;;fr;1;Nom arabe أنس.
+ANASTASIA;;;fr;1;
+ANASTASIE;la>grc;;fr;1;Du latin Anastasia, issu du grec Ἀναστασία, féminin de Ἀναστάσιος, du nom ἀνάστασις.
+ANATOLE;la;;fr;1;Du latin Anatolius.
+ANAYA;es;;fr;1;De l’espagnol Anaya.
+ANAÉ;he;;fr;1;"Peut venir de l'hébreu ""Hannah"", qui signifie grâce. Ou bien encore dérivés du chinnois ""agnus"" qui signifie amour."
+ANAËL;he;;fr;1;De l’hébreu הניאל qui donne également Haniel, voir Nathanaël.
+ANAËLLE;;;fr;1;Féminin de Anaël.
+ANAÏS;grc;;fr;1;Du grec Ἀναῗτις, de ἀναίτιος.
+ANDREI;;;fr;1;
+ANDREIA;;;;0;
+ANDREW;;;fr;1;Utilisation du prénom anglophone.
+ANDRIA;it;;fr;1;De l’italien Andria.
+ANDRÈS;;;;0;
+ANDRÉ;grc;;fr;1;Du bas latin Andreas, issu du grec Ἀνδρέας, dérivé de ἀνδρεῖος, de ἀνήρ.
+ANDRÉA;grc;;fr;1;Du grec ἀνδρεῖος.
+ANDRÉAS;grc;;fr;1;Dérivé du grec Ἀνδρέας.
+ANDRÉE;;;fr;1;De André.
+ANDY;en;;fr;1;De l’anglais Andy.
+ANES;;;;1;
+ANFEL;;;;0;
+ANGE;;;fr;1;De ange, par.
+ANGEL;;;fr;1;
+ANGELA;de>en>is>it>sl;;fr;1;Prénom allemand Angela, anglais Angela, islandais Angela, italien Angela ou slovène Angela.
+ANGELICA;;;;1;
+ANGELINA;;;fr;1;
+ANGELO;;;fr;1;
+ANGIE;;;fr;1;
+ANGÈLE;la;;fr;1;Du latin Angela.
+ANGÉLINE;;;fr;1;
+ANGÉLIQUE;la;;fr;1;Du latin Angelica.
+ANI;;;;1;
+ANIEL;;;;0;
+ANIL;;;fr;1;
+ANIR;;;;0;
+ANIS;;;fr;1;
+ANISSA;ar;;fr;1;De l’arabe أنيسة, littéralement « aimable » ou « mademoiselle ».
+ANITA;he;HANNAH;fr;1;Dérivé de Hannah, via l’italien.
+ANJALI;;;;0;
+ANNA;la;;fr;1;Du latin Anna.
+ANNA-MARIA;;;fr;1;
+ANNA-ROSE;;;;0;
+ANNABELLA;;;fr;1;
+ANNABELLE;;;fr;1;
+ANNE;la>he;;fr;1;Du latin Anna, lui-même de l’hébreu חנה. La première apparition de ce nom est dans le Premier Livre de Samuel (12), il est le nom de la Anne (mère de Samuel) de Samuel.
+ANNE-CATHERINE;;;fr;1;
+ANNE-CHARLOTTE;;;fr;1;
+ANNE-CLAIRE;;;fr;1;
+ANNE-CÉCILE;;;fr;1;
+ANNE-GAËLLE;;;fr;1;
+ANNE-LAURE;;;fr;1;Prénom composé formé de Anne et Laure.
+ANNE-LISE;;;fr;1;
+ANNE-MARIE;;;fr;1;Prénom composé formé de Anne et Marie.
+ANNE-SOPHIE;;;fr;1;Prénom composé formé de Anne et Sophie.
+ANNETTE;la>he;ANNE;fr;1;Diminutif de Anne.
+ANNICK;br;;fr;1;Du breton Annig, diminutif de Anna avec le suffixe -ig.
+ANNIE;la>he;ANNE;fr;1;Diminutif de Anne.
+ANOUAR;;;;1;
+ANOUK;;;fr;1;
+ANSELME;;;fr;1;Origine germanique, de hans, « divinité », et de helm, « protection ».
+ANTHIME;;;fr;1;
+ANTHONY;la;;fr;1;Du latin Antonius.
+ANTHÉA;;;fr;1;
+ANTOINE;la>grc;;fr;1;Du nom latin Antonius qui était le nom d’un saint venant d’une grande famille romaine portant le cognomen Antonii.
+ANTOINETTE;;;fr;1;
+ANTON;;;fr;1;
+ANTONELLA;;;fr;1;
+ANTONIA;la;;fr;1;Du latin Antonia.
+ANTONIN;la;;fr;1;Du latin Antoninus.
+ANTONINE;;;fr;1;
+ANTONIO;;;fr;1;
+ANWAR;;;;1;
+ANYA;;;fr;1;
+ANÉLYA;;;;0;
+AODREN;;;;0;
+APOLLINE;la;;fr;1;Du latin Apollonia.
+APRIL;;;fr;1;
+ARAM;he;;fr;1;De l’hébreu ארם.
+ARAS;es;;fr;1;De l’espagnol Aras.
+ARCHIBALD;gem;;fr;1;Du germanique ercan, « naturel », et bald, « audace, audacieux ».
+ARCHIE;en;;fr;1;Nom anglais Archie.
+ARDA;;;fr;1;
+AREL;;;fr;1;
+ARIA;eu;;fr;1;Du basque Aria.
+ARIANA;;;fr;1;
+ARIANE;la>grc;;fr;1;Du latin Ariadna et, plus avant, du grec Ἀριάδνη.
+ARIEL;la;;fr;1;Du latin Ariel. Prénom d’origine hébraïque signifiant lion de Dieu.
+ARIELLA;;;;1;
+ARIELLE;la>he;;fr;1;Du latin Ariela ou Ariella, de l’hébreu אריאלה, féminin de אריאל.
+ARIJ;;;fr;1;
+ARIN;;;;1;
+ARINA;;;;1;
+ARINAS;;;;0;
+ARIS;;;;1;
+ARISTIDE;la;;fr;1;Du latin Aristides.
+ARIÉ;;;fr;1;
+ARKAN;;;;1;
+ARKEN;;;;0;
+ARLETTE;;;fr;1;D’origine normande, hypocoristique d’un prénom d’origine anglo-scandinave Herleva sur la base du thème *herl de signification obscure. Ou encore, moins probablement, variation de Charlette.
+ARLO;en;;fr;1;Nom anglais Arlo.
+ARMAN;fa;;fr;1;Du persan ارمن (Arman), du moyen persan 𐭠𐭫𐭬𐭭𐭩 (Armin), du vieux persan 𐎠𐎼𐎷𐎡𐎴 est un nom persan masculin signifiant « souhait » et « espoir ».
+ARMANCE;;;fr;1;
+ARMAND;gem;;fr;1;Des germanique hart, et mann (« homme »), littéralement « homme fort ».
+ARMANDE;;;fr;1;Féminisation du prénom Armand.
+ARMANDINE;;;fr;1;
+ARMEL;br;;fr;1;Du breton Arthmael.
+ARMELLE;;;fr;1;
+ARMIN;;;;1;
+ARNAUD;;;fr;1;Du haut-germanique arn « l’aigle », et waldan « gouverner ».
+ARNO;;;fr;1;
+ARNOLD;;;fr;1;Du haut-germanique arn « l’aigle », et waldan « gouverner ».
+ARSLAN;;;;1;
+ARSÈNE;grc;;fr;1;Du grec Ἀρσένιος.
+ARTHUR;en;;fr;1;De l’anglais Arthur.
+ARTHUS;;;;0;
+ARTÉMIS;grc;;fr;1;Du grec Ἄρτεμις.
+ARWA;;;;1;
+ARWEN;;;fr;1;De Arwen, personnage du Seigneur des anneaux de J. R. R. Tolkien.
+ARYAM;;;;0;
+ARYAN;;;;1;
+ARÈS;;;fr;1;
+ASAF;;;;0;
+ASAËL;;;;0;
+ASEL;;;;1;
+ASENA;;;;0;
+ASHANTI;;;;0;
+ASHER;;;fr;1;
+ASHLEY;en;;fr;1;De l’anglais Ashley.
+ASLAN;tr;;fr;1;Nom turc Aslan, de aslan.
+ASLI;;;;0;
+ASMA;ar;;fr;1;Calque du prénom arabe أسماء.
+ASMIN;;;;0;
+ASRA;;;;0;
+ASSA;;;fr;1;
+ASSAD;;;fr;1;
+ASSER;;;;0;
+ASSETOU;;;;0;
+ASSIA;ar;;fr;1;Nom arabe آسيا.
+ASSIL;;;;1;
+ASSIM;;;;0;
+ASSINAT;;;;0;
+ASTOU;;;;0;
+ASTRID;non;;fr;1;"On assimile parfois Astrid au prénom ancien Astrithr pouvant être interprété au sens de ""beauté divine""."
+ASTRIDE;;;fr;1;
+ATHANASE;la;;fr;1;Du latin Athanasius.
+ATHÉNA;grc;;fr;1;Du grec Ἀθηνᾶ.
+ATHÉNAÏS;grc;;fr;1;Du grec Ἀθηναΐς.
+ATILLA;;;;1;
+ATLAS;grc;;fr;1;Du grec Ἄτλας.
+ATTILIO;;;;1;
+AUBANE;;;fr;1;
+AUBIN;la;;fr;1;Du latin Albinus.
+AUDE;goh;;fr;1;Du vieux haut-allemand Alda.
+AUDREY;;;fr;1;Prénom anglais, Audrey, d’origine germanique, basé sur les éléments vieil anglais æþel et þryþ.
+AUDRIC;;;fr;1;
+AUGUSTA;la;;fr;1;Du latin Augusta.
+AUGUSTE;la;;fr;1;Du latin Augustus, surnom du premier empereur romain.
+AUGUSTIN;fro>la;;fr;1;Réfection savante de l’ancien français Aoustin d’après l’étymon latin Augustinus, voir Auguste.
+AUGUSTINE;;;fr;1;
+AURE;la;;fr;1;Du latin aura.
+AURORA;la;;fr;1;Du latin Aurora.
+AURORE;la;;fr;1;Du latin Aurora.
+AURÈLE;la;;fr;1;"Du latin Aurelius ; voir Aurélien."
+AURÉLIA;la;;fr;1;Du latin Aurelia.
+AURÉLIE;la;;fr;1;Du latin Aurelia.
+AURÉLIEN;la;;fr;1;Du latin Aurelianus, lui même de Aurelius, nom d’une célèbre gens romaine. Cette famille d’origine sabine, dont le nom était originellement Auselius, détenait le sacerdoce du dieu sabin du soleil, Ausel.
+AURÉLIO;;;;0;
+AUSTIN;;;fr;1;
+AUTOMNE;;;fr;1;
+AUXANE;;;fr;1;
+AUXENCE;la>grc;;fr;1;Du latin Auxentius, du grec Αυξέντιος, de αὔξω.
+AVA;;;fr;1;
+AVI;he;;fr;1;Nom hébreu אבי, aussi diminutif d’Abraham, Avram ou Avriel ou diminutif d’Abigaïl, d’Abigaël.
+AVRAM;;;;1;
+AVRIL;;;fr;1;
+AWAB;;;;0;
+AWEN;;;;0;
+AWS;;;;1;
+AXEL;da;;fr;1;Du danois Aksel. Le premier porteur du nom qui nous soit parvenu est l’évêque et homme d’État Absalon Hvide (1128-1201).
+AXELLE;;;fr;1;De Axel.
+AYA;ak>bci;;fr;1;Prénom akan Aya, prénom baoulé Aya ou prénom de langues apparentés.
+AYAD;ar;;fr;1;De l’arabe عياد أشرف.
+AYAN;;;;0;
+AYANA;;;fr;1;
+AYAT;;;;1;
+AYAZ;;;;0;
+AYDAN;;;fr;1;
+AYDEN;;;fr;1;
+AYDIN;;;;1;
+AYESHA;;;;0;
+AYLA;;;fr;1;
+AYLAN;ku;;fr;1;Déformation du prénom kurde Alan, prénom de Alan Kurdi, utilisée dans la presse.
+AYLEEN;;;fr;1;
+AYLINA;;;;0;
+AYLINE;;;fr;1;
+AYLIZ;;;;0;
+AYLON;;;;0;
+AYMAN;ar;;fr;1;Nom arabe أيمن.
+AYMEN;ar;;fr;1;Nom arabe أيمن.
+AYMERIC;gem;;fr;1;Du mot en germanique Haimric.
+AYNA;;;fr;1;
+AYOUB;ar;;fr;1;De l’arabe أيوب, à rapprocher de Job.
+AYRA;;;;1;
+AYRON;;;fr;1;
+AYRTON;;;fr;1;
+AYSE;;;fr;1;
+AYSIMA;;;;0;
+AYYUB;;;;0;
+AYZAL;;;;0;
+AZAD;;;fr;1;
+AZALIA;;;;0;
+AZAËL;;;fr;1;
+AZEL;;;;0;
+AZIEL;;;;0;
+AZILIZ;;;;1;
+AZILYS;;;fr;1;
+AZIZ;ar;;fr;1;Nom arabe عزيز, de عزيز.
+AZIZA;ar;;fr;1;De l'arabe.
+AZLAN;;;;0;
+AZRA;;;;1;
+AZUR;;;fr;1;
+AZZAM;;;;1;
+AZZURRA;;;;1;
+AZÉLIE;;;;0;
+AZÉLYA;;;;0;
+AZÉNOR;;;;0;
+AÉLIA;;;fr;1;
+AÉNOR;;;fr;1;
+AÉRIS;ja>en;;fr;1;Issue du personnage de jeux-vidéo Aeris Gainsborough. Le prénom Aéris est la traduction du japonais エアリス, lui même issue de la prononciation japonaise du mot anglais anglais Earth.
+AËL;;;fr;1;
+AËLA;;;fr;1;
+AËLIE;;;;0;
+AËLY;;;fr;1;
+AËLYNN;;;;0;
+AËLYS;;;fr;1;
+AÏCHA;ar;;fr;1;D’origine arabe عائشة.
+AÏDA;;;fr;1;
+AÏSSA;ar;;fr;1;De l’arabe عيسى, nom coranique de Jésus.
+AÏSSAM;ar;;fr;1;Nom arabe عصام.
+AÏSSATA;;;fr;1;
+AÏSSATOU;;;fr;1;
+AÏTANA;;;;0;
+AÏVY;;;;0;
+BACHIR;;;fr;1;
+BADIS;;;;0;
+BADR;ar;;fr;1;De l’arabe بدر, بَدْر.
+BAFODÉ;;;;0;
+BAKARY;;;;1;
+BALKIS;;;;0;
+BALQIS;;;;0;
+BALTHAZAR;la>akk;;fr;1;Du latin Balthasar, originellement de l’akkadien Balat-shar-usur, littéralement « Bel, protège le roi ».
+BANGALY;;;;0;
+BAPTISTE;;;fr;1;
+BAPTISTINE;;;fr;1;
+BARAN;;;fr;1;
+BARBARA;la;;fr;1;Du latin Barbara.
+BARBE;;;fr;1;
+BARTHÉLÉMY;la;;fr;1;"Bartholomeu ; du latin Bartholomaeus."
+BASILE;la>grc;;fr;1;Du latin Basilius, lui-même issu du grec Βασίλειος, dérivé de βασιλεύς.
+BASMA;;;fr;1;
+BASTIAN;;;fr;1;
+BASTIEN;;;fr;1;De Sébastien.
+BATISTE;;;;1;
+BAUDOUIN;;;fr;1;D’origine germanique, composé de bald (« audacieux » en anglais) et win (« ami, aimé » en norvégien).
+BAYA;;;fr;1;
+BAYANE;;;;0;
+BAYENE;;;;0;
+BELINDA;;;fr;1;
+BELLA;;;fr;1;
+BEN;;;fr;1;
+BENJAMIN;la;;fr;1;Du latin Benjamin.
+BENOITE;;;;0;
+BENOÎT;la;;fr;1;"Du latin Benedictus, de benedictus (« béni »), c'est-à-dire « béni par Dieu » ; littéralement bene (« bien ») et dictus (« dit »)."
+BENYAMIN;;;;0;
+BERAT;;;;0;
+BERNADETTE;;;fr;1;De Bernard avec le suffixe diminutif féminin -ette.
+BERNARD;;;fr;1;D’origine germanique, composé de bern (« ours ») et hardt (« fort »).
+BERTHE;gem;;fr;1;Du germanique, signifiant étymologiquement « clair, brillant ». Bertrand partage le même radical.
+BERTILLE;;BERTIL;fr;1;Variante de Bertil.
+BERTRAND;;;fr;1;D’origine germanique signifiant « corbeau (hramn) brillant ». Le d final n’est pas étymologique et on trouve une variante Bertran en ancien français ou Bertram en anglais.
+BETTY;en;;fr;1;De l’anglais Betty.
+BEYA;;;;1;
+BEYZA;;;fr;1;
+BIANCA;;;fr;1;En l’honneur de la cantatrice austro-hongroise Bertha Schwarz (1865–1947), dont le nom de scène était Bianca Bianchi.
+BILAL;ar;;fr;1;Nom arabe بلال, notamment le nom de Bilāl ibn Rabāḥ.
+BILEL;ar;;fr;1;Nom arabe بلال, notamment le nom de Bilāl ibn Rabāḥ.
+BILLIE;en;;fr;1;Nom anglais Billie.
+BILLY;;;fr;1;
+BINTA;;;fr;1;
+BINTOU;snk;;fr;1;Nom soninké Bintu.
+BJÖRN;;;fr;1;
+BLAISE;la;;fr;1;Du latin Blasius.
+BLANCHE;;;fr;1;Antonomase de blanche.
+BLANDINE;la;;fr;1;Du latin blandus.
+BLEUENN;;;fr;1;
+BLUMA;;;;0;
+BOGDAN;;;fr;1;
+BONNIE;en;;fr;1;De l’anglais Bonnie.
+BORIS;ru;;fr;1;Emprunté au russe Борис.
+BOSCO;;;;1;
+BOUBACAR;;;fr;1;
+BOUBOU;;;fr;1;
+BOUCHRA;;;fr;1;
+BOUNTOURABY;;;;0;
+BRADLEY;en;;fr;1;De l’anglais Bradley.
+BRAHIM;ar;;fr;1;Nom arabe براهيم.
+BRANDON;;;fr;1;
+BRAYAN;;;fr;1;
+BRENDA;;;;1;
+BRENDAN;en>ga;;fr;1;De l’anglais Brendan, forme anglicisée du irlandais Breandán, peut-être via le latin Brendanus.
+BRIAC;;;fr;1;
+BRIANNA;en;;fr;1;Nom anglais Brianna.
+BRICE;xtg;;fr;1;Du gaulois Brictos, latinisé en Brictius. La racine du nom se rattache certainement au théonyme Brictae, Brixtae (« magie, enchantement ») qu’on retrouve en vieil irlandais bricht et en vieux breton brith (« magie »).
+BRIELLE;;;fr;1;
+BRIEUC;;BRIOMAGLUS;fr;1;Hypocoristique du nom d’origine bretonne Briomaglus, Brieg en breton.
+BRIGITTE;ga>sv;;fr;1;Du irlandais Brighid qui donne la variante Brigide, l’italien Brigida, etc., de sainte Brigitte d’Irlande, sainte chrétienne du cinquième siècle.
+BRITTANY;;;fr;1;Utilisation du prénom américain.
+BRUCE;;;fr;1;Prénom d’origine écossaise.
+BRUNA;;;fr;1;
+BRUNE;;;fr;1;
+BRUNO;gem;;fr;1;Du germanique brun, « bouclier », « armure », mais aussi « couleur brune », « marron ». Une autre étymologie possible est Brünn, la « source »
+BRYAN;en;;fr;1;De l’anglais Bryan.
+BÉATRICE;la;;fr;1;Du latin Beatrix dérivé de beo.
+BÉNÉDICTE;la;;fr;1;Du latin benedictus, benedicta (« béni, bénie »).
+BÉRANGÈRE;;;fr;1;Orthographe alternative de Bérengère, forme féminine de Bérenger, d’origine germanique provenant de berth, signifiant « gloire », et de gari pour « lance (de combat) ».
+BÉRENGÈRE;;BÉRENGER;fr;1;Forme féminine de Bérenger, d’origine germanique provenant de (« porter »), et (« lance »).
+BÉRYL;;;fr;1;
+BÉRÉNICE;la;;fr;1;Du latin Berenice.
+CALEB;he;;fr;1;De l’hébreu כלב.
+CALI;;;fr;1;
+CALIE;;;fr;1;
+CALISTA;;;;1;
+CALIXTE;la;;fr;1;
+CALLIOPÉ;;;;0;
+CALVIN;;;fr;1;
+CALYPSO;la>grc;;fr;1;Via le latin Calypso, du grec Καλυψώ.
+CAMERON;en;;fr;1;De l’anglais Cameron.
+CAMILIA;;;fr;1;
+CAMILLE;la;;fr;1;Du latin Camillus, Camilla. Camille, en parlant de la femme qui apparaît dans l’Énéide.
+CAMILO;;;fr;1;
+CAMRON;;;;0;
+CAMÉLIA;la>ar;;fr;1;Du latin Camellia ou de l’arabe كاميليا.
+CANDICE;en;;fr;1;De l’anglais Candice.
+CANDY;;;;1;
+CANELLE;;;fr;1;
+CAPUCINE;;;fr;1;Voir à Capucin.
+CARLA;;;fr;1;
+CARLOS;es;;fr;1;Utilisation du prénom espagnol Carlos.
+CARMEN;es;;fr;1;De l’espagnol Carmen.
+CAROLANE;;;fr;1;De Carole et Anne. Ce prénom composé viendrait du Québec.
+CAROLE;la;;fr;1;Du prénom latin Carola, forme féminine de Carolus.
+CAROLE-ANNE;;;fr;1;De Carole et Anne. Ce prénom composé viendrait du Québec.
+CAROLINA;;;;1;
+CAROLINE;la;CAROLE;fr;1;Diminutif de Carole.
+CASIMIR;pl;;fr;1;Du polonais Kazimierz, nom du saint patron de la Lituanie et de la Pologne pour le sens.
+CASSANDRA;;;fr;1;
+CASSANDRE;la;;fr;1;Du latin Cassandra ou Cassander.
+CASSIAN;;;;1;
+CASSIDY;en>ga;;fr;1;De l’anglais Cassidy, issu du irlandais.
+CASSIE;en;;fr;1;Nom anglais Cassie, diminutif de Cassandra.
+CASSIOPÉE;la>grc;;fr;1;Du latin Cassiopeia, issu du grec Κασσιόπεια, Κασσιόπη.
+CASSY;;;fr;1;
+CASTIEL;;;;0;
+CASTILLE;es;;fr;1;De l’espagnol Castilla.
+CATALEYA;es;;fr;1;Nom espagnol Cataleya, de Cattleya, un genre d’orchidées des forêts tropicales d’Amérique centrale et d’Amérique du Sud, nommé d’après William Cattley qui fut le premier collectionneur qui réussit à les faire refleurir.
+CATALINA;;;;1;
+CATHERINE;la>grc;;fr;1;Du latin Catherina issu du grec ancien Αἰκατερίνη d’origine obscure. On peut le lier à ἑκάτερος ou songer à un dérivé du nom de la déesse Hécate.
+CATHY;la>grc;CATHERINE;fr;1;Diminutif de Catherine.
+CAËLIS;;;;0;
+CENDRINE;;;fr;1;
+CERISE;;;fr;1;
+CEYLIN;;;;0;
+CHADEN;;;;0;
+CHADI;;;;1;
+CHAHD;;;;0;
+CHAHID;;;fr;1;
+CHAHINE;;;;1;
+CHAHINEZ;;;fr;1;
+CHAMA;;;;0;
+CHANEL;;;fr;1;Dérivé du nom de famille ou du nom de marque, en particulier le nom Chanel.
+CHANTAL;;;fr;1;
+CHARLES;fro>la>goh>gem;;fr;1;De l’ancien français Charles, du latin Carolus, formé latinisée par les clercs carolingiens du vieux haut-allemand Karl (qui a par ailleurs ré-influencé « Charles »), du germanique, probablement un diminutif du proto-germanique,…
+CHARLES-HENRI;;;fr;1;
+CHARLIE;fro>la>goh>gem;CHARLES;fr;1;Diminutif de Charles ou Charlotte.
+CHARLINE;fro>la>goh>gem;CHARLES;fr;1;Dérivé de Charles, avec le suffixe -ine.
+CHARLISE;;;;0;
+CHARLIZE;;;fr;1;
+CHARLOTTE;;;fr;1;De Charles, avec le suffixe diminutif féminin -otte.
+CHARLY;;;fr;1;
+CHARLÈNE;en;;fr;1;De l’anglais Charlene.
+CHAÏMA;ar;;fr;1;Nom arabe شيماء.
+CHEIKH;;;;1;
+CHELSEA;en;;fr;1;De l’anglais Chelsea.
+CHELSY;en;CHELSEA;fr;1;Variante graphique de Chelsea, nom d’origine anglaise.
+CHEMS;;;;0;
+CHEMS-EDDINE;;;fr;1;
+CHERIF;ar;;fr;1;De l’arabe شريف.
+CHEYENNE;dak;;fr;1;Du dakota Šahíyena, « petit Cri », diminutif de Šahíya, « Cri ».
+CHIARA;it;;fr;1;"Nom italien Chiara ; équivalent de Claire."
+CHIMÈNE;es;;fr;1;"De l’espagnol Jimena ou Ximena ; à rapprocher de Simone."
+CHIRINE;;;fr;1;
+CHLOÉ;grc;;fr;1;Du grec χλόη, épithète de Déméter.
+CHOUAÏB;;;;0;
+CHRIS;la>grc;CHRISTOPHE;fr;1;Diminutif de Christophe, ou de Christine, ou de Christophorine…
+CHRIST;la>grc>he;;fr;1;Via le latin Christus, du grec Χριστός, de χριστός, traduction de l’hébreu messie (« oint »), et par extension « personne consacrée par une onction de Dieu ». Les chrétiens ont attribué ce nom à Jésus.
+CHRISTELLE;la;;fr;1;Du latin Christiana.
+CHRISTIAN;la;;fr;1;Du latin christianus (« chrétien »).
+CHRISTIANE;la;;fr;1;Du latin Christiana (« chrétienne ») qui vient de Christus (« le Christ »).
+CHRISTINA;;;fr;1;
+CHRISTINE;la;;fr;1;Variante de Christiane issu du latin Christiana.
+CHRISTOPHE;la>grc;;fr;1;Du latin Christophorus, dérivé du grec Χριστόφορος.
+CHRISTOPHER;en;;fr;1;Du nom anglais Christopher.
+CIARA;ga;;fr;1;"Prénom irlandais Ciara, de ciar ; variante féminine de Ciarán. À rapprocher de Kiera, Keira ou Kira."
+CIHAN;;;fr;1;
+CINDY;;;fr;1;
+CIRCÉ;la;;fr;1;Du latin Circe.
+CLAIRE;la;;fr;1;Du latin Clara.
+CLARA;la;;fr;1;Du latin Clara.
+CLARENCE;;;fr;1;
+CLARISSE;la;;fr;1;Du prénom latin Clara, de l’adjectif clarus (« clair, brillant, illustre, glorieux »). Sainte Clarisse fonde un monastère dans les Vosges vers l’an 600.
+CLARK;;;;1;
+CLAUDE;;;fr;1;
+CLAUDETTE;;;fr;1;
+CLAUDIA;la;;fr;1;Du latin Claudia.
+CLAUDIE;;CLAUDE;fr;1;Variante féminine du prénom Claude.
+CLAUDINE;;;fr;1;De Claude, avec le suffixe diminutif -ine.
+CLAUDIUS;;;fr;1;
+CLAYTON;;;fr;1;
+CLOTAIRE;la>gem>frk;;fr;1;Du latin Chlotarius, latinisation du nom germanique Hlothar dérivé du francique (« illustre guerrier »).
+CLOTILDE;gem;;fr;1;Du germanique, de +. Ces racines se retrouvent en allemand moderne dans les mots laut et Held.
+CLOVIS;la>frk;;fr;1;Du latin Chlodovechus, dérivé du francique Hlodowig, Hlodwech, composé des racines (« renommé, illustre ») et (« combat »), c'est-à-dire « illustre dans la bataille, au combat ».
+CLÉA;la;;fr;1;Du latin Clea.
+CLÉLIA;la;;fr;1;Du latin Cloelia, du verbe latin cluere qui peut être interprété au sens de « avoir de la renommée ».
+CLÉMENCE;la;;fr;1;Du latin Clementia.
+CLÉMENT;la;;fr;1;"Du latin Clemens ; voir clément."
+CLÉMENTINE;;;fr;1;Diminutif féminin de Clément.
+CLÉO;grc;;fr;1;Prénom issu du grec κλέος / kléos (« gloire, renommée, réputation »).
+CLÉOPHÉE;;;fr;1;
+CODY;;;fr;1;
+COLEEN;;;fr;1;
+COLETTE;;;fr;1;
+COLIN;la>grc;NICOLAS;fr;1;Diminutif de Nicolas.
+COLINE;;;fr;1;
+COLOMBE;;;fr;1;
+CONNOR;en>ga;;fr;1;De l’anglais Connor, issu du irlandais.
+CONRAD;de;;fr;1;De l’allemand Konrad.
+CONSTANCE;la;;fr;1;Du latin Constantia.
+CONSTANT;la;;fr;1;Du latin Constantius.
+CONSTANTIN;la;;fr;1;Du latin Constantinus. Costantin.
+CORALIE;en>grc;;fr;1;De l’anglais Coralie, lui-même soit dérivé de coral (« corail »), soit du grec κόρη ἅλς, korê hals (« fille de la mer »).
+CORALINE;grc;;fr;1;Du grec ancien signifiant « jeune fille ».
+CORENTIN;cel;;fr;1;D’un mot celtique caranto, « ami », ou korventenn, « tempête ».
+CORINNE;la;;fr;1;"Du latin Corinna ; la diffusion du prénom en Europe s’est produite au dix-neuvième siècle, notamment grâce à la publication de de Germaine de Staël."
+CORTO;;;;0;
+COSIMA;;;fr;1;
+COUMBA;;;fr;1;
+CRISTIANO;;;fr;1;
+CRYSTAL;;;fr;1;
+CURTIS;gl;;fr;1;Du galicien Curtis.
+CYANA;;;;0;
+CYBÉLIA;;;;0;
+CYLIA;;;fr;1;
+CYLIAN;;;;0;
+CYNDIE;;;fr;1;
+CYNTHIA;la;;fr;1;Du latin Cynthia.
+CYPRIEN;la;;fr;1;Du latin Cyprianus « le Chypriote ».
+CYRIAQUE;grc;;fr;1;Issu du grec ancien κυριακός, kyriakós (« relatif au seigneur »), dérivé de κύριος, kýrios (« seigneur, maitre »).
+CYRIELLE;;;fr;1;
+CYRIL;;;fr;1;
+CYRILLE;la>grc;;fr;1;Du latin Cyrillus et, plus avant, du grec ancien Κύριλλος dérivé de κύριος.
+CYRINE;;;fr;1;
+CZESLAW;pl;;fr;1;Francisation de l’orthographe du prénom polonais Czesław.
+CÉCILE;la;;fr;1;"Du latin Caecilia, dérivé de Caecilĭus, nom d’une illustre famille romaine au siècle ; étymologiquement apparenté à caecus (aveugle)."
+CÉCILIA;la;;fr;1;Du nom latin Caecilia.
+CÉDRIC;en>ang>cel>xtg;;fr;1;Le prénom est attesté pour la première fois en en français, dans la traduction du roman Ivanhoé de Walter Scott. De l’anglais Cedric, attesté dès, qui serait issu de Cerdic, roi saxon du Wessex au.
+CÉLESTE;;;fr;1;De l'adjectif céleste.
+CÉLESTIN;la;;fr;1;Du latin Caelestinus.
+CÉLESTINE;;;fr;1;
+CÉLIA;la;;fr;1;Du latin Caelius, nom d’une famille romaine. On a rattaché Caelius au mot latin caelum.
+CÉLIAN;la;;fr;1;Du prénom latin Caelius, apparenté au mot caelum (« ciel »).
+CÉLINA;;;;0;
+CÉLINE;la;;fr;1;Du latin Coelina ou Caelina, nom d'une sainte du V siècle, dérivé du nom de la gens romaine Caelius, lui-même issu de caelum. Le nom peut parfois être une abréviation de Marceline, lui-même un diminutif de Marcel.
+CÉSAR;la;;fr;1;"Du latin Caesar ; Cesar."
+CÉZANNE;;;fr;1;
+CÔME;la;;fr;1;Du latin Cosmas.
+DAISY;en;;fr;1;Nom anglais Daisy.
+DALI;;;fr;1;
+DALIA;ar;;fr;1;De l’arabe داليه ou داليا.
+DALIL;;;;1;
+DALILA;he;;fr;1;De l’hébreu דלילה, personnage féminin de la Bible.
+DALLA;;;;1;
+DALOBA;;;;0;
+DAMIAN;;;fr;1;
+DAMIEN;la>grc;;fr;1;"Du latin Damianus, frère de Cosmas ; plus avant, du grec Δαμιανός. De Δαμία, déesse grecque de la fertilité."
+DAMIR;;;;1;
+DAMYA;;;;0;
+DAN;;;fr;1;
+DANA;;;fr;1;
+DANAÉ;la>grc;;fr;1;Du latin Danae, issu du grec Δανάη.
+DANIA;;;fr;1;
+DANIEL;la;;fr;1;Du latin Daniel.
+DANIELA;;;fr;1;
+DANIELLE;;;fr;1;
+DANILO;;;fr;1;
+DANTE;;DURANT;fr;1;Abréviation de Durante, apparenté à Durant.
+DANY;;;fr;1;Danièle.
+DANYL;;;;0;
+DAOUD;ar;;fr;1;De l’arabe داوود.
+DAOUDA;;;;1;
+DAPHNÉ;grc>la;;fr;1;Du grec Δάφνη, personnification de δάφνη, ce prénom est le pendant grec de Laurent, Laurence issu du latin.
+DARIA;;;fr;1;Féminin de Darius.
+DARINE;;;;1;
+DARIO;es>it>pt;;fr;1;Nom espagnol Darío, nom italien Dario ou nom portugais Dário ou Dario.
+DARIS;;;;1;
+DARIUS;la;;fr;1;Du latin Darius, nom porté par plusieurs rois de l’empire perse achéménide.
+DARREN;;;fr;1;
+DARWIN;en;;fr;1;De l’anglais Darwin.
+DARYL;;;;0;
+DAVE;;;fr;1;
+DAVID;fro>la;;fr;1;De l’ancien français David, Davit, du latin David.
+DAVINA;;;fr;1;
+DAVY;;;fr;1;
+DAWOUD;;;;1;
+DAWSON;en;;fr;1;De l’anglais Dawson.
+DAWUD;;;;1;
+DAYAN;;;fr;1;
+DAYANA;;;fr;1;
+DAYNA;;;;0;
+DAYRON;;;;0;
+DEAN;;;fr;1;
+DEFNE;;;fr;1;
+DELAL;;;;0;
+DELPHINE;;;fr;1;Féminisation de Delphin.
+DEMBA;;;fr;1;
+DENIS;;;fr;1;
+DENISE;;DENIS;fr;1;Forme féminine de Denis.
+DENIZ;;;;1;
+DENZEL;kw>en;;fr;1;Nom cornique Denzel, en particulier via l’anglais Denzel.
+DEREK;;;;1;
+DEVA;es;;fr;1;De l’espagnol Deva.
+DEVRAN;;;;0;
+DEYNA;;;;0;
+DIANA;;;fr;1;Utilisation du prénom anglophone.
+DIANE;la;;fr;1;Du latin Diana, déesse de la chasse correspondant à Artémis chez les Grecs. Diana, Diane.
+DIARRA;;;fr;1;
+DIDIER;la;;fr;1;Du latin Desiderius dérivé de desiderium (« désir » ).
+DIEGO;;;fr;1;
+DIEYNABA;;;;0;
+DIHYA;;;;1;
+DILARA;;;;1;
+DIMITRI;ru;;fr;1;Du russe Дмитрий.
+DINA;;;fr;1;
+DIOGO;;;;0;
+DIYAN;;;;0;
+DJALIL;;;;0;
+DJAMEL;ar;;fr;1;De l’arabe.
+DJAMILA;ar;;fr;1;Nom arabe.
+DJANA;;;;0;
+DJAYAN;;;;0;
+DJAYDEN;;;fr;1;
+DJAYLAN;;;;0;
+DJAËL;;;;0;
+DJAÏNA;;;;0;
+DJENAYA;;;;0;
+DJENE;;;;0;
+DJENEBA;;;fr;1;
+DJENNA;;;;0;
+DJIBRIL;ar;;fr;1;Nom arabe جبريل, équivalent de Gabriel.
+DJULIAN;;;;0;
+DOHA;;;fr;1;
+DOLORES;es;;fr;1;De l’espagnol Dolores.
+DOMINIC;en;;fr;1;De l’anglais Dominic.
+DOMINIQUE;la;;fr;1;Du latin dominicus.
+DOMITILLE;la;;fr;1;Du latin Domitilla diminutif de Domitia, féminin de Domitius. Prénom entré dans la culture chrétienne par Flavia Domitilla qui faisait partie de la dynastie des Flaviens.
+DONIA;;;fr;1;
+DONOVAN;ga;;fr;1;Utilisation du mot anglophone, dérivé du irlandais.
+DORIAN;;;fr;1;"Dorian est un nom issu de la racine grecque doron (δώρον), qui signifie ""don"" dans le sens de ""cadeau"". L'étymologie pourrait aussi provenir de la même racine que « dorique », ou bien encore des Doriens, habitants de la Doride (Grèce)."
+DORIANE;;;fr;1;
+DORINE;la;;fr;1;Du latin Doris, Doridis (« Dorienne ») ou variante de Doris par changement de suffixe sous l’influence de Dorien, Dorienne.
+DORIS;la>grc;;fr;1;Du latin Doris, lui-même issu du grec Δωρίς.
+DOROTHÉE;grc;;fr;1;"Du grec Δωροθέα, ; à comparer avec Théodore, Dieudonné, Déodat avec la même signification sur des bases respectivement grecque, française et latine."
+DOUNIA;ar;;fr;1;De l’arabe دنيا.
+DRAMANE;;;;0;
+DRISS;;;fr;1;
+DUA;;;fr;1;
+DUNCAN;en;;fr;1;De l’anglais Duncan.
+DUNE;;;fr;1;
+DWAYNE;;;;0;
+DYLAN;;;fr;1;"Du celte, composé des mots dy (grand), prononcé « dieu » et non « di », et llanw (mer) ; le tout signifiant littéralement « grande mer »."
+DÉBORAH;la>he;;fr;1;Via le latin Debbora de l’hébreu דבורה.
+DÉLIA;;;;0;
+DÉSIRÉ;;;fr;1;De désiré, apparenté à Didier.
+DÉSIRÉE;;;fr;1;
+EDA;;;fr;1;
+EDDIE;;;fr;1;
+EDDINE;ar;;fr;1;Nom arabe الدين, de دين.
+EDEM;;;;1;
+EDEN;la;;fr;1;Du latin Eden.
+EDGAR;;;fr;1;Des langues germaniques, prénom composé de ead (« riche ») et gar (« lance »).
+EDGARD;;;fr;1;
+EDITH;;;;1;
+EDIZ;;;;0;
+EDMOND;en;;fr;1;De l’anglais Edmund.
+EDMONDE;;;fr;1;
+EDMÉE;;;fr;1;
+EDOUARD;;;fr;1;
+EDWARD;en;;fr;1;De l’anglais Edward.
+EDWIGE;ang;;fr;1;"Du vieil anglais. Le mot fait Ogive en ancien français ; voir Édith, Ogier."
+EDWIN;en>ang>non>no>lng;;fr;1;De l’anglais Edwin, issu du vieil anglais Eadwine, de ead et wine. Voir le norrois Auðun, norvégien Audun et le lombard Audoin.
+EDZIO;;;;0;
+EFLIN;;;;0;
+EFNAN;;;;0;
+EGLANTINE;;;;0;
+EHSAN;;;;0;
+EILEEN;en;;fr;1;De l’anglais.
+EILY;;;;0;
+EIMÉO;;;;0;
+EL;;;;1;
+ELAN;;;fr;1;
+ELANA;;;;0;
+ELAÏA;;;fr;1;
+ELENA;;;fr;1;
+ELEONORA;;;;1;
+ELHADJ;;;;0;
+ELI;;;fr;1;
+ELIA;;;fr;1;
+ELIAKIM;;;;0;
+ELIAM;;;;0;
+ELIAN;he;;fr;1;"De l’hébreu ancien אֵלִיָּהו, Ēliyahū (« Mon dieu est Yaveh ») ; ou variante de Élien."
+ELIANA;;;fr;1;
+ELIANE;;;fr;1;
+ELIANO;;;;0;
+ELIAS;la;;fr;1;Du latin Elias.
+ELIAZ;;;;0;
+ELIDJAH;;;;0;
+ELIE;;;;1;
+ELIEL;;;;1;
+ELIETTE;;;;0;
+ELIF;tr;;fr;1;Nom turc Elif, de elif, nom de la première lettre de l’alphabet arabe.
+ELIJAH;en;;fr;1;Utilisation du prénom anglais.
+ELIKYA;;;;0;
+ELINA;;;fr;1;
+ELINE;;;;1;
+ELINOR;;;fr;1;
+ELIO;;;fr;1;
+ELIOR;;;;0;
+ELIORA;;;;0;
+ELIOTT;en;;fr;1;De l’anglais Elliott.
+ELISA;it;;fr;1;De l’italien Elisa.
+ELISABETH;;;fr;1;
+ELISE;;;;1;
+ELISHA;;;;1;
+ELISIO;;;;0;
+ELIZ;;;;1;
+ELIZA;en;;fr;1;De l’anglais Eliza, provenant de Elizabeth.
+ELIZABETH;;;fr;1;Utilisation du prénom anglophone.
+ELIZIO;;;;0;
+ELLA;en;;fr;1;De l’anglais Ella.
+ELLIE;en;;fr;1;Prénom anglais Ellie, hypocoristique de Eleanor, Elena, Elizabeth.
+ELLY;;;;1;
+ELMA;;;;1;
+ELOA;;;;0;
+ELOAN;;;;0;
+ELOANE;;;;0;
+ELODIE;;;fr;1;
+ELOEN;;;;0;
+ELOHIM;he;;fr;1;De l’hébreu אלהים ou אלוהים, pluriel de אלוה, souvent considéré comme une forme élargie de אל (d’où El). Il peut se traduire par le « Dieu des dieux ».
+ELOI;;;;1;
+ELON;en;;fr;1;De l’anglais Elon apparenté à Élon.
+ELONA;;;;0;
+ELORA;;;fr;1;
+ELOUAN;br;;fr;1;Du breton Elouan.
+ELOÏSE;;;fr;1;
+ELSA;de;;fr;1;De l’allemand Elsa.
+ELVIRA;;;fr;1;
+ELVIS;en;;fr;1;Utilisation du prénom anglais.
+ELYA;;;fr;1;
+ELYES;ar;;fr;1;Nom arabe إلياس.
+ELYON;;;;0;
+ELYSIA;;;;0;
+ELÉA;;;fr;1;
+ELÉANA;;;fr;1;
+ELÉANORE;;;;0;
+ELÉONORE;;;fr;1;"Variante orthographique de Éléonore ; variante de Aliénor."
+EMELIE;;;;0;
+EMELINE;;;;1;
+EMERAUDE;;;;0;
+EMERIC;;;fr;1;
+EMIE;;;;0;
+EMILE;;;;1;
+EMILIA;;;fr;1;
+EMILIANA;;;;1;
+EMILIANO;;;fr;1;
+EMILIE;;;;1;
+EMILIEN;;;;0;
+EMILIENNE;;;;0;
+EMILIO;es>it;;fr;1;Nom espagnol Emilio, nom italien Emilio, équivalent de Émile.
+EMILY;;;fr;1;
+EMIN;;;;1;
+EMIR;;;;1;
+EMMA;gem;;fr;1;Altération de Imma (VIIe s.), du germanique ermin, irmin qui signifie « du monde, entier, immense ».
+EMMANUEL;la>he;;fr;1;Du latin Emmanuel, lui-même venant de l’hébreu עמנואל.
+EMMANUELLA;;;fr;1;
+EMMANUELLE;;;fr;1;
+EMMETT;;;;1;
+EMNA;ar;;fr;1;Nom arabe آمنة.
+EMRAN;;;;0;
+EMRE;;;fr;1;
+EMRYS;;;;0;
+EMY;;;;1;
+ENA;;;;1;
+ENAYA;;;;0;
+ENAËL;;;;0;
+ENEA;it;;fr;1;Utilisation du prénom italien.
+ENEKO;;;;1;
+ENES;;;;1;
+ENIS;;;;1;
+ENNIO;;;fr;1;
+ENOHA;;;fr;1;"Enoha signifie ""parfum"" ""senteurs"" en tahitien polynésien"
+ENOLA;;;fr;1;
+ENORA;;;fr;1;
+ENRIQUE;es;;fr;1;De l’espagnol Enrique.
+ENZO;it;;fr;1;De l’italien Enzo.
+EPHRAÏM;;;;0;
+ERELL;;;fr;1;
+EREN;;;fr;1;
+ERIC;;;fr;1;
+ERIKA;;;fr;1;
+ERINA;;;;1;
+ERINE;;;;0;
+ERNA;;;;1;
+ERNEST;de;;fr;1;De l’allemand Ernst, prénom dérivé de ernst (« sérieux »), apparenté à l’anglais earnest.
+ERNESTINE;;;fr;1;
+EROS;;;;1;
+ERVA;;;;0;
+ERWAN;br;;fr;1;Du breton Erwan.
+ERWIN;;;;1;
+ERZA;;;fr;1;D’origine albanaise ayant pour signification « vent léger de printemps ».
+ESAÏE;;;;0;
+ESDRAS;la;;fr;1;Du latin Esdras.
+ESILA;;;fr;1;
+ESLEM;;;fr;1;
+ESMA;;;;1;
+ESMERALDA;;;;1;
+ESMÉE;;;fr;1;
+ESPÉRANCE;;;fr;1;De espérance.
+ESRA;;;;1;
+ESTEBAN;es;;fr;1;Nom espagnol Esteban.
+ESTELLE;la;;fr;1;Du latin stella, via l’occitan estèla, même signification.
+ESTHER;la>he>fa;;fr;1;Du latin Esther, lui-même de l’hébreu אשתר. Ce dernier viendrait du persan. Le prénom hébreu apparaît dans le chapitre éponyme, le Livre d'Esther (2, 7), nommé d’après Esther (Bible).
+ESTRELLA;es;;fr;1;Utilisation du prénom espagnol.
+ETHAN;;;fr;1;
+ETHEL;;;fr;1;
+ETIENNE;;;fr;1;
+ETIENNETTE;;;;0;
+EUGÈNE;;;fr;1;
+EUGÉNIE;grc;;fr;1;Du grec Εὐγενία.
+EULALIE;la>grc;;fr;1;Via le latin Eulalia, du grec Εὐλαλία.
+EUNICE;grc;;fr;1;Du grec Εὐνίκη.
+EUPHRASIE;grc;;fr;1;Du grec Εὐφρασία, de εὐφρασία, formé sur le verbe εὐφραίνω, composé de εὖ avec la racine φρήν. Certains auteurs donnent l’étymon φράσις, comme par exemple Barbé 1994 mais celui-ci est remplacé par φρήν dans Barbé 1995.
+EVA;la;;fr;1;Du latin Eva, Eve.
+EVAN;en>cy>la;;fr;1;Nom anglais Evan, descendant du gallois Ifan, issu du latin Johannes, équivalent du prénom français Jean.
+EVANA;;;fr;1;
+EVANGÉLINE;;;;0;
+EVAËLLE;;;;0;
+EVE;;;fr;1;Utilisation du prénom anglophone.
+EVELINA;;;;1;
+EVELYNE;;;fr;1;
+EVEN;br;;fr;1;Du breton Even.
+EVIE;en;;fr;1;De l’anglais Evie.
+EVIN;;;;1;
+EVY;;;;1;
+EWAN;;;fr;1;
+EWEN;;;fr;1;
+EYA;;;fr;1;
+EYAD;;;;0;
+EYDEL;;;;0;
+EYDEN;;;;0;
+EYLA;;;;0;
+EYLAN;;;;0;
+EYLIE;;;;0;
+EYLINE;;;;0;
+EYMEN;;;;0;
+EYTHAN;;;;0;
+EZEKIEL;;;;1;
+EZEL;;;;0;
+EZIA;;;;0;
+EZIO;it>la;;fr;1;Nom italien Ezio, du latin Aetius.
+EZRA;;;fr;1;
+FABIAN;;;fr;1;
+FABIEN;la;;fr;1;Du latin Fabianus.
+FABIENNE;;;fr;1;Féminisation de Fabien.
+FABIO;;;fr;1;
+FABIOLA;es>it;;fr;1;De l’espagnol Fabiola ou de l’italien Fabiola, apparenté à Fabienne.
+FABRICE;la;;fr;1;Du latin Fabricius, dérivé de faber (« habile, bien fait »).
+FADEL;;;;1;
+FADILA;;;;1;
+FAHD;;;;1;
+FAHIM;;;fr;1;
+FAITH;;;;1;
+FALLONE;;;;1;
+FANNY;;;fr;1;De Françoise pour la chute du.
+FANTA;;;fr;1;Marque déposée d’un soda d’origine allemande. Le nom de la marque est peut-être une apocope de Fantasiegetränk (« boisson de l’imagination ou de fantaisie »), ou de fantastisch « fantastique ».
+FANTINE;;;fr;1;
+FARAH;;;fr;1;
+FARES;;;fr;1;
+FARID;ar;;fr;1;Nom arabe فريد, de فريد.
+FARIDA;ar;;fr;1;Nom arabe فريدة, de فريد.
+FARIS;;;;1;
+FAROUK;;;;1;
+FATIH;ar;;fr;1;De l’arabe فاتح.
+FATIHA;ar;;fr;1;De l’arabe فَاتِحَةِ.
+FATIM;;;fr;1;
+FATIMA;ar;;fr;1;De l’arabe فاطمة.
+FATIMA-ZAHRA;;;fr;1;
+FATIMATA;;;fr;1;De l’Afrique de l’Ouest.
+FATMA;ar;;fr;1;De l’arabe فاطمة.
+FATOU;;;fr;1;
+FATOUMA;;;fr;1;
+FATOUMATA;;;fr;1;De l’Afrique de l’Ouest.
+FAUSTIN;la;;fr;1;Du latin Faustinus.
+FAUSTINE;la;;fr;1;Du latin Faustina.
+FAYROUZ;;;fr;1;
+FAYÇAL;;;fr;1;
+FAËL;;;;0;
+FAÏZ;;;;0;
+FAÏZA;;;fr;1;
+FEDI;;;;0;
+FERDINAND;gem;;fr;1;Du germanique frithu (« protection ») et nantha (« audace »), prénom commun en particulier dans les régions de peuplement wisigoth.
+FERNAND;;;fr;1;
+FERNANDA;;;;1;
+FERNANDE;;FERNAND;fr;1;Féminin de Fernand.
+FERNANDO;gem;;fr;1;Du germanique frithu (« protection ») et nantha (« audace »), prénom commun en particulier dans les régions de peuplement wisigoth.
+FERYEL;;;fr;1;
+FILIP;;;fr;1;
+FINN;;;fr;1;
+FIONA;en;;fr;1;De l’anglais Fiona.
+FIRAS;;;;1;
+FIRDAWS;;;fr;1;
+FIRMIN;la;;fr;1;Du latin Firminus, de firmus (« ferme »).
+FLAVIA;;;fr;1;
+FLAVIE;la;;fr;1;Du latin Flavia, qui est le féminin de Flavius. C’est un nom de famille romain qui est un dérivé du prénom Flavus, surnom donné d’après l’adjectif flavus (« blond, jaune ») qui désignait une personne d’après sa couleur de cheveux.
+FLAVIEN;la;;fr;1;Du latin Flavianus pour les gentilés.
+FLAVIO;;;fr;1;
+FLEUR;;;fr;1;Fleur d'Issendolus était une religieuse auvergnate du XIV siècle, antonomase de fleur.
+FLORA;;;fr;1;
+FLORE;la;;fr;1;Du latin Flora.
+FLORENCE;la;;fr;1;Du latin Florentia.
+FLORENT;la;;fr;1;Du latin Florens, antonomase de florens participe présent de floreo, florere (« fleurir, être en fleur »).
+FLORENTIN;la;;fr;1;Du latin Florentinus.
+FLORENTINE;;;fr;1;Voir à Florentin.
+FLORIAN;la;;fr;1;Du latin Florianus, qui vient du latin florens, qui, lui-même, vient du latin floridus.
+FLORIANE;la;;fr;1;Du latin Florianus.
+FLORIE;;;fr;1;
+FLORINE;;;fr;1;
+FODÉ;;;;0;
+FOUAD;ar;;fr;1;Nom arabe فؤاد.
+FOUCAULD;;;fr;1;
+FOUZIA;;;fr;1;
+FRANCE;frm>fro>la>gem>ine;;fr;1;Du moyen français France, de l’ancien français France, issu d'une latin Francia, dérivé de Franci (nom d'une tribu germanique).
+FRANCESCA;;;;1;
+FRANCESCO;it;;fr;1;Utilisation du prénom italien.
+FRANCETTE;;;fr;1;De France ou de Françoise, avec le diminutif -ette.
+FRANCINE;;;fr;1;De France avec le suffixe -ine.
+FRANCIS;en;;fr;1;De l’anglais Francis.
+FRANCISCO;en;;fr;1;Du nom anglais.
+FRANCISQUE;la;;fr;1;Calque savant du latin Franciscus (qui a également donné François).
+FRANCK;la>frk>en;;fr;1;Du latin Francus venant du francique ripuaire Frank (« libre »), sous l’influence de l’anglais.
+FRANCKY;;;fr;1;
+FRANCO;es;;fr;1;De l’espagnol Franco.
+FRANTZ;de;;fr;1;Nom allemand Frantz, variante de Franz.
+FRANÇOIS;la;;fr;1;Du latin Franciscus.
+FRANÇOIS-XAVIER;;;fr;1;
+FRANÇOISE;;;fr;1;
+FRED;;;fr;1;Ou Frédérique.
+FREDDY;;;;1;
+FREYA;;;fr;1;
+FREYJA;non;;fr;1;Du norrois, apparenté à Freyr et à freien en allemand.
+FRIDA;;;;1;
+FRIEDA;;;;1;
+FRÉDÉRIC;gem>sla;;fr;1;Composé du germanique frido (« paix » ), et de rik (« chef »), littéralement « roi pacifique » de même sens issu du slave.
+FRÉDÉRIQUE;;;fr;1;Féminisation de Frédéric.
+FÉLICIA;;;fr;1;
+FÉLICIE;;;fr;1;Féminisation de Félix.
+FÉLICIEN;;;fr;1;
+FÉLICITÉ;la;;fr;1;Du latin felicitas, composé de felix « heureux » et du suffixe -itas.
+FÉLIX;;;fr;1;Sens 1 (Prénom masculin)
+GABIE;;;;0;
+GABIN;la;;fr;1;Du latin Gabinus.
+GABRIEL;la>he;;fr;1;Du latin Gabriel, lui-même issu de l’hébreu גבריאל.
+GABRIELLA;;;fr;1;
+GABRIELLE;la>he;GABRIEL;fr;1;Féminin de Gabriel.
+GABY;la>he;GABRIEL;fr;1;Diminutif de Gabriel ou Gabrielle.
+GALAAD;la;;fr;1;Du latin Galaad.
+GARANCE;;;fr;1;De garance.
+GARY;en;;fr;1;De l’anglais Gary.
+GASPAR;;;;1;
+GASPARD;he;;fr;1;De l’hébreu גזבר.
+GASTON;;;fr;1;
+GATIEN;;;fr;1;
+GAUTHIER;;;fr;1;Voir Gautier.
+GAYA;;;fr;1;
+GAYLORD;en;;fr;1;De l’anglais Gaylord.
+GAËL;br;;fr;1;Du breton Gael.
+GAËLLE;;;fr;1;
+GAËTAN;;;fr;1;
+GAËTANE;;;fr;1;Féminisation de Gaëtan.
+GAÏA;grc;;fr;1;Du grec Γαῖα.
+GEMMA;;;;1;
+GENEVIÈVE;gem;;fr;1;Du latin médiéval Genovefa, du germanique, de +.
+GENNARO;it;;fr;1;De l’italien Gennaro.
+GEOFFREY;;;fr;1;
+GEOFFROY;la;GODEFROY;fr;1;Variante de Godefroy.
+GEORGE;;;fr;1;
+GEORGES;la>grc;;fr;1;Du latin Georgius, emprunté au grec Γεώργιος, dérivé de γεωργός. Jorge.
+GEORGETTE;;;fr;1;
+GEORGIA;en;;fr;1;De l’anglais Georgia.
+GEORGINA;en;;fr;1;De l’anglais Georgina apparenté à Georgette.
+GERMAIN;la;;fr;1;Du latin Germanus.
+GERMAINE;;;fr;1;Féminisation de Germain.
+GERTRUDE;;;fr;1;"D’origine germanique, composé de (« lance ») et (« force ») ; littéralement, « celle qui est forte avec la lance »."
+GERVAIS;la;;fr;1;Du latin Gervasius, à rapprocher de Gervin.
+GHAITH;;;;0;
+GHALI;;;;1;
+GHISLAIN;la>gem;;fr;1;Du latin Gislenus, du proto-germanique occidental, du germanique.
+GHISLAINE;;;fr;1;
+GHITA;ar;;fr;1;Nom arabe غيثة.
+GHJULIA;;;;0;
+GIA;;;;1;
+GIACOMO;;;fr;1;Prénom italien.
+GIANNA;it;;fr;1;Prénom italien Gianna.
+GIANNI;it;;fr;1;De l’italien Gianni.
+GIL;;;fr;1;
+GILBERT;gem;;fr;1;Du germanique gisil (« promesse ») et (« brillant »).
+GILBERTE;;;fr;1;
+GILDAS;;;fr;1;
+GILLES;la>grc;;fr;1;Du latin Aegidius, emprunté au grec Αἰγιδιός.
+GILLETTE;;;fr;1;
+GINA;;;;1;
+GINETTE;;;fr;1;Diminutif en -ette de Geneviève.
+GINO;;;;1;
+GIOIA;;;;1;
+GIORGIA;it;;fr;1;Utilisation du prénom italien.
+GIORGIO;;;fr;1;
+GIOVANN;;;;0;
+GIOVANNA;;;;1;
+GIOVANNI;he;;fr;1;Giovanni dérive du prénom hébreu mentionné dans la Torah יוחנן (Yōḥānān, Yohanan).
+GISÈLE;de;;fr;1;De l’allemand Geisel.
+GIULIA;;;fr;1;
+GIULIAN;;;;1;
+GIULIANA;it;;fr;1;De l’italien Giuliana.
+GIULIANO;;;;1;
+GIULIO;;;;1;
+GIUSEPPA;;;fr;1;
+GIUSEPPE;;;;1;
+GLADYS;en;;fr;1;De l’anglais Gladys.
+GLENN;;;fr;1;
+GLORIA;la;;fr;1;Du latin gloria.
+GOUNDO;;;fr;1;
+GOUNDOBA;;;;0;
+GRACE;;;fr;1;
+GRAZIELLA;it;;fr;1;Nom italien Graziella, diminutif de Grazia (équivalent de Grâce).
+GRÉGOIRE;la;;fr;1;Du latin Gregorius.
+GRÉGORY;en>la;;fr;1;De l’anglais Gregory, lui-même du latin Gregorius.
+GUILHEM;oc>la;;fr;1;De l’occitan Guilhèm et par delà du latin Gulielmus et peut-être du franc Wilhelm.
+GUILLAUME;de;;fr;1;D’origine germanique, à comparer avec l’allemand Wilhelm. Willalme (Chanson de Roland).
+GUILLIAN;;;;0;
+GURVAN;;;fr;1;
+GUSTAVE;sv;;fr;1;Du suédois Gustav.
+GUSTAVO;;;fr;1;
+GUSTIN;pcd;;fr;1;Du picard Gustin.
+GUY;;;fr;1;Albert Dauzat indique, quant à lui, que la racine du nom propre est le vocable d’origine germanique (« bois, forêt »). Ce prénom s’est aussi fixé comme prénonyme.
+GUYLAINE;;;fr;1;
+GUYLENE;;;;0;
+GWENAËL;br;;fr;1;Nom celtique, notamment du breton Gwenael, composé de gwenn et hael.
+GWENAËLLE;;;fr;1;
+GWENDAL;br;;fr;1;Utilisation du prénom breton.
+GWENDOLINE;en;;fr;1;De l’anglais Gwendoline.
+GWENOLA;;;fr;1;
+GWLADYS;;;fr;1;
+GÉRALD;;;fr;1;D’origine germanique, ger, « lance, pique » et waldan, « commander, gouverner ».
+GÉRALDINE;;GÉRALD;fr;1;Féminin de Gérald, « gouverner par la lance », d’origine germanique, très populaire en Europe, qui se distingue plus particulièrement en France et en Grande-Bretagne durant le XIX siècle.
+GÉRARD;;;fr;1;Du proto-germanique (« lance ») et (« dur »).
+HABIB;ar;;fr;1;De l’arabe.
+HABIBA;;;fr;1;
+HABIBATOU;;;;0;
+HADASSA;;;;0;
+HADI;ar;;fr;1;Nom arabe هادي.
+HADIA;;;fr;1;
+HADJA;;;fr;1;
+HAFIDA;;;fr;1;
+HAFSA;ar;;fr;1;Nom arabe حفصة.
+HAILEY;;;fr;1;
+HAJAR;ar;;fr;1;De l’arabe هاجر.
+HAKIM;ar;;fr;1;Nom arabe حكيم, de حكيم.
+HAKIMA;;;fr;1;
+HALEY;;;fr;1;
+HALIM;;;;1;
+HALIMA;ar;;fr;1;Nom arabe حليمة.
+HALIMATOU;;;;0;
+HAMADY;;;;0;
+HAMID;ar;;fr;1;De l’arabe حميد, apparenté à محمد.
+HAMIDOU;;;fr;1;
+HAMZA;ar;;fr;1;Nom arabe حمزة.
+HANANE;ar;;fr;1;Nom arabe حنان.
+HANEÏA;;;;0;
+HARMONIE;la>grc;;fr;1;Du latin Harmonia, lui-même issu du grec Ἁρμονία.
+HARMONY;;;fr;1;
+HAROLD;;;fr;1;Nom germanique.
+HAROUN;egy;;fr;1;Le prénom a pour origine le nom hébraïque Aaron ou 'Aharōn (hébreu : אֲרוֹן) qui apparaît dans la Torah porté par le frère de Moïse.
+HAROUNA;;;;0;
+HARPER;;;fr;1;
+HARRY;;;fr;1;
+HARUN;;;;0;
+HASNA;ar;;fr;1;De l’arabe حسناء.
+HASSAN;ar;;fr;1;De l’arabe حَسَنٌ.
+HATOUMA;;;;0;
+HAWA;;;;1;
+HAYDER;;;;0;
+HAYDÉE;;;;0;
+HAYET;;;fr;1;
+HAYLEE;;;;0;
+HAYLIE;;;;0;
+HAYTEM;;;;0;
+HAYTHAM;;;;0;
+HAZAL;;;fr;1;
+HAZEL;;;;1;
+HAZEM;;;;0;
+HAÏLY;;;;0;
+HAÏLÉ;;;;0;
+HEAVEN;;;;1;
+HECTOR;la>grc;;fr;1;Via le latin Hector, du grec Ἕκτωρ, héros de la guerre de Troie.
+HEDI;;;;1;
+HEIDI;;;fr;1;
+HENDA;ar;;fr;1;De l’arabe هندا.
+HENDRICK;;;fr;1;
+HENRI;gem;;fr;1;Apparenté à Aymeric et Émeric. Du germanique Heimrich composé de (« maison(née) », « domaine », « famille », « nation ») et (« riche », « puissant », « roi »).
+HENRIETTE;;;fr;1;
+HERMINE;de;;fr;1;De l’allemand Hermine, féminin de Hermann.
+HERMIONE;la;;fr;1;Du latin Hermione.
+HERVÉ;;;fr;1;Origine discutée. Viendrait peut-être d’un mot celte (hoiarn) voulant dire fer. Prénom porté très tôt (VI siècle) en Bretagne.
+HIBA;;;fr;1;
+HICHAM;ar;;fr;1;Nom arabe هشام.
+HICHEM;;;fr;1;
+HIDAYA;;;fr;1;
+HILAIRE;la;;fr;1;"Du latin Hilarius, sans doute dérivé de hilarus (« gai ») ; voyez Félix, Félicie pour d’autres prénoms au sens approchant."
+HILDA;de;;fr;1;De l’allemand Hilda.
+HILEL;;;;0;
+HINATA;;;;0;
+HIND;ar;;fr;1;De l’arabe هند.
+HIPPOLYTE;la>grc;;fr;1;Du latin Hippolytus ou Hippolyte et, plus avant, du grec Ἱππόλυτος.
+HIRA;;;fr;1;
+HISAÉ;;;;0;
+HOCINE;ar;;fr;1;De l’arabe حسين.
+HODEI;;;;1;
+HONORINE;la;;fr;1;Voir le latin Honorinus.
+HONORÉ;;;fr;1;
+HOPE;en;;fr;1;De l’anglais Hope.
+HORTENSE;la;;fr;1;Du latin Hortensia, dérivé de hortus, « jardin ».
+HOSANNA;;;;0;
+HOUD;;;fr;1;
+HOUDA;ar;;fr;1;Nom arabe هدى.
+HOURIA;;;fr;1;
+HOUSSEIN;;;;0;
+HUBERT;gem;;fr;1;Du germanique Huguberht, de hugu (« esprit » ) et (« brillant »).
+HUGO;got;;fr;1;Prénom d’origine gotique.
+HUGUES;goh;;fr;1;Du vieux haut-allemand hugu apparenté au suédois (« esprit, tempérament, inclinaison »).
+HUGUETTE;;;fr;1;
+HUSEYIN;;;;0;
+HÉLIOS;grc;;fr;1;Du grec Ἥλιος.
+HÉLÈNE;la>grc;;fr;1;Du latin Helena, emprunté au grec Ἑλένη. La lune de Saturne est nommée d’après le personnage mythologique.
+IBAN;;;;1;
+IBRAHIM;;;fr;1;
+IBRAHIMA;;;fr;1;
+IBTISSAM;;;fr;1;
+IBTISSEM;;;fr;1;
+IDA;de;;fr;1;De l’allemand Ida.
+IDIR;;;fr;1;
+IDRISS;ar;;fr;1;Nom arabe إدريس.
+IDRISSA;;;fr;1;
+IGOR;ru;;fr;1;Du russe Игорь.
+IHSAN;;;;0;
+IHSANE;;;;0;
+IKRA;;;;0;
+IKRAM;;;fr;1;
+ILAF;;;;0;
+ILAN;he;;fr;1;De l’hébreu אילן.
+ILANA;he;;fr;1;Nom hébreu אילנה, de אילנה.
+ILARIO;;;;1;
+ILAY;;;;0;
+ILAYA;;;;0;
+ILAYDA;tr;;fr;1;Variante orthographique du nom turc İlayda.
+ILEF;;;;0;
+ILHAM;;;fr;1;
+ILHEM;;;fr;1;
+ILIANO;;;;1;
+ILINA;;;;0;
+ILINCA;;;;0;
+ILINE;;;;0;
+ILIO;;;;0;
+ILOAN;;;fr;1;
+ILONA;hu;;fr;1;Du hongrois Ilona.
+ILY;;;;0;
+ILYA;ru;;fr;1;Transcription du prénom russe Илья.
+ILYAM;;;;0;
+ILYAN;;;fr;1;
+ILYANA;;;fr;1;
+ILYAS;;;fr;1;
+ILYES;ar;;fr;1;Nom arabe إلياس.
+ILÉANA;;;;0;
+ILÉNA;;;;0;
+IMAD;ar;;fr;1;Nom arabe عماد.
+IMANE;ar;;fr;1;De l’arabe إيمان.
+IMANI;;;fr;1;
+IMANY;;;fr;1;
+IMAÉ;;;;0;
+IMENE;;;;0;
+IMRAN;ar;;fr;1;De l’arabe.
+INACIO;;;;1;
+INAYA;ar;;fr;1;Prénom arabe عناية, du mot عناية.
+INDIA;;;;1;
+INDIRA;sa;;fr;1;Du sanskrit इन्दिरा.
+INGRID;sv;;fr;1;"Emprunté au suédois Ingrid. Composé du théonyme Ing et de l'élément fríðr « bien-aimé ; beau »."
+INNA;ru;;fr;1;Du russe Инна, apparu en France dans les années 2010, peut-être à cause du succès de la chanteuse Inna, dite Inna.
+INSAF;;;fr;1;
+INTISSAR;;;;0;
+INÈS;es;;fr;1;De l’espagnol Inés.
+IREM;;;;0;
+IRENA;;;;1;
+IRFAN;;;;1;
+IRHAM;;;;0;
+IRINA;;;fr;1;
+IRIS;la>grc;;fr;1;Via le latin Iris, du grec Ἶρις.
+IRMA;de;;fr;1;De l’allemand Irma.
+IRÈNE;la>grc;;fr;1;Du latin Irene, du grec Εἰρήνη, de εἰρήνη.
+IRÉNÉE;la>grc;;fr;1;Du latin Irenaeus, lui-même du Εἰρηναῖος, du grec ειρήνη.
+ISAAC;la;;fr;1;Du latin Isaac.
+ISAAQ;;;;0;
+ISABELLA;;;fr;1;
+ISABELLE;he;;fr;1;Dérivé de Élisabeth, de l’hébreu אלישבע.
+ISADORA;;;;1;
+ISALIA;;;;0;
+ISALINE;la>he;ÉLISABETH;fr;1;Dérivé du prénom Élisabeth.
+ISALYS;;;fr;1;
+ISAO;ja;;fr;1;Translittération du japonais 勲.
+ISAURE;;;fr;1;
+ISAÉ;;;;0;
+ISAÏAH;;;fr;1;
+ISAÏE;la;;fr;1;Du latin Isaias.
+ISHAK;;;;1;
+ISHAN;;;;0;
+ISHAQ;;;;1;
+ISIA;;;;0;
+ISIDORE;la;;fr;1;Du latin Isidorus, nom d’un saint chrétien d’origine ibérique.
+ISIS;la>egy;;fr;1;Du latin Isis, venant de la forme hellénisée de l’égyptien ancien 𓊨𓏏𓐰𓆇𓁐.
+ISKA;;;;1;
+ISLAM;ar;;fr;1;De l’arabe إسلام. Il s’agit d’un nom d’action (en arabe اسم فعل), dérivé d’un radical sémitique, s.l.m qui désigne la paix.
+ISLEM;;;;0;
+ISMAËL;la>he;;fr;1;Via le latin Ismael, de l’hébreu ישמעאל.
+ISMAÏL;;;fr;1;
+ISRA;ar;;fr;1;De l’arabe الإِسْرَاءِ.
+ISRAE;;;fr;1;
+ISRAËL;la>he;;fr;1;Du latin Israel, emprunté à l’hébreu ישראל. Surnom donné à Jacob, dans la Bible, après le combat contre l’ange (Genèse 32:28).
+ISSA;ar>so;;fr;1;De l’arabe عيسى, en somali, Ciise.
+ISSAM;ar;;fr;1;Nom arabe عصام.
+IVAN;ru;;fr;1;Du russe Иван.
+IVANA;;;;1;
+IVAR;;;;0;
+IVY;;;;1;
+IWEN;;;;0;
+IYAD;;;fr;1;
+IYED;;;;0;
+IZAK;;;;1;
+IZAN;;;;0;
+IZAO;;;;0;
+IZAYA;;;;0;
+IZIA;;;;0;
+IZZA;;;;1;
+JACINTHE;;;fr;1;
+JACK;en;;fr;1;De l’anglais Jack.
+JACKIE;;;fr;1;Emprunté à l’anglais Jackie.
+JACKSON;en;;fr;1;De l’anglais Jackson.
+JACKY;en;JACK;fr;1;Diminutif anglais de Jack.
+JACOB;la>grc>he;;fr;1;Du latin Jacob, du grec Ἰάκωβος, et avant cela de l’hébreu יעקב, de עקב selon une étymologie populaire de la Genèse (XXV, 24-27, 36) ou, plus vraisemblablement, de Yaʾaqovel (« que Dieu protège »).
+JACQUELINE;;;fr;1;1) De Jacques, avec le suffixe -ine.
+JACQUES;;;fr;1;Doublet lexical de Jacob. Jaque (« Jacob ») (Wace, La Conception de Notre Dame).
+JAD;;;fr;1;
+JADE;;;fr;1;De jade.
+JADEN;en;;fr;1;Nom anglais Jaden, variante de Jayden.
+JAHID;;;;0;
+JAHYAN;;;;0;
+JAHYANA;;;;0;
+JAIMY;;;;0;
+JAKE;;;fr;1;
+JALEL;;;fr;1;
+JALIA;;;;0;
+JALIL;;;fr;1;
+JAMAL;ar;;fr;1;De l’arabe.
+JAMEL;ar;;fr;1;De l’arabe.
+JAMES;en>nrf;;fr;1;De l’anglais James, apparenté à Jamet, ou du normand James.
+JAMIE;;;fr;1;
+JAMIL;ar;;fr;1;De l’arabe.
+JAMILA;ar;;fr;1;Nom arabe.
+JANA;;;fr;1;
+JANE;;;fr;1;
+JANELLE;;;fr;1;
+JANICK;;;fr;1;
+JANINA;;;;1;
+JANINE;;;fr;1;
+JANIQUE;;;fr;1;
+JANNAT;;;fr;1;
+JANY;;;;1;
+JARED;en;;fr;1;De l’anglais Jared.
+JAROD;;;fr;1;
+JASMEEN;;;;0;
+JASMIN;;;fr;1;De jasmin, par.
+JASMINE;ar;;fr;1;De l’arabe.
+JASON;en;;fr;1;De l’anglais Jason.
+JASSIM;;;;1;
+JAWAD;ar;;fr;1;De l’arabe جواد.
+JAWED;;;;0;
+JAY;;;fr;1;
+JAYA;;;;0;
+JAYCE;;;;0;
+JAYDA;;;;0;
+JAYDEN;en;;fr;1;Nom anglais Jayden.
+JAYLA;;;;0;
+JAYLAN;;;;0;
+JAYLEN;;;;0;
+JAYSON;;;fr;1;
+JAYWEN;;;;0;
+JAËL;;;;0;
+JAÏLYS;;;;0;
+JAÏNA;;;;0;
+JEAN;la>he;;fr;1;"Du latin Johannes devenu Jehan en ancien français puis Jean ; le latin est issu de l’hébreu יוחנן, prénom courant dans le peuple juif sous l’empire romain."
+JEAN-BAPTISTE;;;fr;1;
+JEAN-BERNARD;;;fr;1;Composé de Jean et de Bernard.
+JEAN-CHARLES;;;fr;1;De Jean et Charles.
+JEAN-CHRISTOPHE;;;fr;1;De Jean et Christophe.
+JEAN-CLAUDE;;;fr;1;Prénom composé de Jean et Claude.
+JEAN-FRANÇOIS;;;fr;1;De Jean et François.
+JEAN-JACQUES;;;fr;1;De Jean et Jacques.
+JEAN-LOUIS;;;fr;1;De Jean et Louis.
+JEAN-LOUP;;;fr;1;Prénom composé de Jean et Loup
+JEAN-LUC;;;fr;1;De Jean et Luc.
+JEAN-MARC;;;fr;1;De Jean et Marc.
+JEAN-MARIE;;;fr;1;Prénom composé de Jean et Marie
+JEAN-MICHEL;;;fr;1;Prénom composé de Jean et Michel
+JEAN-NOËL;;;fr;1;Prénom composé de Jean et Noël.
+JEAN-PASCAL;;;fr;1;Prénom composé de Jean et Pascal
+JEAN-PAUL;;;fr;1;De Jean et Paul.
+JEAN-PHILIPPE;;;fr;1;Le prénom est composé de Jean et Philippe. Le nom de famille vient du prénom.
+JEAN-PIERRE;;;fr;1;De Jean et de Pierre.
+JEAN-RENÉ;;;fr;1;Nom composé de Jean et René.
+JEAN-SÉBASTIEN;;;fr;1;
+JEAN-YVES;;;fr;1;De Jean et Yves.
+JEANINE;;;fr;1;
+JEANNE;la;;fr;1;Du latin Joanna et féminin de Jean.
+JEANNE-MARIE;;;fr;1;
+JEANNETTE;;;fr;1;
+JEANNOT;;;fr;1;
+JED;;;;1;
+JEFFREY;en;;fr;1;Nom anglais Jeffrey.
+JELANI;;;;0;
+JENAIAH;;;;0;
+JENNA;;;fr;1;
+JENNIFER;en>cy;;fr;1;Nom anglais Jennifer, issu du gallois Gwenhwyfar, équivalent de Guenièvre.
+JENNY;;;fr;1;
+JESSICA;en;;fr;1;De l’anglais Jessica, apparenté à Jisca.
+JESSIE;en;;fr;1;Nom anglais Jessie, diminutif de Jessica.
+JESSIM;;;fr;1;
+JESSY;en;;fr;1;Nom anglais Jessy (traditionnellement féminin), diminutif de Jessica, homophone de Jesse (masculin), équivalent de Jessé, ou homophone de Jessie (féminin), aussi diminutif de Jessica.
+JESUS;;;fr;1;Variante de Jésus.
+JEYLAN;;;;0;
+JIBRIL;;;fr;1;
+JIHANE;ar;;fr;1;De l’arabe جيهان.
+JILL;;;fr;1;
+JIM;;;;1;
+JIMMY;en;;fr;1;Nom anglais Jimmy, diminutif de James.
+JINANE;;;fr;1;
+JIYAN;;;;0;
+JOACHIM;la>he;;fr;1;"Du latin Joachim ; de l’hébreu יְהוֹיָקִים."
+JOANIE;;;fr;1;
+JOANNE;;;fr;1;Du nom des auteurs, Adolphe Joanne & Paul Joanne.
+JOANNY;;JOANNE;fr;1;Diminutif de Joanne.
+JOAO;;;fr;1;Variante graphique de João.
+JOAQUIM;ca>oc>pt;;fr;1;Nom catalan Joaquim, nom occitan Joaquim, nom portugais Joaquim ou variante graphique de Joachim.
+JOCELYN;;;fr;1;Ce prénom a pour origine la racine germanique gaut-, nom du peuple des Goths, avec un -s : Gauts- > Gauz-, suivi du suffixe diminutif -lin ou du double suffixe -il-in.
+JOCELYNE;;;fr;1;
+JODIE;;;fr;1;
+JOE;;;fr;1;Utilisation du prénom anglophone.
+JOEY;en;;fr;1;Prénom anglais Joey, diminutif de Joseph ou Josephine.
+JOFFRE;;;fr;1;Dériverait d'un nom de personne d'origine germanique, «Gautfrid» («gaut» signifiant du peuple goth et «frid» signifiant paix).
+JOFFRETTE;;;fr;1;
+JOFFREY;;;fr;1;
+JOHAN;la;;fr;1;Du latin Johannes.
+JOHANNA;;;fr;1;
+JOHANNES;;;fr;1;
+JOHN;;;fr;1;Utilisation du prénom anglophone.
+JOHNNY;en;;fr;1;De l’anglais Johnny.
+JOLAN;;;;1;
+JOLINE;;;fr;1;
+JONAH;;;fr;1;
+JONAS;la;;fr;1;Du latin Jonas.
+JONATHAN;he;;fr;1;De l’hébreu יונתן. Sémantiquement voisin de Matthieu et Nathanaël.
+JORDAN;;;fr;1;
+JORDANE;;;fr;1;Féminin de Jordan.
+JORDY;;;fr;1;
+JORGE;;;fr;1;
+JORIS;nl>la;;fr;1;Du flamand Joris, du latin Georgius. Cognat de Georges.
+JOSEE;;;;0;
+JOSELINE;;;fr;1;
+JOSEPH;la>he;;fr;1;Du latin Joseph, venant de l’hébreu יוסף. Josep, vers 1140 Joseph.
+JOSEPHA;;;fr;1;
+JOSEPHE;;;;0;
+JOSETTE;he;;fr;1;De Josèphe, de l’hébreu Yoseph (« Dieu accroîtra ma descendance »).
+JOSHUA;;;fr;1;
+JOSIANE;;;fr;1;Voir Josée et -ane. Le nom est déjà utilisé au Moyen Âge, notamment dans la chanson de geste anglo-normande Beuve de Hanstone avec la princesse Josiane.
+JOSSELIN;;;fr;1;La localité bretonne prend son nom du prénom : Castro Joscelini (xi siècle).
+JOSUÉ;la>he;;fr;1;Via le latin Josue, de l’hébreu יהושע.
+JOSÉ;la>he;JOSEPH;fr;1;Diminutif du prénom Joseph, de l’hébraïque Yoseph.
+JOSÉPHINE;;;fr;1;
+JOUD;;;;0;
+JOUDIA;;;;0;
+JOULIA;;;;0;
+JOUMANA;;;;0;
+JOUNAYD;;;;0;
+JOUNEYD;;;;0;
+JOURY;;;;0;
+JOY;en;;fr;1;Graphie archaïque de Joie ou nom anglais Joy.
+JOYA;;;;0;
+JOYCE;en;;fr;1;Utilisation du mot anglais.
+JOËL;la>he;;fr;1;Du latin Joel et, plus avant, de l’hébreu יואל.
+JOËLLE;;;fr;1;
+JUAN;es;;fr;1;Utilisation du prénom espagnol.
+JUBA;la;;fr;1;Roi africain : Du latin Juba.
+JUDE;la;;fr;1;Du latin Judas.
+JUDICAËL;br;;fr;1;Du breton iud, puis (« chef », « seigneur ») et de hael (« magnanime »), le suffixe -ic ayant été intercalé pour le différencier de son père Judhaël.
+JUDITH;la;;fr;1;Du latin Judith.
+JUDY;;;;1;
+JULES;la;;fr;1;Du latin Julius. Julius (latinisme).
+JULIA;la;;fr;1;Du latin Julia.
+JULIAN;;;fr;1;
+JULIANA;la;;fr;1;Du latin Juliana.
+JULIANE;;JULIANNE;fr;1;Variante de Julianne, contraction de Julie et Anne ou féminin de Julian.
+JULIE;la;;fr;1;Du latin Julia.
+JULIEN;la;;fr;1;Du latin Julianus.
+JULIENNE;;;fr;1;Variante féminine de Julien.
+JULIETTE;;;fr;1;
+JULINE;;;fr;1;
+JULIO;;;;1;
+JUN;;;fr;1;
+JUNAYD;;;;0;
+JUNE;;;;1;
+JUNEYD;;;;0;
+JUNIOR;la;;fr;1;Du latin junior et juvenis, mots qui se rapportent à la jeunesse.
+JUSTIN;la;;fr;1;Du latin Justinus.
+JUSTINE;la;;fr;1;Du latin Justina comme l’impératrice romaine.
+JÉRÉMIE;la;;fr;1;Du latin Jeremias
+JÉRÉMY;;;fr;1;De Jérémie.
+JÉRÔME;grc;;fr;1;Du grec Ἱερώνυμος, Hierốnymos, dérivé de et.
+KAAN;;;fr;1;
+KACEM;;;fr;1;
+KADIATOU;;;fr;1;
+KADIDIA;;;;0;
+KADIDIATOU;;;fr;1;
+KAHIL;;;;1;
+KAI;;;fr;1;
+KAILANI;;;;0;
+KAISSY;;;;0;
+KAIZEN;;;;0;
+KALEL;;;;0;
+KALISSY;;;fr;1;
+KALYA;;;;0;
+KALYANA;;;;0;
+KAMAL;ar;;fr;1;Nom arabe كمال, littéralement « perfection ».
+KAMEL;;;fr;1;
+KAMILA;;;fr;1;
+KANY;;;;0;
+KARA;;;fr;1;
+KARAM;;;;1;
+KARAMBA;;;;0;
+KARELLE;;;fr;1;
+KAREN;grc;;fr;1;Du grec καθαρός.
+KARIM;ar;;fr;1;Nom arabe كريم, de كريم, l’un des 99 noms attribués à Allah (Dieu) dans le Coran.
+KARIMA;ar;;fr;1;Nom arabe كاريمة, de كريم.
+KARINA;;;fr;1;
+KARINE;;;fr;1;
+KARL;de;;fr;1;De l’allemand Karl.
+KASSEM;;;;1;
+KASSIM;;;;1;
+KATALYA;;;;0;
+KATARINA;;;fr;1;
+KATE;en;;fr;1;De l’anglais.
+KATELL;;;fr;1;
+KATHLEEN;en>ga;;fr;1;Nom anglais Kathleen, anglicisation de irlandais Caitlín, forme gaélique irlandaise de Catherine.
+KATIA;ru;;fr;1;Du russe Катя.
+KATIE;;;fr;1;Hypocoristique de Catherine.
+KAWTAR;;;fr;1;
+KAYA;;;fr;1;
+KAYAN;;;fr;1;
+KAYCEE;;;;0;
+KAYDEN;;;;0;
+KAYEL;;;;0;
+KAYLA;;;fr;1;
+KAYLAN;;;;0;
+KAYLEE;;;;0;
+KAYLIAH;;;fr;1;
+KAYLIANA;;;;0;
+KAYLIE;;;fr;1;
+KAYLINE;;;;0;
+KAYLON;;;;0;
+KAYNA;;;fr;1;
+KAYRON;;;;0;
+KAYSAN;;;;0;
+KAYSHA;;;;0;
+KAËL;;;;0;
+KAËLAN;;;;0;
+KAËLY;;;;0;
+KAËLYA;;;;0;
+KAËLYS;;;;0;
+KAÏLY;;;;0;
+KAÏM;;;;0;
+KAÏRA;;;;0;
+KAÏS;ar;;fr;1;Nom arabe قيس.
+KAÏSSA;;;;0;
+KEHLANI;;;;0;
+KELAN;;;;0;
+KELLY;;;fr;1;
+KELSY;;;;0;
+KELVIN;en;;fr;1;De l’anglais Kelvin.
+KELYAN;;;fr;1;
+KELYANA;;;;0;
+KELYSSA;;;;0;
+KEMAL;;;;0;
+KEMIL;;;;0;
+KEMYS;;;;0;
+KEN;;;fr;1;
+KENAN;;;fr;1;
+KENAYA;;;;0;
+KENDJI;;;;0;
+KENDRA;en;;fr;1;De l’anglais Kendra.
+KENDRICK;;;fr;1;
+KENJI;ja;;fr;1;Mot japonais けんじ.
+KENNY;en;;fr;1;Nom anglais Kenny, d’origine celtique, diminutif de Kenneth avec le suffixe -y.
+KENZA;;;fr;1;
+KENZI;;;;0;
+KENZO;ja;;fr;1;Nom japonais 賢三, notamment rendu populaire par Kenzō Takada et sa marque de parfum Kenzo.
+KEONI;;;;0;
+KEREM;;;;0;
+KEREN;;;;1;
+KERIM;;;;1;
+KERYAN;;;;0;
+KESSIM;;;;0;
+KESSY;;;fr;1;
+KETTY;;;fr;1;
+KEVAN;;;;0;
+KEVIN;en;;fr;1;De l’anglais Kevin.
+KEYAN;;;;0;
+KEYANA;;;;0;
+KEYDEN;;;;0;
+KEYLA;;;fr;1;
+KEYLAN;;;;0;
+KEYLIA;;;fr;1;
+KEYNA;;;;0;
+KEYNAN;;;;0;
+KEYRAN;;;;0;
+KEYRON;;;;0;
+KEYSHA;;;;0;
+KEYSSIE;;;;0;
+KEYVAN;;;;0;
+KEZIAH;;;;0;
+KEÏSSY;;;;0;
+KHADIDJA;ar;;fr;1;Nom arabe خديجة.
+KHADIJA;ar;;fr;1;Nom arabe خديجة.
+KHADY;;;;0;
+KHALED;ar;;fr;1;Nom arabe خالد, de خالد.
+KHALID;ar;;fr;1;Nom arabe خالد, de خالد.
+KHALIFA;;;fr;1;
+KHALIL;ar;;fr;1;Nom arabe خليل.
+KHALIS;;;;0;
+KHALISSA;;;;0;
+KHEIRA;;;fr;1;
+KHÉPHREN;;;fr;1;
+KIANA;en>haw;;fr;1;Nom anglais Kiana, du nom hawaïen Kiana ou équivalent féminin de Kian.
+KIARA;;;fr;1;
+KIM;en;;fr;1;Du prénom en anglais Kim, diminutif de Kimberley ou Kimberly (féminin) ou de Kimball ou Kimberley (masculin).
+KIMBERLEY;;;fr;1;
+KIMBERLY;;;fr;1;
+KIMIA;;;;0;
+KINAN;;;;0;
+KINAYA;;;;0;
+KINAÏ;;;;0;
+KINGSLEY;;;fr;1;
+KINSLEY;;;;1;
+KIRA;en>ga;;fr;1;Prénom anglais Kira, forme anglicisée du irlandais Ciara.
+KLEBER;;;;1;
+KYAN;;;fr;1;
+KYLE;en;;fr;1;De l’anglais Kyle.
+KYLIAN;ga;;fr;1;Du irlandais Cillian.
+KYLIE;;;;1;
+KYMANI;;;;0;
+KYRAN;;;;0;
+KÉLYA;;;fr;1;Variante de Kelya.
+KÉLYO;;;;0;
+KÉMI;;;;0;
+KÉNAËL;;;;0;
+KÉRAN;;;;0;
+KÉZIO;;;;0;
+LADJI;;;;0;
+LAETICIA;la;;fr;1;Du latin laetitia.
+LAETITIA;la;;fr;1;Prénom latin Laetitia, dérivé du mot laetitia. Qui donnera plus tard les prénoms Lætitia (graphie médiévale) puis Laëtitia (forme contemporaine en français classique).
+LALIE;;;fr;1;
+LALY;;;fr;1;
+LALYA;;;;0;
+LAMIA;;;fr;1;
+LAMINE;;;fr;1;
+LAMIS;;;;0;
+LANA;en;;fr;1;De l’anglais Lana.
+LANCELOT;fro;;fr;1;De l’ancien français Lancelot.
+LANDRY;gem;;fr;1;Du germanique et.
+LARA;ru;;fr;1;"Du russe Лара ; le prénom est popularisé par l’héroïne, Lara Antipova, du roman russe Le Docteur Jivago (roman) de Boris Pasternak, et de l’adaptation cinématographique hollywoodienne qui a suivi."
+LASSANA;;;fr;1;
+LASZLO;hu;;fr;1;Du hongrois László, apparenté à Ladislas.
+LATIFA;ar;;fr;1;De l’arabe لطيفة.
+LAURA;la;;fr;1;Du latin laurus.
+LAURANE;;;fr;1;
+LAURE;la;;fr;1;Du latin laurus (« laurier, couronne de lauriers, triomphe »).
+LAURELINE;;;fr;1;
+LAURENCE;la;;fr;1;Du latin Laurentia..
+LAURENT;la;;fr;1;"Du latin Laurentius, dérivé de laurus («&nbsp;laurier&nbsp;»), « celui qui porte le laurier », en référence à la couronne de laurier dont on coiffait la tête des poètes et généraux victorieux à l’époque romaine."
+LAURETTE;;;fr;1;
+LAURIANE;;;fr;1;
+LAURIE;la;;fr;1;Du latin laurus.
+LAURINE;la;;fr;1;"Du latin laurus (« laurier ») qui signifie « couronnée de laurier » ; le laurier est un symbole de gloire et de victoire dans l’Antiquité."
+LAURY;;;fr;1;
+LAURÈNE;;;fr;1;
+LAVIN;;;fr;1;
+LAVINIA;;;fr;1;
+LAYA;;;fr;1;
+LAYAL;;;;0;
+LAYAN;;;fr;1;
+LAYANA;es;;fr;1;De l’espagnol Layana.
+LAYANE;;;fr;1;
+LAYDEN;;;;0;
+LAYEL;;;;0;
+LAYENE;;;;0;
+LAYLA;;;fr;1;
+LAYNA;;;fr;1;
+LAYON;;;fr;1;Fluvius Are (1040), Ara fluvius (1140) puis Arayon puis Layon.
+LAYTH;;;;0;
+LAZARE;la;;fr;1;Du latin Lazarus. Lazar.
+LAÉLIA;;;fr;1;
+LAËL;;;;0;
+LEAO;;;fr;1;
+LEELOU;;;fr;1;
+LEEN;;;;0;
+LEEROY;;;fr;1;
+LEEVAN;;;;0;
+LEEWANE;;;;0;
+LEILANI;;;fr;1;
+LENNIE;;;fr;1;
+LENNY;en;;fr;1;"Nom anglais Lenny ; diminutif de Leonard."
+LENZO;;;;1;
+LEONARDO;goh;;fr;1;Du vieux haut-allemand en allemand, pour les composés du prénom.
+LERIA;;;;1;
+LESIA;uk;;fr;1;De l’ukrainien Леся.
+LESLIE;en;;fr;1;De l’anglais Leslie.
+LETICIA;;;;1;
+LEV;he;;fr;1;Sûrement de l’hébreu לב.
+LEVON;;;;0;
+LEWEN;;;;0;
+LEWIS;en;;fr;1;De l’anglais Lewis.
+LEXA;;;;1;
+LEXIE;;;fr;1;
+LEXY;;;fr;1;
+LEYANA;;;;0;
+LEYANE;;;;0;
+LEYANN;;;;0;
+LEYNA;;;fr;1;
+LEYTH;;;;0;
+LEÏA;;;fr;1;
+LEÏLA;;;fr;1;
+LEÏO;;;;0;
+LIAM;;;fr;1;Prénom apparu en France dans les années 1980. La forme féminine date des années 1990.
+LIARA;;;;0;
+LIBBY;;;fr;1;
+LIDWINE;;;fr;1;
+LILA;;;fr;1;
+LILA-ROSE;;;;0;
+LILAS;;;fr;1;
+LILIA;la;;fr;1;Du latin lilia, pluriel de lilium .
+LILIAN;la;;fr;1;Du latin lilium.
+LILIANA;;;;1;
+LILIANE;;;fr;1;
+LILIE;;;fr;1;
+LILIO;;;;1;
+LILITH;;;fr;1;
+LILOU;;;fr;1;
+LILWENN;;;fr;1;
+LILY;;;fr;1;
+LILY-ROSE;;;fr;1;
+LINA;it>es;;fr;1;De l’italien Lina ou de l’espagnol Lina.
+LINAYA;;;fr;1;
+LINDA;it;;fr;1;"De l’italien Linda, prénom popularisé au siècle par l’opéra Linda di Chamounix de Gaetano Donizetti ; d’origine obscure :"
+LINDSAY;en;;fr;1;Nom anglais Lindsay.
+LINE;la;;fr;1;* Il est possible que ce soit une forme féminine du vieux prénom Lin, du latin Linus qui signifiait « aux cheveux de lin » soit blond.
+LINO;it;;fr;1;De l’italien Lino.
+LIO;;;;1;
+LIONEL;;;fr;1;
+LIOR;he;;fr;1;Prénom venant de l’hébreu. Il signifie ma lumière. Voir : Shashana Atlan-Sayad, ITAMAR Les noms et prénoms hébreux d’hier et d’aujourd’hui, éditions du Cerf, 1994.
+LIORA;;;;0;
+LIORAN;;;;0;
+LISA;;;fr;1;
+LISANDRO;;;fr;1;
+LISANDRU;;;;0;
+LISE;la>he;ÉLISABETH;fr;1;Diminutif de Élisabeth.
+LISETTE;la>he;ÉLISABETH;fr;1;Diminutif d’Élisabeth dérivé du prénom hébraïque Élischeba signifiant « Dieu est promesse » ou « Dieu est ma demeure ».
+LISON;;;fr;1;Le prénom Lison est d'origine hébraïque. Ce prénom signifie « Dieu est serment ».
+LITAL;;;;0;
+LIV;;;fr;1;
+LIVAÏ;;;;0;
+LIVIA;;;fr;1;
+LIVIE;la;;fr;1;Du latin Livia.
+LIVIO;;;;1;
+LIVY;;;fr;1;
+LIWAN;;;;0;
+LIZ;;;fr;1;
+LIZA;;;fr;1;
+LIZIA;;;;1;
+LIZIO;;;fr;1;
+LIZZIE;;;fr;1;
+LIZZY;en;;fr;1;Nom anglais Lizzy.
+LIZÉA;;;fr;1;
+LIÊM;;;;0;
+LLOYD;en>cy;;fr;1;"De l’anglais Lloyd, issu du gallois. Il existait au commencement du siècle, à la Bourse de Londres, un café, la Lloyd's Coffee House, dont le propriétaire se nommait Lloyd ; c'était le rendez-vous des banquiers, gros commerçants et…"
+LOAM;;;;0;
+LOAN;;;fr;1;
+LOANA;;;fr;1;
+LOANE;;;fr;1;
+LOETITIA;;;fr;1;
+LOGAN;en;;fr;1;De l’anglais Logan.
+LOKMAN;;;;0;
+LOLA;es;;fr;1;De l’espagnol Lola.
+LOLITA;en;;fr;1;De l’anglais Lolita.
+LONY;;;;0;
+LOONA;;;fr;1;
+LOQMAN;;;;0;
+LORELEÏ;;;fr;1;
+LORENA;;;fr;1;
+LORENZO;it;;fr;1;De l’italien Lorenzo.
+LORIANA;;;;0;
+LORIK;;;;0;
+LORIS;;;;1;
+LORNA;;;fr;1;
+LORRAINE;;;fr;1;
+LOU;frk;LOUIS;fr;1;Diminutif de Louis ou de Louise.
+LOUAN;;;;0;
+LOUANA;;;fr;1;
+LOUANE;br;ELOUAN;fr;1;Variante féminine de Elouan, ou nom composé de Lou et Anne.
+LOUAY;;;;0;
+LOUBNA;ar;;fr;1;De l’arabe لبنى, d’une blancheur laiteuse, à rapprocher de لبنان.
+LOUCIA;;;;0;
+LOUCIANA;;;;0;
+LOUEN;;;;0;
+LOUEY;;;fr;1;
+LOUIS;frk;;fr;1;Du nom du roi des Francs Clovis, lui-même issu du francique (cf. vieux haut-allemand Hlodowig), composé des racines hlod (« renommée, illustre ») et wig (« combat »).
+LOUISA;;;fr;1;
+LOUISE;frk;;fr;1;Féminin de Louis, du nom du roi des Francs Clovis, lui-même issu du francique (cf. vieux haut-allemand Hlodowig), composé des racines hlod (« renommée, illustre ») et wig (« combat »).
+LOUISETTE;frk;LOUISE;fr;1;Diminutif de Louise.
+LOUISON;;;fr;1;
+LOUIZA;;;fr;1;
+LOUJAINE;;;;0;
+LOUKA;;;fr;1;
+LOUKAS;;;;0;
+LOUKMANE;;;;0;
+LOUMÉA;;;;0;
+LOUNA;haw;;fr;1;D’origines diverses, dont l'hawaïen Louna, ou de Luna.
+LOUNIS;;;;0;
+LOUNÈS;;;;0;
+LOUP;la;;fr;1;Du latin Lupus.
+LOUQMAN;;;;0;
+LOUVE;;;fr;1;
+LOVANA;;;;0;
+LOVELY;;;;0;
+LOWEN;;;;0;
+LOÉ;;;fr;1;
+LOÉLIA;;;fr;1;
+LOÉLIE;la;;fr;1;Du latin Laelia .
+LOÉVAN;;;;0;
+LOËN;;;;0;
+LOËWEN;;;;0;
+LOÏC;oc>gem;;fr;1;De l’occitan Loïc, cognat du prénom Louis, issu du germanique constitué des racines (« gloire ») et (« combat »).
+LOÏS;;;fr;1;
+LOÏSE;;;fr;1;
+LUA;pt;;fr;1;Du portugais lua.
+LUAN;;;fr;1;
+LUANA;;;fr;1;
+LUBIN;;;fr;1;
+LUC;la;;fr;1;Du latin Lucas.
+LUCA;it>la;;fr;1;De l’italien Luca, lui-même du latin lux.
+LUCAS;la;;fr;1;Du latin Lucas. Apparait en France avec la christianisation du territoire.
+LUCE;la;;fr;1;Du latin Lucius ou Lucia.
+LUCENZO;;;;0;
+LUCETTE;;;fr;1;
+LUCIA;;;;1;
+LUCIAN;;;;1;
+LUCIANA;;;fr;1;
+LUCIANO;;;fr;1;
+LUCIE;la;;fr;1;Du latin Lucia, féminin de Lucius, dérivé de lux.
+LUCIEN;la;;fr;1;Du latin Lucianus.
+LUCIENNE;la;;fr;1;Du latin Luciana..
+LUCILE;la;;fr;1;Du latin Lucilia.
+LUCIO;;;fr;1;
+LUCY;;;fr;1;
+LUDIVINE;gem;;fr;1;Du prénom germanique Lidwina, soit composé de lid- ou liud- (« peuple ») et -win (« ami »), soit de la même racine que Ludwig et Louis, de hlod- (« gloire ») et -wig (« combat »).
+LUDOVIC;la;;fr;1;Du latin Ludovicus.
+LUDWIG;de;;fr;1;De l’allemand Ludwig.
+LUIGI;;;fr;1;
+LUIS;es;;fr;1;Utilisation du prénom espagnol.
+LUISA;;;;1;
+LUJAIN;;;;0;
+LUKE;;;;1;
+LUMA;;;;1;
+LUNA;es;;fr;1;De l’espagnol Luna.
+LUQMAN;ar;;fr;1;De l’arabe لُقْمَانَ.
+LUZ;;;fr;1;
+LYA;;;fr;1;
+LYAN;;;;0;
+LYANA;;;fr;1;
+LYANDRO;;;;0;
+LYANE;;;;0;
+LYANO;;;;0;
+LYCIA;;;;1;
+LYDIA;;;fr;1;
+LYDIE;la;;fr;1;Du latin Lydia.
+LYES;;;;0;
+LYLOO;;;fr;1;
+LYNAO;;;;0;
+LYNAÉ;;;;0;
+LYO;;;;0;
+LYRA;;;;1;
+LYRON;;;;0;
+LYS;;;fr;1;
+LYSANDRE;grc>la;;fr;1;Du grec Λύσανδρος, via le latin Lysander.
+LYSIA;;;;0;
+LYSIANE;;;fr;1;
+LYSIE;;;;0;
+LYSIO;;;;0;
+LYSSANA;;;;0;
+LYSÉA;;;;0;
+LYVANN;;;;0;
+LYWEN;;;;0;
+LYWENN;;;;0;
+LÉA;he>la;;fr;1;De l'hébreu לֵאָה (Le'ah). Il est malgré l'étymologie considéré comme le pendant masculin du prénom Léo, issu du latin leo (lion).
+LÉANA;;;fr;1;De Léa, du prénom hébraïque Le’ah (« fatigué »).
+LÉANDRA;;;;0;
+LÉANDRE;;;fr;1;
+LÉANDRO;;;fr;1;
+LÉANE;;;fr;1;
+LÉANORE;;;;0;
+LÉLIA;;;fr;1;
+LÉLIO;;;;0;
+LÉNA;;;fr;1;Diminutif par apocope de Héléna.
+LÉNAYA;;;;0;
+LÉNAËLLE;;;;0;
+LÉNAÏS;;;fr;1;
+LÉO;la;;fr;1;Du latin leo (lion).
+LÉO-PAUL;;;fr;1;
+LÉON;la;;fr;1;Du latin Leo.
+LÉONA;;;fr;1;
+LÉONARD;goh;;fr;1;Du vieux haut-allemand en allemand, pour les composés du prénom.
+LÉONCE;;;fr;1;
+LÉONE;;;fr;1;
+LÉONIE;;;fr;1;
+LÉONORA;;;;0;
+LÉONORE;;ÉLÉONORE;fr;1;Variante de Éléonore, lui-même variante de Aliénor.
+LÉONTINE;la;;fr;1;Du prénom latin Leontina, dérivé de leo (« lion »).
+LÉONY;;;;0;
+LÉOPOLD;;;fr;1;D’origine germanique composé de leod (« peuple ») et bold (« courageux »).
+LÉOPOLDINE;;;fr;1;
+LÉVANA;;;;0;
+LÉVI;la>he;;fr;1;Du latin Levi, en hébreu לוי.
+LÉZIO;;;;0;
+M'BALOU;;;;0;
+MABINTY;;;;0;
+MACÉO;;;;0;
+MADDALENA;;;;1;
+MADDIE;en;;fr;1;Nom anglais Maddie, diminutif de prénom commençant par Mad comme Madeleine, Madeline, Madelyn, Madison, etc.
+MADDY;en;;fr;1;Nom anglais Maddy, diminutif de prénom commençant par Mad comme Madeleine, Madeline, Madelyn, Madison, etc.
+MADELEINE;la;;fr;1;D’après Marie Madeleine, issu du latin Magdalene, lui-même venant de la ville de Magdala située en Galilée.
+MADELINE;;;fr;1;
+MADIBA;;;;0;
+MADINA;;;;1;
+MADISON;en;;fr;1;De l’anglais Madison. Les raisons du choix de ce nom semblent être inconnues.
+MAEVE;;;;0;
+MAGALI;oc;;fr;1;De l'occitan Magalí.
+MAGALIE;;;fr;1;
+MAGDALENA;;;fr;1;
+MAGDELEINE;fro>la>he;;fr;1;Prénom issu de l’ancien français Magdeleine, descendant du latin Magdalene, lui-même venant de la ville galiléenne de Magdala dont le nom est apparenté à l’hébreu מגדל, avec le suffixe latin -ene.
+MAGGIE;en;;fr;1;De l’anglais Maggie.
+MAGGY;;;fr;1;
+MAGUY;;;fr;1;
+MAHA;;;;1;
+MAHANA;;;fr;1;
+MAHAULT;;;fr;1;
+MAHAUT;;;;1;
+MAHDI;;;fr;1;
+MAHER;;;;1;
+MAHERA;;;;0;
+MAHIEDINE;;;;0;
+MAHIR;;;fr;1;
+MAHMOUD;ar;;fr;1;De l’arabe محمود.
+MAHO;;;;0;
+MAHÉ;br;;fr;1;Du breton Mahe, variante de Mazhev, correspond au prénom français Mathieu.
+MAJD;;;fr;1;Majd signifie La Gloire.
+MAJID;;;fr;1;
+MAKAN;;;;1;
+MALAK;;;fr;1;
+MALAÏKA;;;;0;
+MALCOLM;en;;fr;1;De l’anglais Malcolm.
+MALCOM;;;;1;
+MALEK;ar;;fr;1;Nom arabe.
+MALENA;;;;1;
+MALIA;;;fr;1;
+MALICIA;;;fr;1;
+MALIK;ar;;fr;1;Nom arabe.
+MALIKA;ar;;fr;1;De l’arabe.
+MALLORY;en>fro;;fr;1;Nom anglais Mallory, d’origine anglo-normande, de l’ancien français maloré, maleuré.
+MALO;br;;fr;1;"Du breton Machlou d’où la variante Maclou ; voir le gallois Malo ci-dessous."
+MALONE;en>ga;;fr;1;Nom anglais Malone, lui-même du irlandais Ó Maol Eoin.
+MALORIE;;;fr;1;
+MALORY;;;fr;1;
+MALOU;;;fr;1;
+MALOÉ;;;fr;1;
+MALVINA;en>gd;;fr;1;De l'anglais Malvina, variante du gaélique écossais Mala-mhìn, prénom popularisé par le poète écossais James Macpherson (1736-1796), qui aurait formé ce prénom pour ses chants ossianiques à partir de deux mots gaéliques écossais mala «…
+MALYANA;;;;0;
+MAMA;;;fr;1;
+MAMADOU;;;fr;1;
+MAMADY;;;;0;
+MAME;;;;0;
+MAMOUDOU;;;;0;
+MANAL;;;fr;1;
+MANAO;;;;1;
+MANAÉ;;;;0;
+MANDY;la;;fr;1;Du latin Amandus, via l’anglais. Diminutif de Amanda.
+MANEL;;;fr;1;
+MANESSA;;;;0;
+MANI;fa;;fr;1;Du persan مانی.
+MANIL;;;;0;
+MANISSA;;;;0;
+MANOA;;;fr;1;
+MANOLO;;;;1;
+MANON;;;fr;1;Diminutif de Marie, popularisé par le roman d’Antoine François Prévost.
+MANOÉ;;;fr;1;
+MANSOUR;;;fr;1;
+MANUEL;he;;fr;1;Diminutif de Emmanuel, de l’hébreu עִמָּנוּאֵל (imanou El), signifiant « Dieu est avec nous ».
+MANUELA;;;fr;1;
+MANÉ;;;fr;1;
+MARA;la>grc>arc>he;MARIE;fr;1;Dérivé de Marie.
+MARAM;;;fr;1;
+MARC;la;;fr;1;Du latin Marcus.
+MARC-ANTOINE;;;fr;1;
+MARCEAU;;;fr;1;
+MARCEL;la;;fr;1;Du latin Marcellus.
+MARCELIN;la;;fr;1;Du latin Marcellinus.
+MARCELINE;la;;fr;1;Du latin Marcellina.
+MARCELINO;;;fr;1;
+MARCELLE;la;;fr;1;Du latin Marcella.
+MARCELO;;;;1;
+MARCO;;;fr;1;
+MARCUS;la;;fr;1;Emprunt au latin Marcus.
+MAREVA;ty;;fr;1;Nom tahitien Mareva.
+MARGARET;en;;fr;1;De l’anglais Margaret.
+MARGAUX;grc>fa;;fr;1;Du grec μαργαρίτης, lui-même du persan مروارید (de même signification).
+MARGO;;;fr;1;
+MARGOT;grc>fa;;fr;1;Du grec μαργαρίτης, lui-même du persan مروارید (de même signification).
+MARGUERITE;la;;fr;1;Du latin margarita.
+MARIA;;;fr;1;Forme de Marie.
+MARIAMA;;;fr;1;
+MARIAN;la;;fr;1;Du latin Marianus.
+MARIANA;es;;fr;1;De l’espagnol Mariana.
+MARIANNE;la>grc>arc>he;MARIE;fr;1;Contraction de Marie et de Anne.
+MARIANNICK;;;fr;1;
+MARIE;la>grc>arc>he;;fr;1;Du latin Maria, du grec Μαρία, Μαριάμ, de l’araméen ܡܪܝܡ correspondant à l’hébreu מרים. Mariæ (Passion du Christ).
+MARIE-AGNÈS;;;fr;1;
+MARIE-AMÉLIE;;;fr;1;
+MARIE-ANDRÉE;;;fr;1;
+MARIE-ANGE;;;fr;1;
+MARIE-ANNE;;;fr;1;Composé de Marie et Anne.
+MARIE-ANNICK;;;fr;1;
+MARIE-ANTOINETTE;;;fr;1;
+MARIE-AUDE;;;fr;1;
+MARIE-BERNADETTE;;;fr;1;
+MARIE-CATHERINE;;;fr;1;
+MARIE-CHANTAL;;;fr;1;
+MARIE-CHARLOTTE;;;fr;1;
+MARIE-CHRISTINE;;;fr;1;Composé de Marie et Christine.
+MARIE-CLAIRE;;;fr;1;Composé de Marie et Claire.
+MARIE-CLAUDE;;;fr;1;Composé de Marie et Claude.
+MARIE-CÉCILE;;;fr;1;
+MARIE-DOMINIQUE;;;fr;1;
+MARIE-ELISABETH;;;;0;
+MARIE-EVE;;;;0;
+MARIE-FRANCE;;;fr;1;Composé de Marie et France.
+MARIE-FRANÇOISE;;;fr;1;Composé de Marie et Françoise.
+MARIE-HÉLÈNE;;;fr;1;Composé de Marie et Hélène.
+MARIE-JEANNE;;;fr;1;Composé de Marie et Jeanne.
+MARIE-JOSEPHE;;;;0;
+MARIE-JOSÉ;;;fr;1;Composé de Marie et José.
+MARIE-JOËLLE;;;fr;1;
+MARIE-LAURE;;;fr;1;
+MARIE-LAURENCE;;;fr;1;
+MARIE-LINE;;;fr;1;
+MARIE-LISE;;;fr;1;
+MARIE-LOU;;;fr;1;
+MARIE-LOUISE;;;fr;1;
+MARIE-LUCE;;;fr;1;
+MARIE-MADELEINE;;;fr;1;D’après Marie Madeleine, une disciple de Jésus, assimilée erronément à une pécheresse par Grégoire I en 591. Cette assimilation traditionnelle catholique a été dénoncée par Paul VI en 1969, mais encore courante dans la culture populaire.
+MARIE-MARTINE;;;fr;1;
+MARIE-NOËLLE;;;fr;1;
+MARIE-ODILE;;;fr;1;
+MARIE-PASCALE;;;fr;1;
+MARIE-PAULE;;;fr;1;Composé de Marie et Paule.
+MARIE-PIERRE;;;fr;1;
+MARIE-REINE;;;fr;1;
+MARIE-ROSE;;;fr;1;
+MARIE-THÉRÈSE;;;fr;1;Composé de Marie et Thérèse.
+MARIELLE;la>grc>arc>he;MARIE;fr;1;Diminutif de Marie.
+MARIEM;;;fr;1;
+MARIETOU;;;;0;
+MARIETTE;;;fr;1;
+MARILOU;la>grc>arc>he;MARIE;fr;1;Contraction de Marie et Lou, lui-même diminutif de Louise.
+MARIN;;;fr;1;:* Il est le nom de plusieurs Saint Marin qui ont pu inspirer l’usage.
+MARINA;;;fr;1;
+MARINE;la;;fr;1;Du latin Marina, féminin de Marinus (origine de Marin), de marinus.
+MARINETTE;;;fr;1;
+MARIO;;;fr;1;
+MARION;;;fr;1;Diminutif.
+MARISSA;;;fr;1;
+MARIUS;la;;fr;1;Du latin Marius.
+MARJANE;;;fr;1;
+MARJOLAINE;;;fr;1;
+MARJORIE;;;fr;1;
+MARLA;;;;1;
+MARLEY;en;;fr;1;Nom anglais Marley.
+MARLO;;;;0;
+MARLON;en;;fr;1;Nom anglais Marlon.
+MARLOW;;;fr;1;
+MARLÈNE;de;;fr;1;De l’allemand Marlene, contraction de Marie et Magdeleine.
+MARNIE;;;;0;
+MAROUANE;;;fr;1;
+MARSAULT;;;;0;
+MARTA;it;;fr;1;De l’italien Marta.
+MARTHE;la;;fr;1;Du latin Martha.
+MARTIAL;la;;fr;1;Du latin Martialis qui, fondamentalement, a le même sens.
+MARTIN;;;fr;1;Le nom de famille vient du prénom.
+MARTINE;la;;fr;1;Du latin Martina, forme féminine de Martin.
+MARTY;oc;;fr;1;Peut être de différentes origines. En Occitanie, il est généralement issu de l’occitan Martin.
+MARVIN;;;fr;1;
+MARWA;ar;;fr;1;Nom arabe مروة.
+MARWAN;ar;;fr;1;De l’arabe مروان.
+MARY;;;fr;1;
+MARYAM;;;fr;1;
+MARYLENE;;;;0;
+MARYLINE;;;fr;1;
+MARYLISE;;;fr;1;
+MARYSE;;;fr;1;
+MARYVONNE;;;fr;1;
+MASAL;;;;0;
+MASHA;ru>uk;;fr;1;Du russe Маша et de l’ukrainien Маша.
+MASON;;;;1;
+MASSA;;;fr;1;
+MASSANDJE;;;;0;
+MASSILIA;;;;1;
+MASSIMO;it;;fr;1;Utilisation du prénom italien.
+MASSYL;;;;0;
+MASTEN;;;;1;
+MATEI;;;;1;
+MATEUS;pt;;fr;1;Utilisation du prénom portugais.
+MATHIAS;he;;fr;1;. De l’hébreu Mattithia, qui signifie « Don de Jah ».
+MATHIEU;he;;fr;1;. De l’hébreu matit (« cadeau ») et Yah, yahvé (« Dieu »), donc don de Dieu.
+MATHILDA;;;fr;1;
+MATHILDE;goh;;fr;1;Du vieux haut-allemand Mahthilt, de maht, meht + hild, hilta.
+MATHIS;;;fr;1;
+MATHURIN;;;fr;1;
+MATHÉIS;;;fr;1;
+MATHÉO;it>la;;fr;1;À rapprocher de l’italien Matteo. Matheo vient du latin don de dieu dont est aussi derivé de Mathieu.
+MATISSE;he;;fr;1;De l’hébreu מַתִּתְ.
+MATT;;;fr;1;
+MATTEA;;;fr;1;
+MATTHEW;;;fr;1;
+MATTI;;;;1;
+MATTIA;;;fr;1;
+MATTIN;;;;1;
+MATY;;;;0;
+MAUD;goh;MATHILDE;fr;1;Variante de Mathilde .
+MAUDE;;;fr;1;Variante de Maud.
+MAURANE;;;fr;1;
+MAUREEN;en;;fr;1;Nom anglais Maureen.
+MAURICE;la;;fr;1;Du latin Mauricius.
+MAURICETTE;;;fr;1;De Maurice, avec le suffixe -ette.
+MAURINE;;;fr;1;
+MAVIE;;;;0;
+MAWA;;;;0;
+MAX;;;fr;1;Des prénoms correspondants.
+MAXENCE;la;;fr;1;Du latin Maxentius et sa forme féminine Maxentia.
+MAXIME;la;;fr;1;Du latin Maximus.
+MAXIMILIEN;la;;fr;1;"Du latin Maximinianus avec dissimilation des deux ; lui-même de Maximinus (« Maximin »)."
+MAXINE;;;fr;1;
+MAY;;;fr;1;
+MAYA;es;;fr;1;De l’espagnol maya.
+MAYAN;;;;1;
+MAYANE;;;;0;
+MAYAR;;;fr;1;
+MAYAS;;;fr;1;
+MAYDEN;;;;0;
+MAYDINE;;;;0;
+MAYEL;;;;0;
+MAYES;;;;1;
+MAYEUL;;;fr;1;Du nom de Mayeul de Cluny, moine à l’abbaye de Cluny (vers 910–994).
+MAYLA;;;;0;
+MAYLAN;;;;0;
+MAYLEE;;;;0;
+MAYLEEN;;;;0;
+MAYLIE;;;fr;1;
+MAYLINE;grc;;fr;1;Du grec μέλι, meli (« miel »).
+MAYLONE;;;fr;1;
+MAYRA;;;fr;1;
+MAYRON;;;fr;1;
+MAYSON;;;;0;
+MAZEN;;;;1;
+MAÉ;;;fr;1;
+MAËCIO;;;;0;
+MAËL;br;;fr;1;Du breton Mael, de mael.
+MAËLA;;;fr;1;
+MAËLAN;;;fr;1;
+MAËLANE;;;;0;
+MAËLIE;;;fr;1;
+MAËLINE;;;fr;1;
+MAËLIO;;;;0;
+MAËLLE;;;fr;1;D’origine celtique.
+MAËLO;;;;0;
+MAËLY;;;fr;1;
+MAËLYA;;;fr;1;
+MAËLYS;br;;fr;1;Nom breton Maelys, prénom breton signifiant « princesse ».
+MAËLYSSE;;;fr;1;
+MAËNA;;;fr;1;
+MAËVA;;;fr;1;
+MAÏANA;;;;0;
+MAÏLANE;;;;0;
+MAÏLO;;;;0;
+MAÏLY;;;fr;1;Ce prénom est d'origine grecque, dérivé de « melanos » et il signifie « noir ». On trouve, parmi les prénoms dérivés de Maïly, Mialy.
+MAÏLYS;;;fr;1;
+MAÏMOUNA;ar;;fr;1;De l’arabe ميمونة.
+MAÏNA;;;fr;1;
+MAÏSSA;ar;;fr;1;De l’arabe ميساء.
+MAÏSSANE;;;fr;1;
+MAÏTÉ;eu;;fr;1;Du basque Maite. Le mot est aussi utilisé en tant que diminutif de Marie-Thérèse.
+MAÏWEN;;;fr;1;
+MAÏWENN;;;fr;1;
+MEDINA;en;;fr;1;De l’anglais Medina.
+MEERA;;;;0;
+MEGGIE;;;;0;
+MEHDI;ar;;fr;1;De l’arabe مهدي.
+MEHMET;tr>ar;;fr;1;Du turc Mehmet, lui-même de l’arabe محمد.
+MEIJE;;;fr;1;
+MELCHIOR;la;;fr;1;"Du latin Melchior ; voir Melchisédech."
+MELEK;;;;1;
+MELIH;;;;0;
+MELIS;;;fr;1;
+MELVIN;en;;fr;1;De l’anglais Melvin.
+MENCIA;;;;0;
+MENZO;;;;1;
+MERCEDES;es>la;;fr;1;De l’espagnol Mercedes qui est une ellipse de Maria de las mercedes, issu du latin merces (« récompense ») qui donne merci en français.
+MERLIN;la>cy;;fr;1;Du latin Merlinus, issu du gallois Myrddin.
+MERVE;;;fr;1;
+MERWAN;;;;0;
+MERYAM;;;fr;1;
+MERYEM;;;fr;1;
+MERYL;;;fr;1;
+METEHAN;;;;0;
+MEVA;;;;0;
+MEWEN;;;;0;
+MEYA;;;;0;
+MEYLAN;xtg;;fr;1;Du gaulois mediolanon.
+MEYLIE;;;;0;
+MEYLINE;grc;;fr;1;Du grec μέλι, meli (« miel »).
+MEYRA;;;;0;
+MEYSON;;;;0;
+MEÏ;;;fr;1;
+MEÏLY;;;;0;
+MEÏSSA;;;fr;1;
+MEÏVY;;;;0;
+MIA;de>nl>sv>no>da>en;;fr;1;De l’allemand, du néerlandais, du suédois, du norvégien ou du danois Mia, contraction de Maria, en passant par l’anglais Mia.
+MICHEL;la>he;;fr;1;Du latin Michael, emprunté, via le grec, à l’hébreu מיכאל : MI (celui) + KA (comme) + EL (abréviation de Elohim : Dieu).
+MICHELINE;;;fr;1;
+MICHELLE;;;fr;1;
+MICKAËL;;;fr;1;
+MICKAËLLA;;;;0;
+MICKAËLLE;;;fr;1;
+MIGUEL;es;;fr;1;Utilisation telle quelle du prénom espagnol ou portugais.
+MIKA;fi;;fr;1;Nom masculin finnois Mika.
+MIKAIL;;;;0;
+MIKE;en;;fr;1;Emprunté à l'anglais.
+MILA;es;;fr;1;D’après un diminutif de nombreuses langues slaves (serbo-croate, russe, bulgare, etc.) d’un prénom féminin contenant l’élément Mil-, -mila (« charmant »), tels que Ludmila, Milena, Milica, ainsi que les cognats d’Émilie.
+MILAN;;;fr;1;
+MILANA;;;;1;
+MILANO;;;;1;
+MILAYA;;;;0;
+MILENA;it;;fr;1;De l’italien Milena.
+MILES;;;;1;
+MILIA;;;;1;
+MILIAN;;;;1;
+MILIANA;;;;1;
+MILIANO;;;;1;
+MILIO;;;;0;
+MILLIE;;;fr;1;
+MILLY;;;fr;1;
+MILO;fro;;fr;1;De l’ancien français Milo d’origine germanique, apparenté à Miles en anglais, Milo von Trier en allemand, Miló de Narbona en catalan.
+MINA;;;fr;1;
+MIO;;;;1;
+MIRA;;;fr;1;Transcription du cyrillique Мира.
+MIRABELLE;;;;1;
+MIRACLE;;;;0;
+MIRAL;;;fr;1;
+MIRAN;;;;1;
+MIRAY;;;fr;1;
+MIRAÇ;;;;0;
+MIREILLE;oc;;fr;1;Du provençal mireio, « admirer ».
+MIRZA;;;fr;1;
+MISHA;ru>uk;;fr;1;Du russe Миша ou de l’ukrainien Міша.
+MISK;;;;0;
+MOANA;en>ty;;fr;1;De diverses langues polynésiennes, moana. En particulier pour le film de 2016, de l’anglais Moana, du tahitien moana.
+MODIBO;;;;0;
+MODY;;;;0;
+MOHAMED;ar;;fr;1;De l’arabe محمد.
+MOHAMED-ALI;;;fr;1;
+MOHAMED-AMINE;;;fr;1;
+MOHAMED-LAMINE;;;fr;1;
+MOHAMMAD;;;fr;1;
+MOKHTAR;;;;1;
+MOLLY;;;;1;
+MONA;;;fr;1;Calque du.
+MONIA;;;fr;1;
+MONICA;la;;fr;1;"Du latin Monica, via l’espagnol, l’italien ou le portugais ; à rapprocher de Monique."
+MONIQUE;la;;fr;1;Du latin Monica.
+MORAD;;;;1;
+MORGAN;cy;;fr;1;Du gallois Morgan.
+MORGANE;;;fr;1;Le prénom, comme le nom propre semble signifier « née de la mer ».
+MORY;;;fr;1;
+MOUAD;ar;;fr;1;Nom arabe معاذ.
+MOUCTAR;;;;0;
+MOUHAMADOU;;;;0;
+MOUHAMED;;;;1;
+MOUHAMMAD;;;;0;
+MOUNA;;;fr;1;
+MOUNIA;;;fr;1;
+MOUNIR;ar;;fr;1;Nom arabe منير.
+MOURAD;ar;;fr;1;De l’arabe.
+MOUSSA;ar;;fr;1;De l’arabe, équivalent de Moïse.
+MOUSTAPHA;ar;;fr;1;De l’arabe مصطفى, surnom de Mahomet.
+MOÏRA;grc;;fr;1;Du grec Μοῖρα.
+MOÏSE;la>grc>he>egy;;fr;1;Du latin Moyses, lui-même du grec Μωϋσῆς, lui-même de l’hébreu משה, lui-même de l’égyptien ancien 𓄟, ms (mos ou mes) et ms-H (mos-eḥ).
+MUGUETTE;;;fr;1;
+MUHAMMAD;ar;;fr;1;De l’arabe signifiant « le Loué ».
+MUHAMMED;;;;1;
+MURIELLE;;;fr;1;
+MUSA;;;fr;1;
+MUSTAFA;;;fr;1;
+MYANA;;;;0;
+MYLÈNE;la>grc>arc>he;MARIE;fr;1;Contraction de Marie et Hélène.
+MYRIAM;he;;fr;1;De l’hébreu מרים. Ce dernier apparaît dans l’Exode (15, 20) où il est le nom de la sœur de Moïse.
+MYRON;la;;fr;1;Du latin Myron.
+MÉDINE;;;fr;1;
+MÉDÉRIC;;;fr;1;
+MÉGANE;;;fr;1;Francisation du prénom celte Megan.
+MÉLANIE;la>grc;;fr;1;Du latin Melania, du grec μέλας melas, « de couleur noire, sombre ».
+MÉLANY;la;;fr;1;Variante de Mélanie, du latin Melania.
+MÉLIA;la;;fr;1;Du latin Melie.
+MÉLIE;;;fr;1;Prénom parfois utilisé en tant que diminutif pour Amélie.
+MÉLINA;grc;;fr;1;Du grec μέλι, meli (« miel »).
+MÉLINDA;;;fr;1;
+MÉLINE;grc;;fr;1;Du grec μέλι, meli (« miel »).
+MÉLIO;;;;0;
+MÉLISSA;la>grc;;fr;1;Du latin Melissa dérivé du grec ancien [[μέλισσα#grc.
+MÉLODIE;;;fr;1;De mélodie.
+MÉLODY;en;;fr;1;Nom anglais Melody ou variante de Mélodie.
+MÉLOÉ;;;fr;1;
+MÉLUSINE;;;fr;1;Gentilé : Du nom de la fée Mélusine.
+MÉLYANA;;;;0;
+NABIL;ar;;fr;1;De l’arabe نبيل.
+NABILA;ar;;fr;1;De l’arabe نبيلة.
+NABINTOU;;;;0;
+NABY;;;;0;
+NADA;;;fr;1;*espoir en croate et serbe *rosée en arabe
+NADIA;ru;;fr;1;Du russe Надя, diminutif du prénom qui donne Nadège.
+NADINE;;;fr;1;Francisation de Nadia (diminutif (ou hypocoristique) du prénom Nadège) avec le suffixe diminutif -ine.
+NADIR;ar;;fr;1;Nom arabe نادر ou نذير.
+NADJIM;;;;0;
+NADÈGE;cu;;fr;1;"Du vieux slave Nadeja (« espérance ») ; voir le russe надежда."
+NAFISSA;;;;0;
+NAFISSATOU;;;fr;1;
+NAHIL;;;fr;1;
+NAHLA;;;fr;1;
+NAJWA;;;fr;1;
+NALYA;;;;0;
+NAMI;;;;1;
+NANA;la;ANNA;fr;1;Diminutif du prénom Anna.
+NANCY;xtg;;fr;1;La première trace écrite de Nancy date du 29 avril 1073 (mention dans la charte de Pibon, évêque de Toul : « Olry, voué de Nancy » (« Odelrici advocati de Nanceio »).
+NANS;;;fr;1;
+NAO;;;;1;
+NAOMI;he>ja;;fr;1;De l’hébreu נעמי (prénom d’origine hébraïque) ou emprunté au japonais なおみ (prénom d’origine japonaise).
+NAOMIE;;;fr;1;
+NAOR;;;;0;
+NAOUAL;;;fr;1;
+NARCISSE;la>grc;;fr;1;Du latin Narcissus, emprunté au grec Νάρκισσος.
+NASMA;;;;0;
+NASRA;;;;0;
+NASSER;;;fr;1;
+NASSERA;;;fr;1;
+NASSIM;ar;;fr;1;Nom arabe نسيم.
+NASSIMA;ar;;fr;1;Nom arabe نسيمة.
+NASTASIA;;;;1;
+NATACHA;ru>la;;fr;1;Du russe Наташа, diminutif de Наталья et Наталия, eux-mêmes du latin Natalia, dérivé de natalis.
+NATALIA;;;fr;1;
+NATHALIE;la;;fr;1;Du latin Natalia.
+NATHAN;la;;fr;1;Du latin Nathan.
+NATHANAËL;he;;fr;1;De l’hébreu נְתַנְאֵל, « cadeau de Dieu ».
+NATHANIEL;;;fr;1;
+NATHAËL;;;fr;1;
+NATHÉO;;;fr;1;
+NAVA;es;;fr;1;De l’espagnol Nava.
+NAWAL;ar;;fr;1;Nom arabe نوال.
+NAWEL;ar;;fr;1;Nom arabe نوال.
+NAWFEL;;;fr;1;
+NAYA;;;fr;1;
+NAYAM;;;;0;
+NAYAN;;;;0;
+NAYEL;;;;0;
+NAYELI;;;;0;
+NAYIR;;;;0;
+NAYLAN;;;;0;
+NAZIM;;;;0;
+NAÉ;;;fr;1;
+NAËL;;;fr;1;
+NAËLA;;;fr;1;
+NAËLLE;;;fr;1;
+NAËLY;;;fr;1;
+NAËLYA;;;fr;1;
+NAËLYO;;;;0;
+NAËLYS;;;;0;
+NAÏCHA;;;;0;
+NAÏLA;ar;;fr;1;Nom arabe نائلة.
+NAÏM;ar;;fr;1;De l’arabe نعيم.
+NAÏMA;ar;;fr;1;De l’arabe نعيمة.
+NAÏRA;;;fr;1;
+NAÏS;;;fr;1;
+NAÏSSA;;;;0;
+NDEYE;;;;0;
+NEELA;;;fr;1;
+NEHA;;;;0;
+NEIL;en;;fr;1;Nom anglais Neil.
+NEJMA;;;fr;1;
+NELL;;;fr;1;
+NELLY;;;fr;1;
+NELSON;en;;fr;1;De l’anglais Nelson.
+NELYA;;;fr;1;
+NESMA;;;;0;
+NESRINE;ar>fa;;fr;1;Nom arabe نسرين ou nom persan نسرين.
+NESSA;;;fr;1;
+NESSAYEM;;;;0;
+NESSIA;;;;0;
+NESSIM;;;;1;
+NESTA;;;;1;
+NEVA;ru;;fr;1;Du russe Нева.
+NEVEN;;;fr;1;
+NEYA;;;;0;
+NEYLA;ar;;fr;1;Nom arabe نايلة.
+NEYLAN;;;;0;
+NEYLIA;;;;0;
+NEYSSA;;;;0;
+NICOLAS;la>grc;;fr;1;Du latin Nicolaus, issu du grec Νικόλαος.
+NICOLE;grc;;fr;1;Du grec νίκη et de λαός.
+NIDAL;;;;0;
+NIELS;da>nl>no;;fr;1;Nom danois Niels, flamand Niels, norvégien Niels.
+NIHAL;;;;1;
+NIHEL;;;fr;1;
+NIKOLA;;;fr;1;
+NIL;la;;fr;1;Du latin Nilus. Nil, dans Bestiaire par Philipe de Thaon.
+NILA;;;;0;
+NILS;;;fr;1;
+NINA;;;fr;1;
+NINO;it;;fr;1;Nom italien Nino, diminutif de plusieurs noms finissant avec -nino ou -ino : Antonino, Giannino, Saturnino, Severino, etc., ou aussi diminutif de Gaetano et Giovanni.
+NINON;la>he;ANNE;fr;1;Diminutif de Anne, ainsi que d'autres prénoms féminins finissant en -ne.
+NIOUMA;;;;0;
+NISA;pt;;fr;1;Du portugais Nisa.
+NISRINE;;;fr;1;
+NIYA;;;;0;
+NIZAR;;;;0;
+NOA;;NOAH;fr;1;Variante de Noah.
+NOAH;;;fr;1;
+NOAM;;;fr;1;
+NOHAN;;;fr;1;
+NOLA;it;;fr;1;De l’italien Nola.
+NOLAN;;;fr;1;
+NOLWENN;;;fr;1;
+NOOR;nl;;fr;1;Prénom flamand, diminutif de Eleonora ou de ses variantes.
+NORA;;;fr;1;Plusieurs étymologies sont suggérées :
+NORBERT;de;;fr;1;De l’allemand Norbert.
+NORDINE;ar;;fr;1;Nom arabe نورالدين .
+NOUH;;;;0;
+NOUHAILA;;;;0;
+NOUR;ar;;fr;1;Prénom arabe نور, de نور.
+NOURA;ar;;fr;1;Nom arabe نورة.
+NOUREDDINE;ar;;fr;1;De l’arabe.
+NOURHANE;;;;0;
+NOURHENE;;;;0;
+NOURIA;;;fr;1;
+NOUSSAYBA;;;;0;
+NOUSSEYBA;;;;0;
+NOVA;;;;1;
+NOVAK;;;fr;1;
+NOYA;;;;1;
+NOÉ;;;fr;1;
+NOÉE;;;fr;1;
+NOÉLAN;;;;0;
+NOÉLIA;;;fr;1;
+NOÉLIE;;;fr;1;
+NOÉLINE;;;fr;1;
+NOÉMIE;la>he;;fr;1;"Du latin Noemi, de l’hébreu נעמי ; au masculin."
+NOÉMY;;;fr;1;
+NOËL;fro>la;;fr;1;De l’ancien français nael, lui-même issu du latin natalis, qui est une abréviation de Christi natalis Dies (« le jour de la naissance du Christ »). C’est un adjectif dérivé du participe passé du verbe latin nasci.
+NOËLLA;;;fr;1;
+NOËLLE;;;fr;1;Variante plus courante de comme prénom féminin.
+NOËLY;;;fr;1;
+NUMA;la;;fr;1;Du latin Numa.
+NUNO;pt;;fr;1;Du portugais Nuno.
+NUR;ar;;fr;1;Prénom arabe نور, du mot نور.
+NUSAYBA;;;;0;
+NYLAN;;;;0;
+NÉHÉMIE;la>he;;fr;1;Via le latin Nehemia, de l'hébreu נְחֶמְיָה.
+NÉLIO;;;;0;
+NÉO;;;fr;1;
+OCTAVE;la;;fr;1;Du latin Octavius.
+OCTAVIA;;;;1;
+OCTAVIE;la;;fr;1;Du latin Octavia.
+OCÉANE;;;fr;1;De océan. Le modèle automobile date de 1956. Le prénom féminin est apparu dans les années 1970.
+ODETTE;;;fr;1;Fémininisation de Odet.
+ODILE;fro;;fr;1;De l’ancien français Odilia.
+ODIN;de>non>la>en>nl>ga;;fr;1;"De l’allemand Odin, du norrois Óðinn ; apparenté au latin vates, à l’anglais wood, au flamand woede, à l’allemand Wut, à l’allemand Wotan, au irlandais fáith."
+ODÉLIA;;;;0;
+OHANA;haw;;fr;1;Nom hawaïen Ohana.
+OIHAN;;;;0;
+OIHANA;;;fr;1;
+OLGA;ru;;fr;1;Du russe Ольга.
+OLIANA;ca;;fr;1;Du catalan Oliana.
+OLIVE;;;fr;1;
+OLIVER;;;fr;1;
+OLIVIA;;;fr;1;
+OLIVIER;fro>la>grc;;fr;1;Le prénom apparaît dans la Chanson de Roland sous la forme Oliver en ancien français. Cette forme est probablement issue du nom commun ancien français olive qui provient du latin chrétien oliva, qui, lui-même, est issu du grec.
+OLYMPE;la;;fr;1;Du latin Olympia.
+OLYMPIA;;;fr;1;
+OMAR;ar;;fr;1;De l’arabe, de.
+OMBELINE;la;;fr;1;En latin ombria.
+OMER;;;fr;1;Voir Audemar, Aldemar, Adémar dont Omer est une variante.
+ONDINE;de;;fr;1;"De ondine ; pour le prénom, de l’allemand Undine, rendu populaire au siècle."
+ONUR;;;;0;
+OONA;en>ga;;fr;1;Prénom anglais Oona, anglicisation du nom irlandais Úna.
+OPALE;;;;0;
+OPHÉLIA;en;;fr;1;De l’anglais Ophelia, personnage de fiction de la tragédie d’Hamlet, l’une des plus célèbres pièces de William Shakespeare.
+OPHÉLIE;it>en;;fr;1;De l’italien Ofelia, via l’anglais Ophelia.
+ORA;;;fr;1;
+ORANE;;;fr;1;
+OREN;;;fr;1;
+ORIA;;;fr;1;
+ORIANA;;;fr;1;
+ORIANE;;;fr;1;
+ORION;la;;fr;1;Du latin Orion.
+ORLANE;;;fr;1;Serait dérivé du germain hrod « gloire » et land « pays » (comme Roland).
+ORNELLA;;;fr;1;
+ORPHÉE;la>grc;;fr;1;Du latin Orpheus, emprunté au grec Ὀρφεύς.
+ORSO;;;;1;
+OSCAR;en;;fr;1;De l’anglais Oscar.
+OSMAN;ota>ar;;fr;1;Du ottoman عثمان, de l’arabe عُثْمَان.
+OSSAID;;;;0;
+OSWA;;;;0;
+OTHMAN;ar;;fr;1;Nom arabe عثمان .
+OTIS;;;fr;1;
+OTTO;de;;fr;1;Nom allemand Otto.
+OUMAR;;;fr;1;
+OUMAYMA;ar;;fr;1;Nom arabe أميمة.
+OUMOU;;;fr;1;
+OUMY;;;;0;
+OUNAYS;;;;0;
+OUSMANE;ar;;fr;1;Nom arabe عثمان.
+OUSSAID;;;;0;
+OUSSAMA;;;;0;
+OUSSEYD;;;;0;
+OUWAYS;;;;0;
+OUWEYS;;;;0;
+OWAYS;;;;0;
+OWEN;;;fr;1;
+OWEYS;;;;0;
+OXANA;;;fr;1;
+PABLO;es;;fr;1;De l’espagnol Pablo.
+PACO;;;fr;1;
+PACÔME;el;;fr;1;Du grec moderne Παχώμιος.
+PALMYRE;la;;fr;1;Du latin Palmyra emprunté au grec Πάλμυρα.
+PALOMA;es;;fr;1;Nom espagnol Paloma.
+PAMELA;en;;fr;1;De l’anglais Pamela.
+PAOLA;it;;fr;1;De l’italien Paola.
+PAOLINA;it;;fr;1;De l’italien Paolina.
+PAOLO;it;;fr;1;De l’italien Paolo.
+PAPE;;;fr;1;
+PASCAL;;;fr;1;De l’adjectif pascal.
+PASCALE;;;fr;1;
+PASCALINE;;;fr;1;
+PATRICE;la;;fr;1;Du latin pater (« père »). À comparer avec Patrick en anglais.
+PATRICIA;la;;fr;1;Du latin Patricia, féminin de Patricius.
+PATRICK;en;;fr;1;De l’anglais Patrick.
+PAUL;la;;fr;1;Du latin Paulus, de paulus, prénom popularisé par l’apôtre Paul de Tarse, qui l'a peut-être emprunté au proconsul de Chypre Sergius Paulus, qu'il a converti.
+PAULA;la;;fr;1;Du latin Paula.
+PAULE;la;;fr;1;Du latin Paula.
+PAULETTE;;;fr;1;
+PAULIN;la;;fr;1;Du latin Paulinus.
+PAULINA;;;;1;
+PAULINE;la;;fr;1;Du latin Paulina, dérivé paulus (« petit »).
+PAULO;pt;;fr;1;Du portugais Paulo.
+PAVEL;ru>cs;;fr;1;Du russe Павел, tchèque Pavel, etc.
+PEDRO;es;;fr;1;De l’espagnol Pedro.
+PEGGY;en;;fr;1;De l’anglais Peggy, diminutif de Margaret.
+PEIO;bg;;fr;1;Transcription du bulgare Пейо.
+PERLA;;;fr;1;
+PERLE;;;fr;1;"De perle, en tant que symbole de perfection ; voir l’étymologie de Marguerite dont le sens étymologique de « perle » est progressivement oublié au profit de celui de « marguerite, petite fleur champêtre »."
+PERRINE;;;fr;1;Fémininisation de Perrin.
+PETER;en;;fr;1;De l’anglais Peter.
+PHARELL;;;fr;1;
+PHILIBERT;frk;;fr;1;Du francique filu (« très ») et (« brillant »). La graphie avec Ph provient de l’influence de Philippe.
+PHILIPPA;la;;fr;1;Féminin du latin Philippus.
+PHILIPPE;la>grc;;fr;1;Du latin Philippus, lui-même du grec Φίλιππος.
+PHILIPPINE;;;fr;1;D'origine grecque. Il veut dire « qui aime les chevaux ».
+PHILOMÈNE;it>la;;fr;1;De l’italien Filomena, lui-même issu du latin Filumena, prénom supposé d’une martyre chrétienne dont la tombe, découverte en 1802, contenait l’inscription PAX TECUM FILUMENA (« Que la paix soit avec toi, Philomène »).
+PHOEBE;;;fr;1;
+PIA;la;;fr;1;Du latin pius.
+PIERRE;grc>la;;fr;1;De pierre, qui vient du grec Πέτρος, par le biais du latin Petrus. L’Évangile rapporte en effet que Jésus a comparé son apôtre Simon à une pierre, et ce surnom lui est resté. Petre et Petrus, latinisme. Piere.
+PIERRE-ALEXANDRE;;;fr;1;
+PIERRE-ANTOINE;;;fr;1;
+PIERRE-BAPTISTE;;;;0;
+PIERRE-EMMANUEL;;;fr;1;De Pierre et Emmanuel.
+PIERRE-HENRI;;;fr;1;De Pierre et Henri.
+PIERRE-JEAN;;;fr;1;De Pierre et Jean.
+PIERRE-LOUIS;;;fr;1;Prénom formé de Pierre et Louis.
+PIERRE-MARIE;;;fr;1;
+PIERRE-YVES;;;fr;1;
+PIERRETTE;;;fr;1;
+PIERRICK;br;;fr;1;Nom breton Pierrick, variante de Pêrig, diminutif de Pêr.
+PIETRO;;;fr;1;
+PIO;la;;fr;1;Du latin pius.
+PRESCILLA;;;fr;1;
+PRESCILLIA;;;fr;1;
+PRESTON;en;;fr;1;De l’anglais Preston.
+PRIAM;la>grc;;fr;1;Du latin Priamus, issu du grec Πρίαμος.
+PRINCE;;;fr;1;
+PRINCESSE;;;;0;
+PRISCA;la;;fr;1;Nom latin Prisca.
+PRISCILLA;la;;fr;1;Du latin Priscilla.
+PRISCILLE;la;;fr;1;Du latin Priscilla, lui-même issu de Priscus.
+PRISCILLIA;la;PRISCILLA;fr;1;Variante de Priscilla.
+PRIYA;;;;0;
+PROSPER;la;;fr;1;Du latin Prosper.
+PRUNE;;;fr;1;
+PRÉCILIA;;;;0;
+PÉNÉLOPE;;;fr;1;Du nom du personnage de la mythologie grecque.
+QAMAR;ar;;fr;1;De l’arabe القَمَرُ.
+QASSIM;;;;0;
+QAYIM;;;;0;
+QAYS;;;;0;
+QUENTIN;la;;fr;1;Du latin Quintinus, lui-même de dérivé de quintus, signifiant « cinquième », souvent donné au cinquième enfant.
+QUITTERIE;grc;;fr;1;Étymologie incertaine, peut-être issu du grec Κυθηρία, épithète d'Aphrodite.
+RABAH;;;fr;1;
+RABIA;;;;1;
+RACHEL;;;fr;1;Du prénom d’un des personnages de la série télévisée Friends (4).
+RACHID;ar;;fr;1;De l’arabe رشيد, apparenté à Averroès.
+RACHIDA;ar;;fr;1;De l’arabe رشيدة.
+RACIM;ar;;fr;1;De l’arabe رسم rasm, « dessin », dans le sens de « l’artiste ».
+RAFAELA;;;fr;1;
+RAHEEM;;;;0;
+RAHIM;;;fr;1;
+RAHMA;ar;;fr;1;De l’arabe.
+RAKAN;;;;0;
+RALI;;;;0;
+RALIA;;;;0;
+RAMATA;;;;1;
+RAMATOULAYE;ar;;fr;1;De l’arabe رحمة الله..
+RAMI;;;fr;1;
+RAMZI;;;fr;1;
+RANA;;;;1;
+RANDY;;;;1;
+RANIA;ar;;fr;1;Nom arabe رانيا, ou رانية.
+RANIM;;;;0;
+RAOUL;goh;;fr;1;Du vieux haut-allemand Radulf.
+RAPHAËL;la>he;;fr;1;Via le latin Raphael, de l’hébreu רפאל.
+RAPHAËLLE;;;fr;1;
+RASSIM;;;;0;
+RAVEN;;;;1;
+RAVI;hi>ur;;fr;1;En hindi रावी, en ourdou راوی‬.
+RAWANE;;;;0;
+RAYA;;;fr;1;
+RAYAN;ar;;fr;1;Nom arabe رایان.
+RAYDEN;;;;0;
+RAYEN;;;fr;1;
+RAYHANA;;;fr;1;
+RAYHANE;;;;0;
+RAYLAN;;;;0;
+RAYMOND;;;fr;1;Du proto-germanique (« conseil ») et (« protection »).
+RAYMONDE;;;fr;1;
+RAYNALD;;;fr;1;
+RAYTH;;;;0;
+RAZANE;;;fr;1;
+RAËL;;;fr;1;
+RAÏLEY;en;;fr;1;Variante du nom anglais Riley.
+RAÏNA;;;;0;
+RAÏS;;;;0;
+RAÏSSA;ru;;fr;1;Du russe Раиса.
+REBECCA;;;fr;1;
+REDA;;;fr;1;
+REDOUANE;ar;;fr;1;De l’arabe رضوان.
+REEM;;;;0;
+REGINA;it>la;;fr;1;
+REHAN;;;;0;
+REINA;;;fr;1;
+REINE;;;fr;1;
+RENALD;;;;0;
+RENAN;;;fr;1;
+RENAUD;gem;;fr;1;Du nom germanique Raginwald&thinsp.
+RENÉ;la;;fr;1;Du latin Renatus lui-même issus du verbe latin renāscī (« renaître, naître une nouvelle fois ») sous la forme du parfait renātus.
+RENÉE;la;;fr;1;Forme féminisée de René avec le suffixe -e, du nom d’homme latin Renatus lui-même issu du verbe latin renasci sous la forme du parfait renatus.
+REYNALD;gem;;fr;1;Du germanique Reynold, de (« conseil ») et waldan (« gouverner »), littéralement « le conseiller du prince ».
+RICARDO;es;;fr;1;De l’espagnol.
+RICHARD;goh;;fr;1;Du vieux haut-allemand Riochard.
+RIDWAN;;;;0;
+RIHANNA;;;fr;1;
+RIHEM;;;;0;
+RILEY;;;fr;1;
+RILÈS;;;;0;
+RIMA;;;fr;1;
+RIO;;;fr;1;Ellipse de Rio de Janeiro.
+RITA;it;;fr;1;De l’italien.
+RITAJ;;;fr;1;
+RITEJ;;;;0;
+RIYAD;ar;;fr;1;De l’arabe الرياض.
+ROBERT;goh;;fr;1;Du vieux haut-allemand Hrodperht (hrōd (« gloire ») et (« brillant »), qui a donné aussi Robertus en latin.
+ROBERTE;;;fr;1;
+ROBERTO;;;fr;1;
+ROBIN;;;fr;1;
+ROBINSON;;;fr;1;
+ROBYN;;;fr;1;
+ROCH;gem;;fr;1;Du germanique hroc (« froc &») ou hruk (« corneille »).
+RODOLPHE;de;;fr;1;De l’allemand Rudolf, issu du proto-germanique composé de hrod « gloire » et wulf « loup ».
+RODRIGO;;;fr;1;
+RODRIGUE;es>la;;fr;1;De l’espagnol Rodrigo, en latin Rodericus d’origine germanique et composé de (« gloire » ) et (« puissant » ).
+ROGER;fro;;fr;1;De l’ancien français Rogier.
+ROHAN;en;;fr;1;De l’anglais Rohan.
+ROKHAYA;;;;0;
+ROKIA;;;;0;
+ROLAND;gem;;fr;1;Du germanique hrod « gloire » et land « pays ». Rollant.
+ROLANDE;;;fr;1;De Roland, avec un e rajouté pour former le féminin.
+ROMA;;;fr;1;
+ROMAIN;la;;fr;1;Du latin Romanus, dérivé de Roma, « Rome » en ce qui concerne le citoyen de l’empire romain ou de la ville de Rome. Dérivé du nom de la localité pour ce qui est des communes françaises.
+ROMAN;la;;fr;1;Du latin Romanus.
+ROMANE;la;;fr;1;Du latin Romana.
+ROMARIC;;;fr;1;
+ROMAÏSSA;ar;;fr;1;Nom arabe رميسة.
+ROMIE;;;fr;1;
+ROMUALD;gem;;fr;1;Du germanique Ruomwald, « Gouverneur glorieux » (Ruom : « Glorieux » et Wald : « Gouverner »).
+ROMY;;;fr;1;
+ROMÉO;it>la;;fr;1;De l’italien lui-même issu du latin Romeus.
+RONALD;;;;1;
+RONAN;en>ga;;fr;1;Calque de l’anglais Ronan, forme non accentuée du irlandais Rónán, lui-même issu du diminutif de rón, (« phoque »).
+RONI;;;;1;
+ROSA;;;fr;1;
+ROSALIA;;;;1;
+ROSALIE;la;;fr;1;Du latin Rosalia dérivé de rosalis (« de rose »).
+ROSE;la;;fr;1;Du latin Rosa.
+ROSE-MARIE;;;fr;1;Composé de Rose et Marie.
+ROSELINE;;;fr;1;
+ROSETTE;;;fr;1;Dérivé de Rose ou de Rosa, prénom d’une sainte bavaroise du XIII siècle.
+ROSIE;;;fr;1;Prénom d'origine anglo-saxonne.
+ROSINE;;;fr;1;
+ROUKAYA;;;;0;
+ROUMAYSSA;;;;0;
+ROWAN;;;fr;1;
+ROXANE;la;;fr;1;Via le latin Roxane et le grec, du vieux persan Râwukhshna, « brillante comme l’aurore ».
+ROY;fro>la;;fr;1;Dérivé de l’ancien français roy, roi ou rei, rey, issu du latin rex.
+ROZA;;;;1;
+ROZENN;br;;fr;1;Nom breton Rozenn, de rozenn, singulatif de roz.
+RUBEN;la;;fr;1;Du latin Ruben.
+RUBY;;;fr;1;
+RUDY;;;fr;1;
+RUI;;;;1;
+RUTH;la;;fr;1;Du latin Ruth.
+RYAN;en>ga;;fr;1;Nom anglais Ryan, issu du irlandais.
+RYM;;;fr;1;
+RÉGINE;la;;fr;1;Du latin regina («reine, princesse, grande dame.»)
+RÉGIS;la;;fr;1;Du latin regis, génitif de rex (« roi »).
+RÉJANE;la;;fr;1;Prénom popularisé notamment avec Réjane (nom de scène de Réjane), comédienne française). Possiblement du latin regina, « reine ».
+RÉMI;;;fr;1;Deux origines expliquent ce prénom :
+SAAD;;;fr;1;
+SABAH;ar;;fr;1;De l’arabe صباح.
+SABINE;la;;fr;1;Du latin Sabina.
+SABRI;;;fr;1;"Ce prénom signifie ""patience"". Il est aussi synonyme de pureté."
+SABRINA;en;;fr;1;De l’anglais Sabrina.
+SACHA;ru;;fr;1;Du russe Саша, diminutif de Александр.
+SADIA;;;;1;
+SADIO;bjt;;fr;1;Nom balante Saajó.
+SAFA;ar;;fr;1;Nom arabe صفا, de صفا.
+SAFAE;;;fr;1;
+SAFIATOU;;;;0;
+SAFIR;;;;1;
+SAFIYA;ar;;fr;1;Nom arabe صافئة, de صافئة.
+SAFOUANE;;;;0;
+SAFWAN;;;;0;
+SAHEL;ar;;fr;1;De l’arabe ساحل.
+SAHIL;;;;1;
+SAIF;;;;1;
+SAJA;;;;1;
+SAJED;;;;0;
+SAJID;ar;;fr;1;Prénom arabe ساجد, de سجد, via l’anglais Sajid.
+SAJJAD;;;;1;
+SAKINA;;;fr;1;
+SALAH;;;fr;1;
+SALEM;;;fr;1;
+SALEMATOU;;;;0;
+SALIF;;;;0;
+SALIH;;;;1;
+SALIHA;ar>fa>tr;;fr;1;Nom arabe صليحة. Nom persan صالحہ. Nom turc Saliha.
+SALIM;ar;;fr;1;Nom arabe سليم.
+SALIMA;ar;;fr;1;Nom arabe سليمة.
+SALIMATA;;;fr;1;
+SALIMATOU;;;;0;
+SALIOU;;;;0;
+SALLY;;;fr;1;Utilisation du prénom anglophone.
+SALMA;;;fr;1;
+SALMAN;ar;;fr;1;De l’arabe سلمان.
+SALOMÉ;la>he;;fr;1;"Via le latin Salome, de l’hébreu et apparenté à שלום, à Salomon ; pour le sens, comparer à Irène."
+SALSABIL;;;;0;
+SALVADOR;;;fr;1;
+SALVATORE;;;fr;1;
+SALWA;;;fr;1;
+SAM;;;fr;1;* Pour les prénoms : par abréviation.
+SAMA;;;;1;
+SAMANTHA;en;;fr;1;Du prénom anglais d’origine hébraïque Samuel.
+SAMARA;;;fr;1;
+SAMAËL;he;;fr;1;De l’hébreu סמאל.
+SAMBA;snk;;fr;1;Nom soninké Sanba.
+SAMIA;ar;;fr;1;Nom arabe سامية.
+SAMIR;ar;;fr;1;De l’arabe سمير.
+SAMIRA;ar;;fr;1;De l’arabe سميرة.
+SAMUEL;la;;fr;1;Du latin Samuel.
+SAMY;ar;;fr;1;De l’arabe سامي ou diminutif de Samuel.
+SANA;;;fr;1;
+SANAD;;;;1;
+SANAE;;;fr;1;
+SANDIE;;;fr;1;
+SANDRA;en;;fr;1;De l’anglais Sandra - voir Sandrine.
+SANDRINE;;;fr;1;Diminutif féminin de Alexandre, via Alexandrine.
+SANDRO;it;;fr;1;Nom italien Sandro, par aphérèse de Alessandro.
+SANDY;en;;fr;1;De l’anglais Sandy.
+SANED;;;;0;
+SANIA;;;fr;1;
+SANTIAGO;es;;fr;1;De l’espagnol Santiago. Doublet de San Diego.
+SANTINO;;;;0;
+SAONA;;;;1;
+SARAH;fro>la>grc>he;;fr;1;De l’ancien français Sarra attesté vers. Ce dernier vient du latin Sara, qui vient du grec, qui, lui-même, vient de l’hébreu שרה.
+SARAN;;;fr;1;
+SASHA;la>grc;ALEXANDRE;fr;1;Diminutif de Alexandre ou Alexandra.
+SATINE;;;fr;1;
+SAUL;;;;1;
+SAVANNAH;;;fr;1;
+SAVIO;;;;0;
+SAWSEN;;;;0;
+SAYAN;;;;0;
+SAYANA;;;fr;1;
+SAYDEN;;;;0;
+SAYED;;;fr;1;
+SAÏD;ar;;fr;1;De l’arabe سعيد.
+SAÏDA;ar;;fr;1;De l’arabe صيدا.
+SAÏDOU;;;;0;
+SAÏF-EDDINE;;;;0;
+SAÏM;;;;0;
+SAÏNA;;;;0;
+SCARLETT;en;;fr;1;Nom de famille et prénom anglais.
+SCOTT;en;;fr;1;De l’anglais Scott.
+SEAN;ga;;fr;1;Nom irlandais Seán.
+SEBASTIAN;;;fr;1;
+SEIF;;;;1;
+SEKOU;;;fr;1;
+SELENA;;;fr;1;
+SELIM;;;;1;
+SELIN;;;fr;1;
+SELMA;en;;fr;1;De l’anglais Selma.
+SELMEN;;;;0;
+SELYA;;;;0;
+SELYAN;;;;0;
+SEMIH;;;;0;
+SENA;;;fr;1;
+SENY;;;fr;1;
+SEPHORA;;;fr;1;
+SERENA;la;;fr;1;Du latin Serena.
+SERGE;la;;fr;1;Du latin Sergius, célèbre famille romaine.
+SERGIO;es>it;;fr;1;De l’espagnol Sergio ou de l’italien Sergio.
+SERIGNE;;;;1;
+SERVANE;;;fr;1;
+SETH;la>grc>he;;fr;1;Du latin Seth, du grec Σήθ, de l’hébreu שת.
+SEVAN;;;;0;
+SEYANA;;;;0;
+SEYDINA;;;;0;
+SEYDOU;;;;0;
+SEYNABOU;;;;0;
+SHAM;ar;;fr;1;De l’arabe.
+SHAMS;ar;;fr;1;De l’arabe الشَّمْسُ.
+SHANICE;;;fr;1;
+SHANNA;;;fr;1;
+SHANNON;en;;fr;1;De l’anglais Shannon.
+SHARON;he;;fr;1;Nom hébreu שָׁרוֹן.
+SHAYAN;;;fr;1;
+SHAYANA;;;;0;
+SHAYLEE;;;;0;
+SHAÏ;;;;0;
+SHAÏLY;;;;0;
+SHAÏNA;;;fr;1;
+SHELBY;;;;0;
+SHERAZADE;;;;0;
+SHERINE;;;fr;1;
+SHEYMA;;;;0;
+SHIRA;;;;0;
+SHIREL;;;fr;1;
+SHIRLEY;en;;fr;1;De l’anglais Shirley.
+SHONA;;;fr;1;
+SIA;kno;;fr;1;Nom kono Sia.
+SIAM;;;fr;1;
+SIANA;;;;1;
+SIAR;;;;0;
+SIARA;;;fr;1;
+SIBEL;;;fr;1;
+SIBYLLE;la>grc;;fr;1;Du latin Sibylla, du grec Σίβυλλα.
+SIDONIE;la;;fr;1;Du latin Sidonia.
+SIDRA;;;fr;1;
+SIDY;;;fr;1;
+SIENNA;;;;1;
+SIERRA;;;;0;
+SIHAM;ar;;fr;1;Nom arabe سهام, de سهام.
+SIHEM;ar;;fr;1;Nom arabe سهام, de سهام.
+SILA;;;fr;1;
+SILAS;la;;fr;1;Du latin Silas.
+SILOÉ;;;fr;1;
+SILVIO;it;;fr;1;Utilisation du prénom italien.
+SIMAO;;;;1;
+SIMON;la>grc>he;;fr;1;Du latin Simon, du grec Σίμων, emprunté de l’hébreu שִׁמְעוֹן.
+SIMONE;la>grc>he;SIMON;fr;1;Féminin de Simon.
+SIMÉA;;;;0;
+SIMÉO;;;;0;
+SIMÉON;la;;fr;1;Du latin Simeon.
+SINAN;;;;0;
+SINAYA;;;;0;
+SINAÏ;la;;fr;1;Du latin Sinai. Sinay.
+SINDY;;;fr;1;
+SIRA;;;;1;
+SIRINE;fa;;fr;1;Nom persan سرين.
+SIRIUS;la;;fr;1;Du latin Sirius.
+SIXTINE;;;fr;1;Diminutif féminin de Sixte.
+SKANDER;;;;0;
+SLOAN;en;;fr;1;Nom anglais Sloan.
+SOA;;;;0;
+SOANA;;;;1;
+SOFIA;;;fr;1;
+SOFIANE;ar;;fr;1;Nom arabe سفيان.
+SOFIENE;;;;0;
+SOHAIB;;;;0;
+SOHAIL;;;;1;
+SOHAN;ar;;fr;1;Nom arabe سوهان.
+SOHANE;ar;;fr;1;Nom arabe سوهان.
+SOHEL;;;fr;1;
+SOIZIC;br;;fr;1;"Francisation du nom breton Soazig, variante de Soaz avec le suffixe diminutif -ig et apocope de Frañsoazig ; forme bretonne de Françoise."
+SOKHNA;;;fr;1;
+SOKONA;;;;0;
+SOLAL;;;fr;1;Nom du personnage principal du roman Solal d’Albert Cohen publié en 1930.
+SOLAN;;;;0;
+SOLANGE;la;;fr;1;Du latin Sollemnia, de sollemnis.
+SOLEYA;;;;0;
+SOLINE;;;fr;1;
+SOLVEIG;;;fr;1;Emprunté au norvégien Solveig ou à l’islandais Sólveig.
+SOLYANA;;;;0;
+SOLÈNE;la;;fr;1;Du latin Solemnia.
+SOLÉA;;;;0;
+SONIA;ru;;fr;1;Du russe Соня.
+SONNY;;;fr;1;
+SOPHIE;la>grc;;fr;1;Du latin Sophia et plus avant, du grec σοφία.
+SORA;it;;fr;1;De l’italien Sora.
+SORAYA;fa;;fr;1;Nom persan ثریا.
+SOREN;;;;1;
+SOUAD;ar;;fr;1;Nom arabe سعاد.
+SOUFIANE;ar;;fr;1;Nom arabe سفيان.
+SOUHAIB;;;;0;
+SOUHAYL;;;;0;
+SOUHAÏLA;ar;;fr;1;Nom arabe سهيلة.
+SOUHEYL;;;;0;
+SOUHEÏLA;;;;0;
+SOUJOUD;ar;;fr;1;Nom arabe سجود, de سجود.
+SOUKAÏNA;ar;;fr;1;Nom arabe سكينة.
+SOULAYMAN;;;;0;
+SOULEYMANE;ar;;fr;1;De l’arabe سليمان, Salomon en arabe standard, francisé, en Afrique sub-saharienne.
+SOULEYMEN;;;;0;
+SOUMAYA;ar;;fr;1;De l’arabe سمية, « parfaite ».
+SOUMEYA;;;fr;1;
+SOUNDOUS;;;;0;
+SOVANN;;;;0;
+SOWAN;;;;0;
+SOWEN;;;;0;
+SOËLYA;;;;0;
+SOËN;;;fr;1;
+STACY;en;;fr;1;"Nom anglais Stacy ; diminutif de Anastasia ou de Eustace."
+STAN;;;fr;1;
+STANISLAS;la>pl;;fr;1;Du latin Stanislaus, du polonais Stanisław.
+STANISLAWA;;;;1;
+STANLEY;en;;fr;1;De l’anglais Stanley, apparenté, pour le sens, au Champ-de-la-Pierre.
+STECY;;;fr;1;
+STEEVY;;;fr;1;
+STEFFY;;;fr;1;
+STELLA;it;;fr;1;De l’italien Stella.
+STEPHEN;en;;fr;1;De l’anglais Stephen.
+STESSY;;;fr;1;
+STEVE;en;;fr;1;Nom anglais Steve, diminutif de Steven, forme anglaise de Stéphane.
+STEVEN;en;;fr;1;De l’anglais Steven.
+STEVENS;;;fr;1;
+STÉPHANE;la;;fr;1;Du latin Stephanus, doublet du prénom Étienne. Le prénom commença à réellement se propager dans les années 1950.
+STÉPHANIE;la;;fr;1;Du latin Stephania.
+STÉPHIE;;;;0;
+SUHAYB;;;;0;
+SUHAYL;;;;0;
+SULAYMAN;;;;0;
+SULEYMAN;;;;1;
+SULLIVAN;en>ga;;fr;1;Nom anglais Sullivan, lui-même du irlandais Ó Súilleabháin.
+SULLY;en;;fr;1;De l’anglais Sully.
+SULTAN;;;fr;1;
+SUMAYA;;;;0;
+SUMMER;;;fr;1;
+SUNNA;;;;1;
+SUZANNE;la;;fr;1;Du latin Susanna.
+SUZETTE;;;fr;1;
+SUZIE;;;fr;1;
+SUZON;;;fr;1;
+SUZY;;;fr;1;* Le prénom est dérivé du prénom Suzanne. * Pour le village, Maximilien Melleville, dans son Dictionnaire historique, généalogique et géographique du département de l'Aisne, Laon : au Journal de l'Aisne & Paris : chez Dumoulin & chez…
+SVEN;non;;fr;1;Nom scandinave du norrois Sveinn.
+SWAN;en;;fr;1;Nom anglais Swan, de swann.
+SWANN;en;;fr;1;Nom anglais Swann, de swann.
+SWANY;;;;0;
+SWAÏLY;;;;0;
+SYAN;;;;0;
+SYDNEY;en;;fr;1;De l’anglais Sydney.
+SYLIA;;;fr;1;
+SYLVAIN;la;;fr;1;Du latin Silvanus, lui-même de silva.
+SYLVAINE;;;fr;1;Fémininisation de Sylvain.
+SYLVANA;;;fr;1;
+SYLVETTE;;;fr;1;
+SYLVIA;la;;fr;1;Du latin Sylvia.
+SYLVIANE;la;SYLVAIN;fr;1;Féminin de Sylvain.
+SYLVIE;la;;fr;1;Du latin Sylvia. Dans la mythologie, Rhéa Silvia était la mère de Romulus et Rémus, les fondateurs de Rome. Au, Sainte Sylvie était la mère du pape Grégoire I.
+SÉBASTIEN;;;fr;1;
+SÉGOLÈNE;la;;fr;1;"Du latin Segelina d’origine germanique signifiant « douce victoire » ; les racines de ce mot sont apparentées à l’allemand moderne Sieg (« victoire ») et lind (« doux »)."
+SÉLINA;;;;0;
+SÉLÈNE;grc;;fr;1;Du grec Σελήνη.
+SÉRAPHIN;he;;fr;1;De l’hébreu שרף, au pluriel שׂרפים, qui a aussi donné séraphim.
+SÉRAPHINE;;;fr;1;Féminin de Séraphin (« Ange »).
+SÉVERINE;;;fr;1;
+TAHA;ar;;fr;1;Prénom arabe طه, au sens originel secret, du nom de la vingtième sourate du Coran,, commençant par Allah parlant au prophète Mohammed. Utilisé en référence au prophète Mohammed ou à une personne qui suit le droit chemin.
+TAHEL;;;;0;
+TAHIA;;;;0;
+TAHIRA;;;;0;
+TALA;;;;1;
+TALHA;;;;1;
+TALI;;;;0;
+TALIA;;;fr;1;
+TALINE;;;;0;
+TALYANA;;;;0;
+TAMARA;ru;;fr;1;Du russe Тамара.
+TAMILA;;;;0;
+TAMIM;;;;0;
+TANCRÈDE;;TANKRAD;fr;1;Forme savante de Tankrad, basée sur le latin Tancredus, formé des éléments germaniques danc et rad.
+TANGUY;br;;fr;1;De Tangi, prénom breton.
+TANIA;ru>la;TATIANA;fr;1;Diminutif de Tatiana. Tatianus (dont le féminin est Tatiana) était, à l’époque romaine, le diminutif de Tatius, de Titus Tatius, roi des Sabins au VIII siècle avant J.C. ( Tanya, variation orthographique).
+TAO;;;fr;1;
+TARA;en;;fr;1;De l’anglais Tara.
+TAREK;ar;;fr;1;De l’arabe.
+TARIK;ar;;fr;1;Nom arabe طارق.
+TARIQ;ar;;fr;1;De l’arabe طارق.
+TASNEEM;;;;0;
+TASNIM;;;fr;1;
+TATIANA;ru>la;;fr;1;Via le russe Татьяна, du latin Tatiana qui donne régulièrement Tatienne en français, Fabienne.
+TAYANA;;;;0;
+TAYEM;;;;0;
+TAYLA;;;;0;
+TAYLAN;;;;0;
+TAYLER;;;;0;
+TAYLOR;en;;fr;1;De l’anglais Taylor.
+TAYM;;;;0;
+TAYMIYA;;;;0;
+TAYRON;;;;0;
+TAYSSIR;;;;0;
+TAÏNA;;;fr;1;
+TAÏSSIA;;;;0;
+TEDDY;en;;fr;1;"Nom anglais Teddy ; diminutif de Theodore (Théodore), Thaddeus (Thaddée) ou Edward (Édouard)."
+TEEYAH;;;;0;
+TEHANI;;;;0;
+TEHILA;;;;0;
+TENZIN;bo;;fr;1;Nom tibétain བསྟན་འཛིན.
+TERESA;es;;fr;1;De l’espagnol Teresa.
+TERRY;;;fr;1;
+TESNIM;;;fr;1;
+TESS;;;;1;
+TESSA;en;;fr;1;Nom anglais Tessa, contraction de Theresa, équivalent de Thérèse.
+THADDÉE;la>grc>arc;;fr;1;Via le latin Thaddaeus, du grec Θαδδαῖος, lui-même issu de l’araméen תדי.
+THALIE;la>grc;;fr;1;Du latin Thalia, emprunté au grec Θάλεια, de θάλλω.
+THANINA;;;;0;
+THAÏS;la>grc;;fr;1;Du latin Thais lui même issu du grec Θαΐς.
+THELMA;;;;1;
+THIBAUD;;;fr;1;<!-- NDLR : En fait, seul Littré donne cette graphie, qui semble erronée
+THIBAULT;la;;fr;1;Du latin Theutbaldus, Theodobaldus, lui-même issu du proto-germanique (« peuple ») et (« fier », « hardi », « audacieux »).
+THIBAUT;;;fr;1;
+THIERNO;;;;1;
+THIERRY;gem>de;;fr;1;Du germanique Theoderic, issu de (« roi de la nation »). « Thierry » évoque les Germains, dont les guerriers revendiquent la toute-puissance sur les autres nations.
+THIZIRI;;;;0;
+THOMAS;la>grc>arc>he;;fr;1;Du latin Thomas, du grec Θωμᾶς, de l’araméen, de l’hébreu signifiant « jumeau ».
+THYAM;;;;0;
+THÉA;grc;;fr;1;#Du grec θέα. #.
+THÉANA;;;;0;
+THÉMIS;la>grc;;fr;1;Du latin Themis, issu du grec Θέμις.
+THÉO;la;THÉODORE;fr;1;Diminutif de Théodore, Théophile, Théobald…
+THÉODORA;la;;fr;1;Du latin Theodora.
+THÉODORE;la;;fr;1;"Du latin Theodorus, emprunt au grec ancien Θεόδωρος ; il correspond, pour le sens, aux formes latines Dieudonné ou Déodat."
+THÉOPHILE;la>grc;;fr;1;Du latin Theophilus, issu du grec Θεόφιλος de même sens.
+THÉOTIME;la>grc;;fr;1;Du latin Theotimos, lui-même du grec Θεότιμος, composé de θεός τιμή.
+THÉRÈSE;es>la;;fr;1;De l’espagnol Teresa, le h est une hellénisation fondée (le prénom est d’origine obscure) sur un rapprochement avec Therasia (nom latin d’une île grecque), le grec ancien θερίζω qui explique le rapprochement avec Cérès (« déesse des…
+TIA;;;fr;1;
+TIAGO;pt;;fr;1;Nom portugais Tiago.
+TIANA;en;;fr;1;Prénom anglais Tiana, diminutif de Tatiana ou Christiana
+TIBO;;;;1;
+TIDIANE;;;fr;1;
+TIDJANE;ar;;fr;1;Nom arabe تيجاني, التيجاني.
+TIFENN;;;fr;1;
+TIFFANY;en;;fr;1;De l’anglais Tiffany.
+TIGUIDANKE;;;;0;
+TIM;;;fr;1;
+TIMAO;;;;0;
+TIMAÉ;;;fr;1;
+TIMAËL;;;fr;1;
+TIMOTHY;;;fr;1;
+TIMOTHÉE;la>grc;;fr;1;Du latin Timotheus, issu du grec ancien Τιμόθεος.
+TIMÉA;;;;1;
+TIMÉLIO;;;;0;
+TIMÉO;es>it>la>grc;;fr;1;De l’espagnol Timeo ou de l’italien Timeo, équivalents du Timée, du latin Timaeus, Timæus, du grec Τίμαιος, de τιμή.
+TINA;;;fr;1;
+TINO;;;fr;1;
+TIPHAINE;fro>la;;fr;1;De l’ancien français Tifaigne et, plus avant, du latin Theophanes, Theophane.
+TIPHANIE;;;fr;1;
+TITOUAN;la>grc;ANTOINE;fr;1;Diminutif de Antoine, notamment popularisé avec Titouan Lamazou.
+TIZIANO;it;;fr;1;Nom italien
+TOBIAS;;;fr;1;
+TOM;en;;fr;1;De l’anglais Tom.
+TOMMY;en;;fr;1;"Nom anglais Tommy ; diminutif de Thomas."
+TONY;la;ANTHONY;fr;1;"Forme raccourcie d’Anthony ; apparenté à Antoine."
+TOSCANE;it>la;;fr;1;De l’italien Toscana et, plus avant, du latin Tuscus.
+TOUFIK;;;;1;
+TOUSSAINT;;;fr;1;Feste Toz Sainz (Couronnement de Louis).
+TRACY;;;fr;1;
+TRISTAN;;;fr;1;
+TYLER;;;fr;1;
+TYLIA;;;;0;
+TYLIAN;;;;0;
+TYLIANO;;;;0;
+TYLIO;;;;0;
+TYRON;;;fr;1;
+TÉLIA;;;;0;
+TÉLIO;;;fr;1;
+TÉRENCE;la;;fr;1;Du latin Terentius.
+ULRICH;;;fr;1;
+ULYSSE;la>grc;;fr;1;Du latin Ulixes, issu du grec Οὐλίξης, synonyme de Ὀδυσσεύς.
+UMA;;;;1;
+UMAR;;;fr;1;
+UMAY;;;;0;
+UMUT;;;;0;
+UNAI;eu;;fr;1;Du basque Unai.
+URBAIN;la;;fr;1;Du latin Urbanus.
+URIEL;he;;fr;1;De l'hébreu אוראל.
+URIELLE;;;;0;
+URSULE;la;;fr;1;"Du latin Ursula, composé de ursus et -ula ; ou du fr Ursulus, composé de ursus et -ulus."
+USAYD;;;;0;
+USMAN;;;;0;
+UWAYS;;;;0;
+VADIM;ru;;fr;1;Du russe Вадим.
+VAIANA;;;fr;1;
+VALENTIN;la;;fr;1;Du latin Valentinus.
+VALENTINA;;;fr;1;
+VALENTINE;;;fr;1;Féminin de Valentin.
+VALENTINO;;;fr;1;
+VALERIA;;;fr;1;
+VALERIO;;;;1;
+VALÉRIAN;la;;fr;1;Du latin Valerianus.
+VALÉRIANE;;;fr;1;
+VALÉRIE;la;;fr;1;Du latin Valeria, féminin de Valerius, apparenté à valere (« avoir de la valeur, être fort »).
+VALÉRY;la;;fr;1;Du latin Valerius dérivé de valere, « qui a de la valeur ».
+VANESSA;en;;fr;1;De l’anglais Vanessa.
+VANILLE;;;fr;1;
+VANINA;it;;fr;1;Nom italien Vanina, diminutif de Giovannina.
+VASCO;;;;1;
+VASSILI;;;;0;
+VERA;la>ru;;fr;1;Du latin Vera ou du russe Вера.
+VERONICA;;;;1;
+VIANNEY;la;VIVIAN;fr;1;Diminutif de Vivian, variante de Vivien.
+VICENTE;;;fr;1;
+VICTOIRE;la;;fr;1;Du latin victoria.
+VICTOR;la;;fr;1;Du latin Victor.
+VICTORIA;la;;fr;1;Du latin Victoria, antonomase de victoria.
+VICTORIEN;la;;fr;1;Soit du latin Victorianus, soit.
+VICTORINE;;;fr;1;Féminin de Victorin.
+VIGGO;;;;0;
+VINCENT;la;;fr;1;Du latin Vincentius.
+VINCENZO;it;;fr;1;Utilisation du prénom italien.
+VINICIO;;;;0;
+VIOLAINE;;;fr;1;
+VIOLETTE;;;fr;1;
+VIRGILE;fro>la>xtg;;fr;1;De l’ancien français Virgilie, du latin Vergilius, lui-même du gaulois uergilios.
+VIRGINIA;en>es>it>pt;;fr;1;Nom anglais Virginia, espagnol Virginia, italien Virginia ou nom portugais Virginia.
+VIRGINIE;la;;fr;1;Du latin Virginia.
+VITTORIA;;;fr;1;
+VIVIANE;la;;fr;1;Du latin vivus.
+VIVIEN;la;;fr;1;Du latin Vivianus.
+VLAD;ro>ru;;fr;1;Du roumain Vlad ou du russe Влад.
+VÉRONIQUE;la>grc;;fr;1;Du latin Veronica, dérivé du grec Φερενίκη.
+WALID;ar;;fr;1;De l’arabe وليد.
+WALTER;de>en;;fr;1;De l'allemand Walter ou de l'anglais Walter.
+WALY;;;fr;1;
+WANDA;pl;;fr;1;Du polonais Wanda.
+WANIS;;;;0;
+WARREN;en;;fr;1;De l’anglais Warren.
+WASSIL;;;;0;
+WASSILA;;;fr;1;
+WASSIM;ar;;fr;1;Nom arabe وسيم.
+WATEEN;;;;0;
+WATINE;;;;0;
+WAYATT;;;;0;
+WAYNE;;;fr;1;
+WAËL;ar;;fr;1;De l’arabe وائل.
+WAÏL;;;;0;
+WENDY;en;;fr;1;De l’anglais Wendy. Ce prénom était rarement utilisé en Angleterre mais il a été rendu célèbre par J. M. Barrie, l'auteur de Peter Pan, et sa popularité l'en a crédité d'inventeur.
+WESLEY;en;;fr;1;Nom anglais Wesley.
+WILFRID;;;fr;1;
+WILFRIED;;;fr;1;
+WILL;;;;1;
+WILLEM;;;fr;1;
+WILLIAM;en;;fr;1;De l’anglais William.
+WILLIAMS;;;fr;1;Utilisation du nom anglophone.
+WILLOW;;;;0;
+WILLY;en;;fr;1;De l’anglais Willy.
+WILO;;;;0;
+WILSON;en;;fr;1;De l’anglais Wilson.
+WISSAM;ar;;fr;1;Nom arabe.
+WISSEM;;;;0;
+WLADYSLAW;;;;0;
+WLADYSLAWA;;;;0;
+WYATT;en;;fr;1;Nom anglais Wyatt.
+WYLAN;;;;0;
+XAVIER;;;fr;1;
+YACINE;;;fr;1;
+YACOUB;;;fr;1;
+YACOUBA;;;fr;1;
+YAHYA;ar>he;;fr;1;De l’arabe يحيى, de l’hébreu יוחנן, composé de la racine Yo, contraction du tétragramme YHWH représentant Dieu dans le judaïsme et le mot חנה. Yahya est l’équivalent arabe du prénom Jean.
+YAKINE;;;;1;
+YAKOUT;;;;0;
+YAMAL;;;;0;
+YAMAN;;;;1;
+YAMEN;;;;1;
+YAMINA;;;fr;1;
+YAMINE;;;fr;1;
+YANA;;;fr;1;
+YANEL;;;;0;
+YANI;;;;1;
+YANIS;grc>he;;fr;1;Du grec Γιάννης, variante populaire de Ιωάννης (correspondant au prénom français Jean), issu du prénom hébreu Yohanan (ou Yehohanan) qui signifie : « Yahvé (Dieu) pardonne ».
+YANN;he;;fr;1;Forme bretonne du prénom français Jean, lui-même issu du prénom hébreu Yohanan (qui signifie « Dieu pardonne »).
+YANNICK;br;;fr;1;Du breton Yann suivi du diminutif breton -ig, orthographié -ick en français, par ignorance de l’orthographe bretonne, sous l’influence anglaise de l’orthographe du prénom Patrick.
+YARA;;;;1;
+YASMINA;ar;;fr;1;De l’arabe avec la terminaison marque du féminin.
+YASMINE;fa;;fr;1;Du persan, de la même origine que le mot jasmin.
+YASNA;;;;0;
+YASSER;ar;;fr;1;De l'arabe ياسر.
+YASSINE;ar;;fr;1;Nom arabe ياسين.
+YASSIR;;;fr;1;
+YAZAN;;;;0;
+YAZEN;;;;0;
+YAZID;ar;;fr;1;Nom arabe يزيد.
+YAËL;he;;fr;1;Nom hébreu יעל.
+YAËLLE;he;;fr;1;Nom hébreu יעל.
+YEIMY;;;;0;
+YINON;;;;0;
+YOHAN;;;fr;1;
+YOLAINE;;;fr;1;
+YOLANDE;grc;;fr;1;Du grec ἴον.
+YONA;;;fr;1;
+YONI;he;;fr;1;Nom hébreu יוני.
+YOSSEF;;;;0;
+YOUCEF;ar;;fr;1;Nom arabe يوسف.
+YOUENN;;;fr;1;
+YOUMNA;;;fr;1;
+YOUNA;;;fr;1;
+YOUNES;;;fr;1;
+YOUNOUS;;;;0;
+YOURI;be>ru>uk;;fr;1;Nom biélorusse Юрый, nom russe Юрий ou nom ukrainien Юрій.
+YOUSNA;;;;0;
+YOUSRA;ar;;fr;1;Nom arabe يسرا.
+YOUSSEF;ar;;fr;1;"Nom arabe يوسف ; équivalent de Joseph."
+YOUSSOUF;ar;;fr;1;Nom arabe يوسف.
+YOUSUF;;;fr;1;
+YSEULT;;;fr;1;
+YSÉE;;;fr;1;
+YUMI;;;;0;
+YUMNA;;;;0;
+YUNA;br;;fr;1;Peut-être du breton (ce serait une des formes féminines de Yves). Yuna serait une sainte bretonne venue du Pays de Galles en Bretagne au VIe siècle en compagnie de son frère Envel. Elle est la patronne des sabotiers.
+YUNUS;ar;;fr;1;De l’arabe يُونُسَ.
+YURI;;;;1;
+YUSRA;;;fr;1;
+YUSUF;ar;;fr;1;De l’arabe يوسف.
+YVELINE;;;fr;1;Féminisation de Yvelin avec le suffixe -e.
+YVELISE;;;fr;1;
+YVES;frk;;fr;1;Étymologie d'origine incertaine. Proviendrait du francique Ivo.
+YVETTE;;;fr;1;
+YVON;;;fr;1;Ancien cas régime du prénom Yves.
+YVONNE;;;fr;1;Féminisation de Yvon.
+YÉLÉNA;;;fr;1;
+ZACHARIA;;;;0;
+ZACHARIE;la>he;;fr;1;Via le latin Zacharias et le grec ancien, de l’hébreu זָכָר.
+ZACHARY;en;;fr;1;De l'anglais Zachary.
+ZACK;en;;fr;1;Nom anglais Zack, diminutif de Zachary ou de ses variantes.
+ZACKARY;;;fr;1;
+ZADIG;;;;0;
+ZAHIA;;;fr;1;
+ZAHIR;;;;1;
+ZAHRA;ar;;fr;1;De l’arabe.
+ZAKARIA;he;;fr;1;De l'hébreu זָכָר.
+ZALIA;;;;0;
+ZAYAN;;;;0;
+ZAYANA;;;;0;
+ZAYD;;;fr;1;
+ZAYDEN;;;;0;
+ZAYED;;;;1;
+ZAYEN;;;;0;
+ZAYN;;;;0;
+ZAYNAB;;;fr;1;
+ZAYNEB;;;fr;1;
+ZAYON;;;;0;
+ZAÏM;;;;0;
+ZAÏNA;;;fr;1;
+ZAÏRA;;;;0;
+ZELDA;;;fr;1;
+ZENAYA;;;;0;
+ZENDAYA;;;fr;1;
+ZEYD;;;;0;
+ZEYN;;;;0;
+ZEYNA;;;;0;
+ZEYNAB;;;;0;
+ZEYNEB;;;fr;1;
+ZEYNEP;tr;;fr;1;Nom turc Zeynep.
+ZIA;;;;1;
+ZIAN;;;;1;
+ZINA;ar;;fr;1;Dérivé de l’arabe زوين.
+ZINEB;ar;;fr;1;De l’arabe زينب.
+ZINEDINE;ar;;fr;1;Nom arabe زين الدين, lui-même.
+ZION;en;;fr;1;De l’anglais Zion.
+ZITA;it;;fr;1;De l’italien Zita.
+ZIYAD;ar;;fr;1;Nom arabe.
+ZIYED;;;;0;
+ZOA;;;fr;1;
+ZOEY;;;;1;
+ZOHAN;;;;0;
+ZOHRA;ar;;fr;1;De l’arabe زهرة.
+ZOLA;it;;fr;1;Nom italien Zola.
+ZORAN;;;;0;
+ZOUMANA;;;;0;
+ZOYA;;;fr;1;
+ZOÉ;grc;;fr;1;Du grec ζωή.
+ZURI;;;;1;
+ZÉLIA;;;fr;1;
+ZÉLIE;;;fr;1;De Zéline, variante de Soline, nom de Sainte Soline, dans certains textes .
+ZÉLIO;;;;0;
+ZÉLY;;ZÉLIE;fr;1;Variante de Zélie, diminutif de Zéline.
+ZÉPHYR;grc;;fr;1;Du grec Ζέφυρος.
+ZÜMRA;;;fr;1;
+ÉZÉCHIEL;;;fr;1;
